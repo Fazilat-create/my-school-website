@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теорема Пифагора — открытие новых знаний (8 класс)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+
+p,h1,h2,h3{margin:0}
+div{box-sizing:border-box}
+section{background:#FBF3E6;color:#1D2346;font-family:'Nunito','Segoe UI',Arial,sans-serif;font-size:32px;line-height:1.3;padding:40px 72px 0 72px;counter-increment:page}
+section.dark{background:#1D2346;color:#FBF3E6}
+h1,h2,h3{font-family:'PT Serif',Georgia,serif;font-weight:700;color:#1D2346}
+section.dark h1,section.dark h2,section.dark h3{color:#FBF3E6}
+h1{font-size:112px;line-height:1.05}
+h2{font-size:56px;line-height:1.1}
+h3{font-size:36px;line-height:1.15}
+.hd{display:flex;align-items:center;justify-content:space-between;height:48px}
+.pill{background:#F58A27;color:#1D2346;font-size:26px;font-weight:800;line-height:1.2;padding:8px 24px;border-radius:26px;white-space:nowrap}
+.pill2{background:#1D2346;color:#FBF3E6;font-size:26px;font-weight:800;line-height:1.2;padding:8px 24px;border-radius:26px;white-space:nowrap}
+.steps{display:flex;gap:6px}
+.st{height:14px;border-radius:7px;background:#E9D6B8}
+.st.on{background:#F58A27}
+.st.done{background:#1D2346}
+.pg{position:absolute;right:72px;bottom:24px;font-size:24px;line-height:1.2;color:#7A5F46}
+.pg::after{content:counter(page)}
+.ft{position:absolute;left:72px;bottom:24px;font-size:24px;line-height:1.2;color:#7A5F46}
+section.dark .pg,section.dark .ft{color:#C9B79B}
+section.dark .st{background:#3A4478}
+section.dark .st.done{background:#8E86B5}
+section.dark .st.on{background:#F58A27}
+.card{background:#FFFAF1;border:2px solid #F0C99B;border-radius:24px;padding:22px 28px}
+.card.b{background:#E7F0FB;border-color:#B9D0EE}
+.card.g{background:#EAF4E1;border-color:#BFDDAA}
+.card.y{background:#FFF1C7;border-color:#EFCB5B}
+.card.o{background:#FCE3C6;border-color:#F0C99B}
+.cond{background:#FFFAF1;border:2px solid #F0C99B;border-radius:22px;padding:14px 24px;box-sizing:border-box;display:flex;align-items:center;gap:18px}
+.nb{width:56px;height:56px;border-radius:28px;background:#F58A27;display:flex;align-items:center;justify-content:center;flex:none}
+.nb p{font-size:30px;font-weight:800;line-height:1;color:#1D2346}
+.ct{flex:1}
+.lbl{font-size:26px;font-weight:800;line-height:1.1;color:#8A5A1C;height:30px}
+.win{background:#FFFDF8;border:3px dashed #D3A468;border-radius:20px;box-sizing:border-box}
+.fragment{opacity:0}
+.fragment.visible{opacity:1}
+.hw{font-family:'Caveat','Comic Sans MS',cursive;font-size:36px;line-height:40px;height:40px;color:#1B3E8F;white-space:nowrap}
+.lb{position:absolute;text-align:center;line-height:1.1;font-family:'PT Serif',Georgia,serif;font-style:italic;color:#1D2346}
+.ans{color:#2E7D32;font-weight:800}
+.bad{color:#B23C2C;font-weight:800}
+.mu{color:#6E5A46}
+.or{color:#B8570A}
+.bl{color:#2F5F9E}
+.fr{display:flex;flex-direction:column;align-items:center}
+.eq{display:flex;align-items:center;gap:14px}
+
+table.tb{border-collapse:collapse}
+table.tb th,table.tb td{border:2px solid #E5C9A3;padding:8px 14px;text-align:center}
+table.tb th{background:#FCE3C6;font-weight:800}
+.tb .fragment{opacity:0}.tb .fragment.visible{opacity:1}
+ul{margin:0;padding-left:38px}
+.wg{font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#1D2346;font-size:var(--fs,26px);display:flex;flex-direction:column;gap:.5em;width:100%;height:100%;box-sizing:border-box;text-align:left;line-height:1.3;user-select:none}
+.wg *{box-sizing:border-box}
+.wg-row{flex-direction:row;gap:1em}
+.wg-left{flex:1.25;min-width:0;display:flex}
+.wg-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5em;overflow:auto}
+.wg-right>*{flex-shrink:0}
+.wg>*{flex-shrink:0}
+.wg>.wg-figbox{flex-shrink:1}
+.wg-figbox{flex:1;min-height:0;min-width:0;background:#FFFDF8;border:2px solid #F0C99B;border-radius:.8em;display:flex;width:100%}
+.wg-svg{width:100%;height:100%;display:block}
+.wg-top{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.wg-q{font-weight:800}
+.wg-q.big{font-size:1.3em}
+.wg-q.mono{font-family:'PT Serif',Georgia,serif;font-size:2em}
+.wg-score{color:#6E5A46;font-weight:700}
+.wg-bar{display:flex;gap:.6em;flex-wrap:wrap;align-items:center}
+.wb{border:none;border-radius:.7em;background:#1D2346;color:#fff;font:800 .85em 'Nunito',sans-serif;padding:.45em .9em;cursor:pointer}
+.wb.ghost{background:#fff;color:#8a6a4a;border:2px solid #f1d6b6}
+.wb.chip{background:#fff;color:#8a6a4a;border:2px solid #f1d6b6;padding:.3em .8em}
+.wb.chip.on{background:#F58A27;border-color:#F58A27;color:#1D2346}
+.wg-chips{display:flex;gap:.4em;flex-wrap:wrap}
+.wg-sl{display:flex;align-items:center;gap:.6em;font-weight:800}
+.wg-sl input{flex:1;accent-color:#F58A27;min-width:0}
+.wg-sl-v{min-width:2.8em;text-align:right}
+.wg-read{display:flex;flex-direction:column;gap:.35em}
+.wg-eq{display:flex;gap:.6em;flex-wrap:wrap;font-weight:700}
+.wg-eq.big{font-size:1.5em}
+.wg-eq span{background:#FFFAF1;border:2px solid #F0C99B;border-radius:.6em;padding:.1em .6em}
+.wg-eq .k1{background:#E7F0FB;border-color:#B9D0EE;color:#2F5F9E}
+.wg-eq .k2{background:#EAF4E1;border-color:#BFDDAA;color:#2E7D32}
+.wg-eq .k3{background:#FCE3C6;border-color:#F0C99B;color:#B8570A}
+.wg-cmp{border-radius:.7em;padding:.4em .8em;font-weight:800}
+.wg-cmp.eq{background:#EAF4E1;border:2px solid #7cc36a;color:#2E7D32}
+.wg-cmp.ne{background:#FBE5DF;border:2px solid #e59a88;color:#8A4A3A}
+.wg-hint{color:#6E5A46;font-weight:600}
+.wg-tbl table{border-collapse:collapse;width:100%}
+.wg-tbl th,.wg-tbl td{border:1.5px solid #E5C9A3;padding:.15em .5em;text-align:center}
+.wg-tbl.small{font-size:.85em}
+.wg-tbl tr.eq td{background:#EAF4E1}.wg-tbl tr.ne td{background:#FBE5DF}
+.wg-in{border:2px solid #F0C99B;border-radius:.6em;padding:.3em .6em;font:800 1em 'Nunito',sans-serif;width:6em;user-select:text}
+.wg-in.sm{width:3.2em;text-align:center}
+.wg-fb{font-weight:800;min-height:1.4em}.wg-fb.ok{color:#2E7D32}.wg-fb.no{color:#B23C2C}
+.wg-ans{min-height:1.6em;font-weight:800;color:#2E7D32;opacity:0}.wg-ans.on{opacity:1}
+.wg-custom{display:flex;align-items:center;gap:.4em;font-weight:700}
+
+
+/* ===== оболочка презентации ===== */
+html,body{margin:0;padding:0;width:100%;height:100%}
+body{background:#2b2116;overflow:hidden;font-family:'Nunito','Segoe UI',Arial,sans-serif}
+#viewport{position:fixed;left:0;right:0;top:0;bottom:46px;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#deck section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden;border-radius:8px}
+#deck section.active{visibility:visible}
+#deck section[hidden]{display:block}
+#deck aside{display:none}
+.fragment{transition:opacity .35s}
+.cover{position:absolute;z-index:30;box-sizing:border-box;border:2px dashed #f5b27a;border-radius:16px;background:#fff;cursor:pointer;transition:background .15s}
+.cover:hover{background:#fff6ec}
+.cover.zone{border:none;background:transparent}
+.cover.zone:hover{background:rgba(245,138,39,.06)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:46px;z-index:20;display:flex;align-items:center;gap:8px;padding:0 14px;background:rgba(255,250,243,.96);border-top:1px solid #f1d6b6;font-family:'Nunito',sans-serif;transition:opacity .3s}
+#bar button{height:32px;min-width:38px;border-radius:10px;border:none;background:#1d2346;color:#fff;font:700 15px 'Nunito',sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap}
+#bar button.ghost{background:#fff;color:#8a6a4a;border:2px solid #f1d6b6}
+#bar button.on{background:#f58a27;color:#1d2346}
+#bar .cnt{font-size:15px;color:#8a6a4a;min-width:64px;text-align:center;font-weight:700}
+#bar .prog{flex:1;height:10px;border-radius:5px;background:#f6e2c9;overflow:hidden}
+#bar .prog i{display:block;height:100%;background:#f58a27;width:0;transition:width .25s}
+#bar .sp{width:6px}
+body.idle #bar{opacity:0}
+#bar .stages{flex:1;display:flex;gap:4px;min-width:0}
+#bar .stages button{flex:1 1 0;min-width:0;height:32px;background:#f6e2c9;color:#8a6a4a;padding:0 4px;overflow:hidden;text-overflow:ellipsis;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+#bar .stages button span{display:none;overflow:hidden;text-overflow:ellipsis}
+#bar .stages button.done{background:#c9cfe8;color:#1d2346}
+#bar .stages button.cur{background:#f58a27;color:#1d2346;flex:4 1 0}
+#bar .stages button.cur span{display:inline}
+#bar .stages button:hover{filter:brightness(.96)}
+.hd .st{cursor:pointer;position:relative}
+.hd .st::after{content:"";position:absolute;left:-2px;right:-2px;top:-16px;bottom:-16px}
+#notes{position:fixed;left:14px;right:14px;bottom:56px;z-index:21;background:#1d2346;color:#fff;border-radius:16px;padding:14px 22px;font-size:20px;line-height:1.4;display:none;max-height:38vh;overflow:auto;font-family:'Nunito',sans-serif}
+#notes.on{display:block}
+#notes b{color:#f9b26f}
+#help{position:fixed;right:14px;bottom:56px;z-index:22;background:#fffaf3;border:2px solid #f1d6b6;border-radius:16px;padding:12px 18px;font:600 15px/1.5 'Nunito',sans-serif;color:#1d2346;display:none}
+#help.on{display:block}
+#help kbd{background:#1d2346;color:#fff;border-radius:6px;padding:1px 7px;font-size:13px}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto;width:1920px}
+  #viewport{position:static;overflow:visible}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  #bar,#notes,#help{display:none!important}
+  #deck section{position:relative!important;visibility:visible!important;border-radius:0;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #deck section:last-of-type{break-after:auto;page-break-after:auto}
+  #deck section[data-teacher]{position:absolute!important;visibility:hidden!important;height:0!important;break-after:auto!important;page-break-after:auto!important}
+  .fragment{transition:none}
+  .cover{display:none!important}
+  body.print-ans .fragment{opacity:1!important}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="deck">
+<section id="cover" class="dark">
+<div style="display:flex;gap:40px;height:900px"><div style="width:1130px;display:flex;flex-direction:column;justify-content:center;gap:28px"><p class="pill" style="align-self:flex-start">Геометрия · 8 класс</p><h1 style="font-size:104px">Теорема Пифагора</h1><p style="font-size:44px;line-height:1.25;color:#F9C393">Урок открытия новых знаний</p><p style="font-size:32px;color:#E9DCC4">Мы не будем получать теорему готовой — мы найдём её сами, а потом докажем</p></div><div style="width:560px;display:flex;align-items:center;justify-content:center"><div style="background:#FBF3E6;border-radius:40px;padding:26px 36px 0 36px"><svg width="440" height="550" viewBox="0 0 420 525" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Улыбающийся Пифагор с закрытыми глазами и носом в форме прямоугольного треугольника">
+<ellipse cx="190" cy="508" rx="150" ry="12" fill="#C9B79B" opacity=".45"/>
+<path d="M60 525 L72 400 Q80 352 130 340 L250 340 Q300 352 308 400 L322 525 Z" fill="#FFFDF8" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<path d="M130 340 Q190 392 250 340" fill="none" stroke="#1D2346" stroke-width="5"/>
+<path d="M118 372 Q128 430 120 500" fill="none" stroke="#D9CBB4" stroke-width="4"/>
+<path d="M262 372 Q252 430 262 500" fill="none" stroke="#D9CBB4" stroke-width="4"/>
+<path d="M120 150 Q100 60 190 52 Q290 56 270 150 L274 300 Q230 372 190 372 Q150 372 116 300 Z" fill="#4A2F1B" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#4A2F1B" stroke="#1D2346" stroke-width="5">
+<circle cx="112" cy="130" r="24"/><circle cx="96" cy="170" r="22"/><circle cx="104" cy="214" r="22"/><circle cx="116" cy="256" r="22"/>
+<circle cx="278" cy="130" r="24"/><circle cx="294" cy="170" r="22"/><circle cx="286" cy="214" r="22"/><circle cx="274" cy="256" r="22"/>
+<circle cx="150" cy="62" r="24"/><circle cx="190" cy="48" r="26"/><circle cx="232" cy="62" r="24"/>
+</g>
+<path d="M126 150 Q124 88 190 84 Q258 88 262 150 Q262 205 238 232 L146 232 Q126 205 126 150 Z" fill="#F7D3AE" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<path d="M134 232 Q130 300 190 330 Q250 300 246 232 Q214 262 190 262 Q166 262 134 232 Z" fill="#4A2F1B"/>
+<path d="M150 292 Q190 316 230 292" fill="none" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round"/>
+<path d="M148 128 Q164 116 180 126" fill="none" stroke="#2A190E" stroke-width="9" stroke-linecap="round"/>
+<path d="M214 126 Q230 116 246 128" fill="none" stroke="#2A190E" stroke-width="9" stroke-linecap="round"/>
+<path d="M150 150 Q164 164 180 150" fill="none" stroke="#1D2346" stroke-width="6" stroke-linecap="round"/>
+<path d="M216 150 Q232 164 246 150" fill="none" stroke="#1D2346" stroke-width="6" stroke-linecap="round"/>
+<circle cx="146" cy="188" r="15" fill="#F59C8C" opacity=".6"/>
+<circle cx="246" cy="196" r="15" fill="#F59C8C" opacity=".6"/>
+<path d="M196 150 L196 226 L258 226 Z" fill="#F3B98A" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<path d="M196 212 L210 212 L210 226" fill="none" stroke="#1D2346" stroke-width="3.5"/>
+<path d="M170 262 Q192 274 214 262" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<text x="180" y="196" font-family="Caveat,cursive" font-size="34" font-style="italic" font-weight="700" fill="#B8570A" text-anchor="middle">a</text><text x="228" y="258" font-family="Caveat,cursive" font-size="34" font-style="italic" font-weight="700" fill="#FFD08A" text-anchor="middle">b</text><text x="248" y="170" font-family="Caveat,cursive" font-size="34" font-style="italic" font-weight="700" fill="#B8570A" text-anchor="middle">c</text>
+</svg></div></div></div>
+<aside>Урок открытия новых знаний (деятельностный метод), 45 минут, 8 класс. Тема раздела — «Четырёхугольники/Площадь» (теорема Пифагора как следующий шаг после площадей). Предыдущие уроки: площади прямоугольника, квадрата, параллелограмма, треугольника, трапеции; понятие квадратного корня. Оборудование: тетради в клетку, линейка, простой карандаш, цветные ручки; при желании — бумажные прямоугольные треугольники (4 штуки на пару) для проверки доказательства руками. О картинке: Пифагор с закрытыми глазами — «нос» у него в форме прямоугольного треугольника с катетами a, b и гипотенузой c. Можно спросить класс: «Что у Пифагора вместо носа?» — так мы заранее настраиваем внимание на нужную фигуру. Интерактивы в презентации (окна с ползунками и кнопками) запускает учитель со своего экрана: ученики смотрят в трансляцию и подсказывают, куда двигать. Телефоны для этого не нужны. Отдельная страница «Лаборатория Пифагора» — для самостоятельного исследования дома. Слайд 2 (скрыт) — технологическая карта, клавиша M.</aside>
+</section>
+<section id="map" data-teacher="1">
+<div style="display:flex"><p class="pill2">Для учителя · слайд скрыт при показе</p></div><h2 style="margin-top:24px">Структура урока: 45 минут</h2><div style="margin-top:20px"><table class="tb" style="font-size:24px;width:1776px"><tr><th style="width:34%">Этап урока</th><th style="width:6%">Мин</th><th style="width:46%">Что происходит</th><th style="width:14%">Слайды</th></tr><tr><td style="text-align:left">1. Мотивация к учебной деятельности</td><td>2</td><td style="text-align:left">Задача про лестницу: нужно найти длину, которую не измерить</td><td>3–4</td></tr><tr><td style="text-align:left">2. Актуализация знаний</td><td>8</td><td style="text-align:left">Повторить катеты/гипотенузу, площади, квадраты и корни, блиц по площадям</td><td>5–9</td></tr><tr><td style="text-align:left">3. Построение проекта: тема, цель, план</td><td>4</td><td style="text-align:left">Тема, цель и план: исследуем, догадаемся, проверим, докажем</td><td>10–11</td></tr><tr><td style="text-align:left">4. Реализация проекта (открытие знаний)</td><td>9</td><td style="text-align:left">Квадраты на сторонах → таблица → гипотеза → контрпример (не прямоугольный) → доказательство перекладыванием → теорема → что можно найти → первое применение</td><td>12–18</td></tr><tr><td style="text-align:left">5. Первичное закрепление с проговариванием</td><td>6</td><td style="text-align:left">Алгоритм вслух; найти гипотенузу и катет</td><td>19–21</td></tr><tr><td style="text-align:left">6. Самостоятельная работа с самопроверкой</td><td>7</td><td style="text-align:left">Два варианта по три задачи, проверка по эталону</td><td>22–24</td></tr><tr><td style="text-align:left">7. Включение в систему знаний и повторение</td><td>5</td><td style="text-align:left">Теорема + площади в нестандартных задачах; блиц по площадям; формулы</td><td>25–28</td></tr><tr><td style="text-align:left">8. Рефлексия учебной деятельности</td><td>3</td><td style="text-align:left">План и цель, светофор, домашнее задание</td><td>29–31</td></tr></table></div>
+<aside>Скрытый слайд-подсказка. Номера слайдов указаны с учётом того, что скрытый слайд тоже считается в нумерации (номер в углу = номер в списке). Слайдов больше, чем нужно на 45 минут: это запас. Если времени мало: на этапе 2 пропустите слайд 9 (блиц по площадям — он будет ещё на этапе 7), на этапе 4 слайд 15 (перекладывание треугольников) можно показать за минуту, на этапе 7 выберите одну пару задач.</aside>
+</section>
+<section id="s03">
+<div class="hd"><p class="pill">Этап 1 · Мотивация · 2 мин</p><div class="steps"><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Готовы к уроку?</h2><div style="display:flex;gap:40px;margin-top:30px"><div style="width:1000px;display:flex;flex-direction:column;gap:22px"><div class="card " style="padding:30px 34px"><p style="font-size:40px;"><b>На столе:</b> тетрадь в клетку, линейка, простой карандаш, ручка.</p></div><div class="card " style="padding:30px 34px"><p style="font-size:40px;"><b>Сегодня мы:</b> будем измерять, считать, делать выводы и проверять их — как настоящие исследователи.</p></div><div class="card " style="padding:30px 34px"><p style="font-size:40px;"><b>Правило работы:</b> сначала думаю сам — потом советуюсь с соседом — потом проверяю по эталону.</p></div></div><div class="card y" style="width:736px;display:flex;flex-direction:column;justify-content:center;gap:18px"><p style="font-size:32px;color:#B8570A;font-weight:800">Девиз урока</p><h2 style="font-size:68px;line-height:1.1">Не заучи — открой!</h2><p style="font-size:38px;">Теорему, которую знают все школьники мира, вы сегодня найдёте и докажете сами.</p></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 1. Мотивация (2 мин). Деятельность учителя: приветствие, проверка готовности, настрой «надо — могу — хочу»: «Сегодня вы сами найдёте формулу, которой пользуются строители, штурманы и программисты». Деятельность учеников: проверяют рабочее место, проговаривают правила. УУД: регулятивные (самоорганизация), личностные (мотивация).</aside>
+</section>
+<section id="s04">
+<div class="hd"><p class="pill">Этап 1 · Мотивация · 2 мин</p><div class="steps"><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Задача, которую нельзя измерить</h2><div style="display:flex;gap:36px;margin-top:20px"><div style="width:900px"><div class="card" style="width:900px;padding:12px"><div style="position:relative;width:876px;height:640px"><svg width="876" height="640" viewBox="0 0 876 640" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="672.9,533.7 719.8,533.7 719.8,111.0 672.9,111.0" fill="#D8C3A5" stroke="#1D2346" stroke-width="3" stroke-linejoin="round"/><line x1="156.2" y1="533.7" x2="719.8" y2="533.7" stroke="#1D2346" stroke-width="5" stroke-linecap="round"/><line x1="419.2" y1="533.7" x2="672.9" y2="195.5" stroke="#B8570A" stroke-width="8" stroke-linecap="round"/><line x1="419.2" y1="533.7" x2="672.9" y2="533.7" stroke="#2F5F9E" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 7"/><line x1="672.9" y1="533.7" x2="672.9" y2="195.5" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 7"/><path d="M652.9 533.7L652.9 513.7L672.9 513.7" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:455.1px;top:345.4px;width:83px;font-size:32px;color:#B8570A;font-weight:400;">5 м</p><p class="lb" style="left:504.5px;top:550.5px;width:83px;font-size:32px;color:#2F5F9E;font-weight:400;">3 м</p><p class="lb" style="left:716.8px;top:345.4px;width:43px;font-size:32px;color:#2E7D32;font-weight:400;">?</p></div></div></div><div style="width:840px;display:flex;flex-direction:column;gap:22px"><div class="card y" style="padding:30px 34px"><p style="font-size:40px;">Лестница длиной 5 м стоит у стены. Нижний конец — в 3 м от стены. <b>На какой высоте верхний конец?</b></p></div><div class="fragment" data-fragment-index="1"><div class="card " style="padding:30px 34px"><p style="font-size:38px;">Лестницу не сдвинуть, высоту рулеткой не достать… Можно ли <b>вычислить</b> её, зная только две длины?</p></div></div><div class="fragment" data-fragment-index="2"><div class="card b" style="padding:30px 34px"><p style="font-size:38px;">Эту задачу люди решали более 2500 лет назад — и придумал, как это делать, <b>Пифагор</b>. Сегодня и мы научимся.</p></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 1 (окончание). Проблемная ситуация из жизни. Дайте классу 20–30 секунд, пусть выскажут догадки (на глаз 4 м — и это верный ответ, но как это доказать вычислением?). Щелчок 1 — вопрос «можно ли вычислить?» — создаёт мотив: хочу уметь. Щелчок 2 — исторический мостик к теме. Ответ 4 м мы получим после открытия теоремы (этап 4, возврат к задаче — по желанию в конце урока на слайде 34). Не называйте формулу сейчас!</aside>
+</section>
+<section id="s05">
+<div class="hd"><p class="pill">Этап 2 · Актуализация знаний · 8 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Вспоминаем: прямоугольный треугольник</h2><div style="display:flex;gap:36px;margin-top:20px"><div style="width:860px"><div class="card" style="width:860px;padding:12px"><div style="position:relative;width:836px;height:640px"><svg width="836" height="640" viewBox="0 0 836 640" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="298.0,480.0 538.0,480.0 298.0,160.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M322.0 480.0L322.0 456.0L298.0 456.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:399.0px;top:497.0px;width:66px;font-size:34px;color:#B8570A;font-weight:400;"><i>BC</i></p><p class="lb" style="left:221.6px;top:270.7px;width:66px;font-size:34px;color:#B8570A;font-weight:400;"><i>AC</i></p><p class="lb" style="left:415.1px;top:259.4px;width:66px;font-size:34px;color:#B8570A;font-weight:400;"><i>AB</i></p><p class="lb" style="left:258.7px;top:486.4px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>C</i></p><p class="lb" style="left:543.8px;top:479.9px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>B</i></p><p class="lb" style="left:266.9px;top:115.2px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>A</i></p></div></div><p style="font-size:34px;margin-top:12px;color:#6E5A46"><i>ABC</i>: ∠<i>C</i> = 90°</p></div><div style="width:880px;display:flex;flex-direction:column;gap:16px"><div class="card" style="padding:20px 28px"><p style="font-size:34px;font-weight:800">Какой треугольник называют прямоугольным?</p><div class="fragment" data-fragment-index="1"><p style="font-size:34px;color:#2E7D32;margin-top:6px">Треугольник, у которого один угол прямой (90°).</p></div></div><div class="card" style="padding:20px 28px"><p style="font-size:34px;font-weight:800">Как называются стороны, образующие прямой угол?</p><div class="fragment" data-fragment-index="2"><p style="font-size:34px;color:#2E7D32;margin-top:6px">Катеты: <i>AC</i> и <i>BC</i>. Обозначим их <i>b</i> и <i>a</i>.</p></div></div><div class="card" style="padding:20px 28px"><p style="font-size:34px;font-weight:800">Как называется сторона против прямого угла?</p><div class="fragment" data-fragment-index="3"><p style="font-size:34px;color:#2E7D32;margin-top:6px">Гипотенуза: <i>AB</i>. Обозначим её <i>c</i>.</p></div></div><div class="card" style="padding:20px 28px"><p style="font-size:34px;font-weight:800">Какая сторона длиннее всех? Чему равна сумма острых углов?</p><div class="fragment" data-fragment-index="4"><p style="font-size:34px;color:#2E7D32;margin-top:6px">Гипотенуза длиннее любого катета. ∠<i>A</i> + ∠<i>B</i> = 90°.</p></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2. Актуализация (6 мин). Сначала вспоминаем, что такое прямоугольный треугольник и как называются его стороны, — именно это нужно для открытия, поэтому повторяем ДО теоремы. Фронтальный опрос, ответы по щелчку. Дополнительно: ввели обозначения a, b, c — они понадобятся дальше. Деятельность учеников: воспроизводят определения. УУД: познавательные (воспроизведение), коммуникативные (речь).</aside>
+</section>
+<section id="s06">
+<div class="hd"><p class="pill">Этап 2 · Актуализация знаний · 8 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Игра: назови катеты и гипотенузу</h2><div style="margin-top:14px"><div class="wg" data-w="sides" style="width:1776px;height:800px;--fs:38px"></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2 (продолжение). Интерактив на экране учителя: треугольник появляется в произвольном положении, три стороны подсвечиваются по очереди — ученики хором называют «катет» или «гипотенуза»; кнопка «Показать названия» проверяет. Цель — убрать привычку считать гипотенузой «ту, что снизу». Достаточно 5–6 треугольников (1–2 минуты). Телефоны не нужны — отвечают голосом.</aside>
+</section>
+<section id="s07">
+<div class="hd"><p class="pill">Этап 2 · Актуализация знаний · 8 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Устно: площади фигур</h2><div style="display:flex;gap:48px;margin-top:26px"><div class="card" style="width:408px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 16px"><div style="width:376px;height:250px;position:relative"><div style="position:relative;width:376px;height:250px"><svg width="376" height="250" viewBox="0 0 376 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="78.6,187.5 297.4,187.5 297.4,62.5 78.6,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/></svg><p class="lb" style="left:134.0px;top:199.1px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">7 см</p><p class="lb" style="left:313.4px;top:104.6px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">4 см</p></div></div><p style="font-size:32px;text-align:center;line-height:1.25">Прямоугольник 7 см × 4 см</p><div class="fragment" data-fragment-index="1"><p style="font-size:48px;font-weight:800;color:#2E7D32">28 см²</p></div></div><div class="card" style="width:408px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 16px"><div style="width:376px;height:250px;position:relative"><div style="position:relative;width:376px;height:250px"><svg width="376" height="250" viewBox="0 0 376 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="125.5,187.5 250.5,187.5 250.5,62.5 125.5,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/></svg><p class="lb" style="left:134.0px;top:199.1px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">6 см</p></div></div><p style="font-size:32px;text-align:center;line-height:1.25">Квадрат со стороной 6 см</p><div class="fragment" data-fragment-index="2"><p style="font-size:48px;font-weight:800;color:#2E7D32">36 см²</p></div></div><div class="card" style="width:408px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 16px"><div style="width:376px;height:250px;position:relative"><div style="position:relative;width:376px;height:250px"><svg width="376" height="250" viewBox="0 0 376 250" xmlns="http://www.w3.org/2000/svg" aria-label="Параллелограмм"><polygon points="45.1,185.0 255.7,185.0 330.9,45.0 120.3,45.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><line x1="120.3" y1="45.0" x2="120.3" y2="185.0" stroke="#2F5F9E" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 7"/><path d="M120.3 167.0L138.3 167.0L138.3 185.0" fill="none" stroke="#2F5F9E" stroke-width="3"/></svg><p class="lb" style="left:98.9px;top:199.8px;width:103px;font-size:32px;color:#B8570A;font-weight:700;font-style:normal;">9 см</p><p class="lb" style="left:102.8px;top:95.8px;width:103px;font-size:32px;color:#2F5F9E;font-weight:700;">5 см</p></div></div><p style="font-size:32px;text-align:center;line-height:1.25">Параллелограмм: сторона 9 см, высота 5 см</p><div class="fragment" data-fragment-index="3"><p style="font-size:48px;font-weight:800;color:#2E7D32">45 см²</p></div></div><div class="card" style="width:408px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 16px"><div style="width:376px;height:250px;position:relative"><div style="position:relative;width:376px;height:250px"><svg width="376" height="250" viewBox="0 0 376 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="141.1,187.5 234.9,187.5 141.1,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M165.1 187.5L165.1 163.5L141.1 163.5" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:150.1px;top:210.1px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">6 см</p><p class="lb" style="left:32.0px;top:67.8px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">8 см</p></div></div><p style="font-size:32px;text-align:center;line-height:1.25">Прямоугольный треугольник, катеты 6 см и 8 см</p><div class="fragment" data-fragment-index="4"><p style="font-size:48px;font-weight:800;color:#2E7D32">24 см²</p></div></div></div><p style="font-size:36px;margin-top:30px;color:#B8570A;font-weight:800">Площадь квадрата со стороной <i>a</i> равна <i>a</i>² — запомни: нам это очень пригодится.</p><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2 (продолжение). Устный счёт по площадям — ответы по щелчку. Все четыре формулы нужны сегодня: квадрат (a²) и площадь прямоугольного треугольника (½ab) станут главными героями открытия. Обратите внимание, как ученики записывают единицы площади (см², а не см). Если класс «плавает» — задайте вопрос: «а как найти сторону квадрата, если известна его площадь?» (это подведёт к корню).</aside>
+</section>
+<section id="s08">
+<div class="hd"><p class="pill">Этап 2 · Актуализация знаний · 8 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Квадраты и корни: разминка</h2><div style="margin-top:14px"><div class="wg" data-w="squares_drill" style="width:1776px;height:780px;--fs:46px"></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2 (продолжение). Тренажёр на экране учителя: «n² = ?», «√ = ?», «a² + b² = ?», режим «Таблица» — шпаргалка квадратов до 20. Цель — довести табличные квадраты и корни до автоматизма: без этого теорема превращается в мучение. Формат: учитель вызывает ученика, тот отвечает вслух, учитель вводит ответ. Серия верных ответов подсчитывается, можно соревноваться «ряд против ряда». 2 минуты.</aside>
+</section>
+<section id="s09">
+<div class="hd"><p class="pill">Этап 2 · Актуализация знаний · 8 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Блиц по площадям</h2><div style="margin-top:14px"><div class="wg" data-w="areas" style="width:1776px;height:800px;--fs:38px"></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2 (продолжение). Блиц на экране учителя: фигура с размерами — ученики считают площадь, кнопка «Показать ответ» открывает решение. Чипы сверху — выбор типов фигур (прямоугольник, квадрат, параллелограмм, треугольник, прямоугольный треугольник, трапеция, «найди сторону по площади»). Учёба «по площадям» — ваше главное оружие против незнания формул: делайте блиц регулярно (по 2–3 минуты в начале каждого урока). Если времени на этапе 2 не хватает, пропустите этот слайд — блиц повторится на этапе 7 (слайд 27).</aside>
+</section>
+<section id="s12" class="dark">
+<div class="hd"><p class="pill">Этап 3 · Проект · 4 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="display:flex;flex-direction:column;gap:48px;margin-top:130px"><p style="font-size:36px;color:#F9C393;font-weight:800">Тема урока</p><h1 style="font-size:120px">Теорема Пифагора</h1><div class="fragment" data-fragment-index="1"><p style="font-size:52px;color:#FBF3E6">Цель: найти связь между длинами сторон прямоугольного треугольника и научиться ею пользоваться.</p></div><div class="fragment" data-fragment-index="2"><p style="font-size:42px;color:#E9DCC4">Как искать связь? Измерять, считать, сравнивать — и проверять догадку на разных треугольниках.</p></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 3. Построение проекта (4 мин). Дети сами формулируют тему (по проблемной ситуации с лестницей: «связь сторон прямоугольного треугольника») и цель; учитель открывает формулировки по клику. Название темы — «Теорема Пифагора» — можно не раскрывать заранее, а получить от класса, когда он сформулирует цель, и только после этого добавить: «Эту связь открыл (или доказал) Пифагор». Вопросы: «Какова тема урока?», «Что мы хотим найти?», «Как будем искать?».</aside>
+</section>
+<section id="s13">
+<div class="hd"><p class="pill">Этап 3 · Проект · 4 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">План урока</h2><div style="display:flex;flex-direction:column;gap:22px;margin-top:28px"><div class="fragment" data-fragment-index="1"><div class="card" style="display:flex;align-items:center;gap:24px;padding:26px 30px"><div class="nb"><p>1</p></div><p style="font-size:44px;flex:1">Построить квадраты на сторонах и посчитать их площади</p></div></div><div class="fragment" data-fragment-index="2"><div class="card" style="display:flex;align-items:center;gap:24px;padding:26px 30px"><div class="nb"><p>2</p></div><p style="font-size:44px;flex:1">Заметить закономерность и сформулировать догадку</p></div></div><div class="fragment" data-fragment-index="3"><div class="card" style="display:flex;align-items:center;gap:24px;padding:26px 30px"><div class="nb"><p>3</p></div><p style="font-size:44px;flex:1">Проверить догадку: всегда ли она верна? А если угол не прямой?</p></div></div><div class="fragment" data-fragment-index="4"><div class="card" style="display:flex;align-items:center;gap:24px;padding:26px 30px"><div class="nb"><p>4</p></div><p style="font-size:44px;flex:1">Доказать догадку с помощью площадей</p></div></div><div class="fragment" data-fragment-index="5"><div class="card" style="display:flex;align-items:center;gap:24px;padding:26px 30px"><div class="nb"><p>5</p></div><p style="font-size:44px;flex:1">Записать теорему и научиться применять её к задачам</p></div></div></div><p style="font-size:32px;margin-top:24px;color:#6E5A46">К плану вернёмся в конце урока и проверим, всё ли выполнили.</p><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 3 (окончание). План составляется вместе с классом; пункты открываются по щелчку. Важно: в плане уже есть «проверить» и «доказать» — мы показываем детям, что математик не верит догадке без проверки и доказательства. План остаётся на доске для рефлексии на этапе 8.</aside>
+</section>
+<section id="s14">
+<div class="hd"><p class="pill">Этап 4 · Открытие знаний · 9 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Шаг 1: квадраты на сторонах</h2><div style="margin-top:14px"><div class="wg" data-w="squares" data-opt='{"noangle": 1}' style="width:1776px;height:800px;--fs:34px"></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4. Реализация проекта (9 мин). Исследование 1. Интерактив на экране учителя: прямоугольный треугольник с катетами a и b (ползунки), на каждой стороне построен квадрат, показаны площади. Кнопка «Записать в таблицу» добавляет строку: a², b², c². Кнопка «Показать сравнение» оставьте нажатой только в конце — после того как класс сам сформулировал вывод. Порядок: 1) предложите детям угадать площадь квадрата на гипотенузе, 2) добавьте в таблицу 4–5 разных треугольников (3-4, 6-8, 5-12, 1-1, 2-3), 3) спросите: «Что вы заметили в последних трёх столбцах?». Пусть дети сами сравнят числа в таблице интерактива (S₁, S₂, S₃) и скажут, что заметили. Не подсказывайте закономерность — пусть заметят.</aside>
+</section>
+<section id="s16">
+<div class="hd"><p class="pill">Этап 4 · Открытие знаний · 9 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Догадка</h2><div style="display:flex;gap:36px;margin-top:20px"><div style="width:860px"><div class="card" style="width:860px;padding:12px"><div style="position:relative;width:836px;height:640px"><svg width="836" height="640" viewBox="0 0 836 640" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="310.9,400.3 525.1,400.3 525.1,614.4 310.9,614.4" fill="#D9E7F7" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><polygon points="310.9,400.3 310.9,239.7 150.4,239.7 150.4,400.3" fill="#CFE8C2" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><polygon points="525.1,400.3 310.9,239.7 471.5,25.6 685.6,186.2" fill="#EBDDF7" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><polygon points="310.9,400.3 525.1,400.3 310.9,239.7" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M330.9 400.3L330.9 380.3L310.9 380.3" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:318.0px;top:486.9px;width:200px;font-size:34px;color:#2F5F9E;font-weight:700;font-style:normal;"><i>a</i>² = 16</p><p class="lb" style="left:130.7px;top:299.6px;width:200px;font-size:34px;color:#2E7D32;font-weight:700;font-style:normal;"><i>b</i>² = 9</p><p class="lb" style="left:398.3px;top:192.5px;width:200px;font-size:34px;color:#6A4C93;font-weight:700;font-style:normal;"><i>c</i>² = 25</p></div></div><p style="font-size:30px;margin-top:12px;color:#6E5A46">Квадраты на сторонах треугольника 3 – 4 – 5</p></div><div style="width:880px;display:flex;flex-direction:column;gap:18px"><div class="card" style="padding:22px 28px"><p style="font-size:38px;font-weight:800">Что общего у всех треугольников, которые мы рассмотрели?</p></div><div class="card y fragment" data-fragment-index="1" style="padding:24px 30px"><p style="font-size:38px;"><b>Гипотеза.</b> Площадь квадрата, построенного на гипотенузе, равна сумме площадей квадратов, построенных на катетах:</p><div style="margin-top:14px"><p style="font-size:76px;line-height:1;font-family:'PT Serif',Georgia,serif;color:#1D2346"><i>c</i>² = <i>a</i>² + <i>b</i>²</p></div></div><div class="card b fragment" data-fragment-index="2" style="padding:22px 28px"><p style="font-size:36px;">Но это пока лишь догадка: мы проверили всего несколько треугольников. Всегда ли так? Только ли для прямоугольных?</p></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4 (продолжение). Формулировка гипотезы. Пусть сначала ученики скажут своими словами (площадь одного квадрата равна сумме двух других). Щелчок 1 — строгая формулировка с формулой. Щелчок 2 — важный педагогический ход: «догадка ≠ доказательство». Мы проверили 4 треугольника — а их бесконечно много. Дальше два шага: (1) проверить на неподходящих треугольниках (контрпример), (2) доказать. УУД: познавательные (анализ, выдвижение гипотезы), регулятивные (планирование проверки).</aside>
+</section>
+<section id="s17">
+<div class="hd"><p class="pill">Этап 4 · Открытие знаний · 9 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Шаг 2: проверяем — а если угол не прямой?</h2><div style="margin-top:14px"><div class="wg" data-w="squares" style="width:1776px;height:800px;--fs:34px"></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4 (продолжение). Проверка гипотезы на том же интерактиве. Переключите режим «Меняем угол» и двигайте ползунок угла C. Пусть ученики сами сравнят площади (S₁ + S₂ и S₃); кнопка «Показать сравнение» — для проверки: при 90° площади сходятся (a² + b² = c²), а при 70° или 110° — нет (при остром c² &lt; a² + b², при тупом c² &gt; a² + b²). Вывод для детей: равенство работает именно для прямого угла! Это важная часть теоремы: «в прямоугольном треугольнике». Спросите: «Как это использовать?» (теорема работает только для прямоугольного треугольника — поэтому слова «прямоугольный» в формулировке нельзя терять). Если интерактив подвисает, достаточно трёх положений ползунка.</aside>
+</section>
+<section id="s18">
+<div class="hd"><p class="pill">Этап 4 · Открытие знаний · 9 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Шаг 3: доказываем. Перекладываем треугольники</h2><div style="margin-top:14px"><div class="wg" data-w="proof" style="width:1776px;height:800px;--fs:34px"></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4 (продолжение). Доказательство «по площадям» (одно из самых наглядных). Интерактив: квадрат со стороной a + b, внутри четыре одинаковых прямоугольных треугольника. Кнопка «Переложить» плавно перемещает треугольники из расклада 1 в расклад 2. Сначала ученики сами объясняют, что происходит; кнопка «Показать вывод» открывает числа и итог только в конце. Вопросы: 1) Что осталось в раскладе 1? (квадрат со стороной c — площадь c²). 2) Что осталось в раскладе 2? (два квадрата — a² и b²). 3) Что не изменилось? (большой квадрат и четыре треугольника — те же по площади). Вывод: c² = a² + b². Ползунки a и b показывают, что рассуждение не зависит от чисел. Если есть бумажные треугольники — можно выложить расклады руками на парте.</aside>
+</section>
+<section id="s20" class="dark">
+<div class="hd"><p class="pill">Этап 4 · Открытие знаний · 9 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="display:flex;gap:40px;margin-top:36px;height:780px;align-items:center"><div style="width:1180px;display:flex;flex-direction:column;justify-content:center;gap:32px"><p style="font-size:32px;color:#F9C393;font-weight:800;letter-spacing:1px">ТЕОРЕМА ПИФАГОРА · Запиши в тетрадь</p><h2 style="font-size:56px;line-height:1.2">В прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов</h2><div style="display:flex;gap:60px;align-items:center"><p style="font-size:100px;line-height:1;font-family:'PT Serif',Georgia,serif;color:#FBF3E6"><i>c</i>² = <i>a</i>² + <i>b</i>²</p></div><p style="font-size:34px;color:#E9DCC4">Иначе: площадь квадрата на гипотенузе равна сумме площадей квадратов на катетах.</p></div><div style="width:540px;display:flex;flex-direction:column;align-items:center"><div style="background:#FBF3E6;border-radius:36px;padding:20px 30px 0 30px"><svg width="380" height="475" viewBox="0 0 420 525" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Улыбающийся Пифагор с закрытыми глазами и носом в форме прямоугольного треугольника">
+<ellipse cx="190" cy="508" rx="150" ry="12" fill="#C9B79B" opacity=".45"/>
+<path d="M60 525 L72 400 Q80 352 130 340 L250 340 Q300 352 308 400 L322 525 Z" fill="#FFFDF8" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<path d="M130 340 Q190 392 250 340" fill="none" stroke="#1D2346" stroke-width="5"/>
+<path d="M118 372 Q128 430 120 500" fill="none" stroke="#D9CBB4" stroke-width="4"/>
+<path d="M262 372 Q252 430 262 500" fill="none" stroke="#D9CBB4" stroke-width="4"/>
+<path d="M120 150 Q100 60 190 52 Q290 56 270 150 L274 300 Q230 372 190 372 Q150 372 116 300 Z" fill="#4A2F1B" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#4A2F1B" stroke="#1D2346" stroke-width="5">
+<circle cx="112" cy="130" r="24"/><circle cx="96" cy="170" r="22"/><circle cx="104" cy="214" r="22"/><circle cx="116" cy="256" r="22"/>
+<circle cx="278" cy="130" r="24"/><circle cx="294" cy="170" r="22"/><circle cx="286" cy="214" r="22"/><circle cx="274" cy="256" r="22"/>
+<circle cx="150" cy="62" r="24"/><circle cx="190" cy="48" r="26"/><circle cx="232" cy="62" r="24"/>
+</g>
+<path d="M126 150 Q124 88 190 84 Q258 88 262 150 Q262 205 238 232 L146 232 Q126 205 126 150 Z" fill="#F7D3AE" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<path d="M134 232 Q130 300 190 330 Q250 300 246 232 Q214 262 190 262 Q166 262 134 232 Z" fill="#4A2F1B"/>
+<path d="M150 292 Q190 316 230 292" fill="none" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round"/>
+<path d="M148 128 Q164 116 180 126" fill="none" stroke="#2A190E" stroke-width="9" stroke-linecap="round"/>
+<path d="M214 126 Q230 116 246 128" fill="none" stroke="#2A190E" stroke-width="9" stroke-linecap="round"/>
+<path d="M150 150 Q164 164 180 150" fill="none" stroke="#1D2346" stroke-width="6" stroke-linecap="round"/>
+<path d="M216 150 Q232 164 246 150" fill="none" stroke="#1D2346" stroke-width="6" stroke-linecap="round"/>
+<circle cx="146" cy="188" r="15" fill="#F59C8C" opacity=".6"/>
+<circle cx="246" cy="196" r="15" fill="#F59C8C" opacity=".6"/>
+<path d="M196 150 L196 226 L258 226 Z" fill="#F3B98A" stroke="#1D2346" stroke-width="5" stroke-linejoin="round"/>
+<path d="M196 212 L210 212 L210 226" fill="none" stroke="#1D2346" stroke-width="3.5"/>
+<path d="M170 262 Q192 274 214 262" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<text x="180" y="196" font-family="Caveat,cursive" font-size="34" font-style="italic" font-weight="700" fill="#B8570A" text-anchor="middle">a</text><text x="228" y="258" font-family="Caveat,cursive" font-size="34" font-style="italic" font-weight="700" fill="#FFD08A" text-anchor="middle">b</text><text x="248" y="170" font-family="Caveat,cursive" font-size="34" font-style="italic" font-weight="700" fill="#B8570A" text-anchor="middle">c</text>
+</svg></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4 (результат). Формулируем теорему (читаем хором). Ученики записывают формулировку и формулу в тетрадь и в рамочку. Типичная ошибка: «квадрат гипотенузы равен квадрату катетов» (потерялась СУММА) или «сумме катетов» (потерялись квадраты). Попросите соседа проверить формулировку друг у друга. Картинка: нос Пифагора — прямоугольный треугольник со сторонами a, b, c: запоминается легче.</aside>
+</section>
+<section id="s22">
+<div class="hd"><p class="pill">Этап 4 · Открытие знаний · 9 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Что можно найти по теореме?</h2><div style="display:flex;gap:36px;margin-top:20px"><div style="width:760px"><div class="card" style="width:760px;padding:12px"><div style="position:relative;width:736px;height:600px"><svg width="736" height="600" viewBox="0 0 736 600" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="255.5,450.0 480.5,450.0 255.5,150.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M279.5 450.0L279.5 426.0L255.5 426.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:358.5px;top:464.2px;width:45px;font-size:34px;color:#B8570A;font-weight:400;"><i>a</i></p><p class="lb" style="left:195.5px;top:254.6px;width:45px;font-size:34px;color:#B8570A;font-weight:400;"><i>b</i></p><p class="lb" style="left:372.6px;top:243.5px;width:45px;font-size:34px;color:#B8570A;font-weight:400;"><i>c</i></p><p class="lb" style="left:216.2px;top:456.4px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>C</i></p><p class="lb" style="left:486.3px;top:449.9px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>B</i></p><p class="lb" style="left:224.4px;top:105.2px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>A</i></p></div></div></div><div style="width:980px;display:flex;flex-direction:column;gap:18px"><div class="card" style="padding:22px 28px"><p style="font-size:36px;font-weight:800">Известны катеты — ищем <b>гипотенузу</b>:</p><div class="fragment" data-fragment-index="1"><p style="font-size:44px;font-family:'PT Serif',serif;margin-top:6px;color:#2E7D32"><i>c</i>² = <i>a</i>² + <i>b</i>², поэтому <i>c</i> = √(<i>a</i>² + <i>b</i>²)</p></div></div><div class="card" style="padding:22px 28px"><p style="font-size:36px;font-weight:800">Известны гипотенуза и катет — ищем <b>катет</b>:</p><div class="fragment" data-fragment-index="2"><p style="font-size:44px;font-family:'PT Serif',serif;margin-top:6px;color:#2E7D32"><i>a</i>² = <i>c</i>² − <i>b</i>², поэтому <i>a</i> = √(<i>c</i>² − <i>b</i>²)</p></div></div><div class="card y fragment" data-fragment-index="3" style="padding:22px 28px"><p style="font-size:36px;"><b>Запомни:</b> под корнем гипотенузы — <b>сумма</b>, под корнем катета — <b>разность</b>. Гипотенуза всегда самая длинная сторона.</p></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4 (следствия). Из теоремы выводим два типа задач: найти гипотенузу (сумма квадратов, потом корень) и найти катет (разность квадратов, потом корень). Ответы по щелчку. Контрольный вопрос для самопроверки: гипотенуза не может быть меньше катета. Если у ученика при вычислении катета получилось больше гипотенузы — он перепутал, что искать. Это самая частая ошибка: сложили вместо вычитания.</aside>
+</section>
+<section id="s23">
+<div class="hd"><p class="pill">Этап 4 · Открытие знаний · 9 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Первое применение: катеты 5 и 12</h2><div style="display:flex;gap:36px;margin-top:16px"><div class="card" style="width:760px;padding:10px"><div style="position:relative;width:736px;height:560px"><svg width="736" height="560" viewBox="0 0 736 560" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="309.7,420.0 426.3,420.0 309.7,140.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M333.7 420.0L333.7 396.0L309.7 396.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:352.8px;top:434.6px;width:45px;font-size:34px;color:#B8570A;font-weight:400;">5</p><p class="lb" style="left:245.4px;top:222.0px;width:66px;font-size:34px;color:#B8570A;font-weight:400;">12</p><p class="lb" style="left:325.2px;top:207.6px;width:129px;font-size:34px;color:#B8570A;font-weight:400;"><i>c</i> = ?</p></div></div><div style="width:980px;display:flex;flex-direction:column;gap:16px"><div class="fragment" data-fragment-index="1"><div class="card g"><p style="font-size:42px;font-family:'PT Serif',serif"><i>c</i>² = 5² + 12² = 25 + 144 = 169</p><p style="font-size:44px;font-family:'PT Serif',serif;margin-top:6px"><i>c</i> = √169 = <b>13 см</b></p></div></div><p style="font-size:32px;font-weight:800;color:#B8570A;margin-top:6px">Какие неверные ответы получаются, если ошибиться?</p><div class="card" style="padding:20px 28px"><p style="font-size:34px;font-weight:800">17</p><div class="fragment" data-fragment-index="2"><p style="font-size:34px;color:#2E7D32;margin-top:6px">Сложили катеты: 5 + 12. Но складывать надо квадраты, а потом извлекать корень.</p></div></div><div class="card" style="padding:20px 28px"><p style="font-size:34px;font-weight:800">60</p><div class="fragment" data-fragment-index="3"><p style="font-size:34px;color:#2E7D32;margin-top:6px">Перемножили катеты. Длина гипотенузы от произведения не зависит так.</p></div></div><div class="card" style="padding:20px 28px"><p style="font-size:34px;font-weight:800">30</p><div class="fragment" data-fragment-index="4"><p style="font-size:34px;color:#2E7D32;margin-top:6px">Нашли площадь ½ · 5 · 12, а нужна была длина стороны.</p></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4 (завершение). Первое применение теоремы: ученики сами убеждаются, что новое знание решает задачу про катеты 5 и 12, и разбирают типичные неверные ответы. Щелчок 1 — решение по теореме; щелчки 2–4 — анализ типичных ошибок (сложили катеты; перемножили; нашли площадь). Измерение линейкой даёт приближённый ответ, теорема — точный. Можно вернуться и к задаче про лестницу (слайд 4): лестница 5 м, нижний конец в 3 м от стены: 5² − 3² = 16, высота 4 м.</aside>
+</section>
+<section id="s24">
+<div class="hd"><p class="pill">Этап 5 · Первичное закрепление · 6 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Алгоритм: говорим вслух</h2><div style="display:flex;gap:40px;margin-top:20px"><div style="width:1010px;display:flex;flex-direction:column;gap:14px"><div class="fragment" data-fragment-index="1"><div class="card" style="display:flex;align-items:center;gap:24px;padding:22px 28px"><div class="nb"><p>1</p></div><p style="font-size:42px;">Назови катеты и гипотенузу (где прямой угол?).</p></div></div><div class="fragment" data-fragment-index="2"><div class="card" style="display:flex;align-items:center;gap:24px;padding:22px 28px"><div class="nb"><p>2</p></div><p style="font-size:42px;">Запиши теорему: <i>c</i>² = <i>a</i>² + <i>b</i>².</p></div></div><div class="fragment" data-fragment-index="3"><div class="card" style="display:flex;align-items:center;gap:24px;padding:22px 28px"><div class="nb"><p>3</p></div><p style="font-size:42px;">Подставь известные числа и найди квадрат неизвестной стороны.</p></div></div><div class="fragment" data-fragment-index="4"><div class="card" style="display:flex;align-items:center;gap:24px;padding:22px 28px"><div class="nb"><p>4</p></div><p style="font-size:42px;">Извлеки корень и запиши ответ с единицами.</p></div></div></div><div class="card y" style="width:726px;display:flex;flex-direction:column;gap:20px;align-self:flex-start"><p style="font-size:32px;font-weight:800;color:#B8570A">Расскажи соседу</p><p style="font-size:38px;">Своими словами: как найти третью сторону прямоугольного треугольника? Чем отличается поиск гипотенузы от поиска катета?</p><p style="font-size:32px;color:#6E5A46">Затем хором прочитайте теорему.</p></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 5. Первичное закрепление с проговариванием во внешней речи (6 мин). Сначала — алгоритм (по щелчку), затем работа в парах: один рассказывает, другой проверяет по слайду. Далее решаем задачи у доски с комментированием: ученик проговаривает каждый шаг по алгоритму.</aside>
+</section>
+<section id="s25">
+<div class="hd"><p class="pill">Этап 5 · Первичное закрепление · 6 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="height:10px"></div><div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>1</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Катеты прямоугольного треугольника 6 см и 8 см. Найдите гипотенузу.</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="349.8,201.0 450.2,201.0 349.8,67.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M373.8 201.0L373.8 177.0L349.8 177.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:362.1px;top:223.6px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">6 см</p><p class="lb" style="left:240.6px;top:76.8px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">8 см</p><p class="lb" style="left:374.8px;top:61.2px;width:129px;font-size:34px;color:#B8570A;font-weight:400;"><i>c</i> = ?</p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw"><i>c</i>² = <i>a</i>² + <i>b</i>²</p><p class="hw"><i>c</i>² = 6² + 8² = 36 + 64 = 100</p><p class="hw"><i>c</i> = √100 = 10</p><p class="hw">Ответ: 10 см</p></div></div></div></div><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>2</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Катеты прямоугольного треугольника 9 см и 12 см. Найдите гипотенузу.</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="3" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="489.3,201.0 310.7,201.0 489.3,67.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M465.3 201.0L465.3 177.0L489.3 177.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:303.6px;top:228.5px;width:129px;font-size:34px;color:#B8570A;font-weight:400;">12 см</p><p class="lb" style="left:500.7px;top:89.1px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">9 см</p><p class="lb" style="left:276.3px;top:69.2px;width:129px;font-size:34px;color:#B8570A;font-weight:400;"><i>c</i> = ?</p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="4" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw"><i>c</i>² = 9² + 12²</p><p class="hw"><i>c</i>² = 81 + 144 = 225</p><p class="hw"><i>c</i> = √225 = 15</p><p class="hw">Ответ: 15 см</p></div></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 5. Задачи решаются фронтально у доски (два ученика, каждый комментирует вслух по алгоритму), остальные — в тетрадях. Окно «Чертёж» — чтобы ученик перерисовал рисунок и отметил прямой угол; щелчок — подсказка-рисунок, следующий — образец решения. Обратите внимание: на втором рисунке треугольник повёрнут — гипотенуза не обязательно «наклонная справа». Ответы: 10 см; 15 см.</aside>
+</section>
+<section id="s26">
+<div class="hd"><p class="pill">Этап 5 · Первичное закрепление · 6 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="height:10px"></div><div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>3</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Гипотенуза прямоугольного треугольника 10 см, один из катетов 6 см. Найдите второй катет.</p><p style="font-size:24px;line-height:1.25;color:#2F5F9E;margin-top:4px">Подсказка: гипотенуза — это 10. Что теперь складываем, а что вычитаем?</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="349.8,67.0 450.2,67.0 349.8,201.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M373.8 67.0L373.8 91.0L349.8 91.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:362.1px;top:3.6px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">6 см</p><p class="lb" style="left:224.2px;top:154.3px;width:129px;font-size:34px;color:#B8570A;font-weight:400;"><i>b</i> = ?</p><p class="lb" style="left:374.8px;top:166.0px;width:129px;font-size:34px;color:#B8570A;font-weight:400;">10 см</p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw"><i>a</i>² + <i>b</i>² = <i>c</i>²</p><p class="hw">6² + <i>b</i>² = 10²</p><p class="hw"><i>b</i>² = 100 − 36 = 64</p><p class="hw"><i>b</i> = √64 = 8</p><p class="hw">Ответ: 8 см</p></div></div></div></div><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>4</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Гипотенуза прямоугольного треугольника 17 см, один из катетов 8 см. Найдите второй катет.</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="3" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="435.7,67.0 364.3,67.0 435.7,201.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M411.7 67.0L411.7 91.0L435.7 91.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:335.0px;top:5.3px;width:108px;font-size:34px;color:#B8570A;font-weight:400;">8 см</p><p class="lb" style="left:421.6px;top:160.8px;width:129px;font-size:34px;color:#B8570A;font-weight:400;"><i>b</i> = ?</p><p class="lb" style="left:307.3px;top:166.5px;width:129px;font-size:34px;color:#B8570A;font-weight:400;">17 см</p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="4" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw"><i>b</i>² = <i>c</i>² − <i>a</i>²</p><p class="hw"><i>b</i>² = 17² − 8² = 289 − 64</p><p class="hw"><i>b</i>² = 225</p><p class="hw"><i>b</i> = √225 = 15</p><p class="hw">Ответ: 15 см</p></div></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 5 (продолжение). Обратные задачи: найти катет по гипотенузе и катету. Типичная ошибка — сложить квадраты вместо вычитания (получится катет длиннее гипотенузы: проверка здравым смыслом — гипотенуза всегда самая длинная). Ответы: 8 см; 15 см.</aside>
+</section>
+<section id="s27">
+<div class="hd"><p class="pill">Этап 6 · Самостоятельная работа · 7 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="height:12px"></div><div style="display:flex;gap:48px"><div style="display:flex;flex-direction:column;gap:6px;width:560px"><div class="cond" style="width:560px;height:200px"><div class="nb"><p>1</p></div><div class="ct"><p style="font-size:28px;line-height:1.25">Катеты прямоугольного треугольника 7 см и 24 см. Найдите гипотенузу.</p></div></div><p class="lbl" style="margin-top:4px">Чертёж</p><div class="win" style="position:relative;width:560px;height:250px"><div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:0;width:554px;height:244px"><div style="position:relative;width:560px;height:250px"><svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="261.8,187.5 298.2,187.5 261.8,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M285.8 187.5L285.8 163.5L261.8 163.5" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:239.0px;top:208.3px;width:93px;font-size:28px;color:#B8570A;font-weight:400;">7 см</p><p class="lb" style="left:178.7px;top:60.1px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">24 см</p><p class="lb" style="left:238.9px;top:60.4px;width:110px;font-size:28px;color:#B8570A;font-weight:400;"><i>c</i> = ?</p></div></div></div><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:560px;height:320px"><svg width="560" height="320" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="560" height="320" fill="#FFFFFF"/><path d="M0 0V320M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320M0 0H560M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="557" height="317" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:2px;width:530px"><p class="hw"><i>c</i>² = 7² + 24² = 49 + 576</p><p class="hw"><i>c</i>² = 625</p><p class="hw"><i>c</i> = √625 = 25</p><p class="hw">Ответ: 25 см</p></div></div></div><div style="display:flex;flex-direction:column;gap:6px;width:560px"><div class="cond" style="width:560px;height:200px"><div class="nb"><p>2</p></div><div class="ct"><p style="font-size:28px;line-height:1.25">Гипотенуза 25 см, катет 20 см. Найдите второй катет.</p></div></div><p class="lbl" style="margin-top:4px">Чертёж</p><div class="win" style="position:relative;width:560px;height:250px"><div class="fragment" data-fragment-index="3" style="position:absolute;left:0;top:0;width:554px;height:244px"><div style="position:relative;width:560px;height:250px"><svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="363.3,187.5 196.7,187.5 363.3,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M339.3 187.5L339.3 163.5L363.3 163.5" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:195.4px;top:215.1px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">20 см</p><p class="lb" style="left:374.6px;top:83.4px;width:110px;font-size:28px;color:#B8570A;font-weight:400;"><i>b</i> = ?</p><p class="lb" style="left:170.6px;top:67.4px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">25 см</p></div></div></div><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:560px;height:320px"><svg width="560" height="320" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="560" height="320" fill="#FFFFFF"/><path d="M0 0V320M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320M0 0H560M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="557" height="317" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="4" style="position:absolute;left:18px;top:2px;width:530px"><p class="hw"><i>b</i>² = 25² − 20²</p><p class="hw"><i>b</i>² = 625 − 400 = 225</p><p class="hw"><i>b</i> = 15</p><p class="hw">Ответ: 15 см</p></div></div></div><div style="display:flex;flex-direction:column;gap:6px;width:560px"><div class="cond" style="width:560px;height:200px"><div class="nb"><p>3</p></div><div class="ct"><p style="font-size:28px;line-height:1.25">Стороны прямоугольника 8 см и 15 см. Найдите его диагональ.</p></div></div><p class="lbl" style="margin-top:4px">Чертёж</p><div class="win" style="position:relative;width:560px;height:250px"><div class="fragment" data-fragment-index="5" style="position:absolute;left:0;top:0;width:554px;height:244px"><div style="position:relative;width:560px;height:250px"><svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="162.8,187.5 397.2,187.5 397.2,62.5 162.8,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><line x1="162.8" y1="187.5" x2="397.2" y2="62.5" stroke="#B8570A" stroke-width="4" stroke-linecap="round"/></svg><p class="lb" style="left:225.0px;top:202.7px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">15 см</p><p class="lb" style="left:414.7px;top:108.2px;width:93px;font-size:28px;color:#B8570A;font-weight:400;">8 см</p><p class="lb" style="left:245.5px;top:78.2px;width:41px;font-size:28px;color:#B8570A;font-weight:400;"><i>d</i></p></div></div></div><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:560px;height:320px"><svg width="560" height="320" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="560" height="320" fill="#FFFFFF"/><path d="M0 0V320M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320M0 0H560M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="557" height="317" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="6" style="position:absolute;left:18px;top:2px;width:530px"><p class="hw">Диагональ делит прямоугольник</p><p class="hw">на два прямоугольных △.</p><p class="hw"><i>d</i>² = 8² + 15² = 64 + 225 = 289</p><p class="hw"><i>d</i> = 17</p><p class="hw">Ответ: 17 см</p></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 6. САМОСТОЯТЕЛЬНАЯ РАБОТА (7 мин), вариант 1. Каждый ученик работает один: чертёж в окне, решение — в клетчатом поле (или в тетради). Щелчок открывает подсказку-чертёж, следующий — образец решения: показывайте только при проверке. Ответы: 25 см; 15 см; 17 см.</aside>
+</section>
+<section id="s28">
+<div class="hd"><p class="pill">Этап 6 · Самостоятельная работа · 7 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="height:12px"></div><div style="display:flex;gap:48px"><div style="display:flex;flex-direction:column;gap:6px;width:560px"><div class="cond" style="width:560px;height:200px"><div class="nb"><p>1</p></div><div class="ct"><p style="font-size:28px;line-height:1.25">Катеты прямоугольного треугольника 8 см и 15 см. Найдите гипотенузу.</p></div></div><p class="lbl" style="margin-top:4px">Чертёж</p><div class="win" style="position:relative;width:560px;height:250px"><div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:0;width:554px;height:244px"><div style="position:relative;width:560px;height:250px"><svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="246.7,187.5 313.3,187.5 246.7,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M270.7 187.5L270.7 163.5L246.7 163.5" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:244.1px;top:210.5px;width:93px;font-size:28px;color:#B8570A;font-weight:400;">8 см</p><p class="lb" style="left:145.3px;top:64.7px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">15 см</p><p class="lb" style="left:251.6px;top:58.4px;width:110px;font-size:28px;color:#B8570A;font-weight:400;"><i>c</i> = ?</p></div></div></div><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:560px;height:320px"><svg width="560" height="320" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="560" height="320" fill="#FFFFFF"/><path d="M0 0V320M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320M0 0H560M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="557" height="317" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:2px;width:530px"><p class="hw"><i>c</i>² = 8² + 15² = 64 + 225</p><p class="hw"><i>c</i>² = 289</p><p class="hw"><i>c</i> = √289 = 17</p><p class="hw">Ответ: 17 см</p></div></div></div><div style="display:flex;flex-direction:column;gap:6px;width:560px"><div class="cond" style="width:560px;height:200px"><div class="nb"><p>2</p></div><div class="ct"><p style="font-size:28px;line-height:1.25">Гипотенуза 26 см, катет 24 см. Найдите второй катет.</p></div></div><p class="lbl" style="margin-top:4px">Чертёж</p><div class="win" style="position:relative;width:560px;height:250px"><div class="fragment" data-fragment-index="3" style="position:absolute;left:0;top:0;width:554px;height:244px"><div style="position:relative;width:560px;height:250px"><svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="430.0,187.5 130.0,187.5 430.0,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><path d="M406.0 187.5L406.0 163.5L430.0 163.5" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:178.2px;top:209.7px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">24 см</p><p class="lb" style="left:445.7px;top:93.5px;width:110px;font-size:28px;color:#B8570A;font-weight:400;"><i>b</i> = ?</p><p class="lb" style="left:158.3px;top:80.4px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">26 см</p></div></div></div><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:560px;height:320px"><svg width="560" height="320" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="560" height="320" fill="#FFFFFF"/><path d="M0 0V320M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320M0 0H560M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="557" height="317" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="4" style="position:absolute;left:18px;top:2px;width:530px"><p class="hw"><i>b</i>² = 26² − 24²</p><p class="hw"><i>b</i>² = 676 − 576 = 100</p><p class="hw"><i>b</i> = 10</p><p class="hw">Ответ: 10 см</p></div></div></div><div style="display:flex;flex-direction:column;gap:6px;width:560px"><div class="cond" style="width:560px;height:200px"><div class="nb"><p>3</p></div><div class="ct"><p style="font-size:28px;line-height:1.25">Стороны прямоугольника 9 см и 12 см. Найдите его диагональ.</p></div></div><p class="lbl" style="margin-top:4px">Чертёж</p><div class="win" style="position:relative;width:560px;height:250px"><div class="fragment" data-fragment-index="5" style="position:absolute;left:0;top:0;width:554px;height:244px"><div style="position:relative;width:560px;height:250px"><svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="196.7,187.5 363.3,187.5 363.3,62.5 196.7,62.5" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><line x1="196.7" y1="187.5" x2="363.3" y2="62.5" stroke="#B8570A" stroke-width="4" stroke-linecap="round"/></svg><p class="lb" style="left:225.0px;top:202.7px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">12 см</p><p class="lb" style="left:380.8px;top:108.2px;width:93px;font-size:28px;color:#B8570A;font-weight:400;">9 см</p><p class="lb" style="left:245.5px;top:78.2px;width:41px;font-size:28px;color:#B8570A;font-weight:400;"><i>d</i></p></div></div></div><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:560px;height:320px"><svg width="560" height="320" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="560" height="320" fill="#FFFFFF"/><path d="M0 0V320M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320M0 0H560M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="557" height="317" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="6" style="position:absolute;left:18px;top:2px;width:530px"><p class="hw"><i>d</i>² = 9² + 12²</p><p class="hw"><i>d</i>² = 81 + 144 = 225</p><p class="hw"><i>d</i> = 15</p><p class="hw">Ответ: 15 см</p></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 6 (вариант 2). Те же умения, другие числа. Раздайте варианты через ряд (1–2–1–2), чтобы исключить списывание. Задача 3 — прямоугольник и диагональ (опора на известную фигуру). Ответы: 17 см; 10 см; 15 см.</aside>
+</section>
+<section id="s29">
+<div class="hd"><p class="pill">Этап 6 · Самостоятельная работа · 7 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Самопроверка по эталону</h2><div style="display:flex;gap:36px;margin-top:18px"><div class="card b fragment" data-fragment-index="1" style="width:870px"><p style="font-size:38px;font-weight:800;color:#2F5F9E">Вариант 1</p><p style="font-size:36px;margin-top:12px">1) 7² + 24² = 625, <i>c</i> = <b>25 см</b></p><p style="font-size:36px;margin-top:12px">2) 25² − 20² = 225, <i>b</i> = <b>15 см</b></p><p style="font-size:36px;margin-top:12px">3) <i>d</i>² = 8² + 15² = 289, <i>d</i> = <b>17 см</b></p></div><div class="card b fragment" data-fragment-index="1" style="width:870px"><p style="font-size:38px;font-weight:800;color:#2F5F9E">Вариант 2</p><p style="font-size:36px;margin-top:12px">1) 8² + 15² = 289, <i>c</i> = <b>17 см</b></p><p style="font-size:36px;margin-top:12px">2) 26² − 24² = 100, <i>b</i> = <b>10 см</b></p><p style="font-size:36px;margin-top:12px">3) <i>d</i>² = 9² + 12² = 225, <i>d</i> = <b>15 см</b></p></div></div><div class="fragment" data-fragment-index="2"><div class="card y" style="margin-top:22px"><p style="font-size:32px;font-weight:800;color:#B8570A">Оцени себя</p><p style="font-size:40px;">Все 3 задачи верно — «5». Две — «4». Одна — «3». Ни одной — вернись к алгоритму и задачам 1–4 этапа 5.</p><p style="font-size:34px;margin-top:10px;color:#6E5A46">Где ошибся — подчеркни зелёной ручкой и запиши причину: «не помню теорему», «сложил вместо вычитания», «ошибка в квадратах/корне».</p></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 6 (окончание). САМОПРОВЕРКА по эталону. Ученики проверяют себя сами и фиксируют результат: «+» — верно, «−» — ошибка и причина. Это тренировка рефлексии: оценка ставится по критериям, которые озвучены заранее. Учитель обходит класс, отмечает, кто допустил ошибки; для них — индивидуальная коррекция (повтор табличных квадратов и корней в тренажёре на слайде 8).</aside>
+</section>
+<section id="s30">
+<div class="hd"><p class="pill">Этап 7 · Включение в систему знаний · 5 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="height:10px"></div><div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>5</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Равнобедренный треугольник: боковые стороны 10 см, основание 16 см. Найдите высоту к основанию и площадь.</p><p style="font-size:24px;line-height:1.25;color:#2F5F9E;margin-top:4px">Высота делит треугольник на два прямоугольных.</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="221.3,201.0 578.7,201.0 400.0,67.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><line x1="400.0" y1="67.0" x2="400.0" y2="201.0" stroke="#2F5F9E" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 7"/><path d="M420.0 201.0L420.0 181.0L400.0 181.0" fill="none" stroke="#2F5F9E" stroke-width="3"/></svg><p class="lb" style="left:338.5px;top:213.8px;width:123px;font-size:32px;color:#B8570A;font-weight:400;">16 см</p><p class="lb" style="left:500.4px;top:96.7px;width:123px;font-size:32px;color:#B8570A;font-weight:400;">10 см</p><p class="lb" style="left:310.5px;top:114.8px;width:123px;font-size:32px;color:#2F5F9E;font-weight:400;"><i>h</i> = ?</p><p class="lb" style="left:174.3px;top:191.0px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>A</i></p><p class="lb" style="left:583.7px;top:191.0px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>B</i></p><p class="lb" style="left:379.0px;top:21.0px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>C</i></p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw">Высота делит основание пополам: 16 : 2 = 8.</p><p class="hw"><i>h</i>² = 10² − 8² = 100 − 64 = 36, <i>h</i> = 6</p><p class="hw"><i>S</i> = ½ · 16 · 6 = 48</p><p class="hw">Ответ: <i>h</i> = 6 см, <i>S</i> = 48 см²</p></div></div></div></div><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>6</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Диагонали ромба 12 см и 16 см. Найдите сторону ромба и его площадь.</p><p style="font-size:24px;line-height:1.25;color:#2F5F9E;margin-top:4px">Диагонали ромба перпендикулярны.</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="3" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="310.7,134.0 400.0,201.0 489.3,134.0 400.0,67.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><line x1="310.7" y1="134.0" x2="489.3" y2="134.0" stroke="#B8570A" stroke-width="3" stroke-linecap="round"/><line x1="400.0" y1="201.0" x2="400.0" y2="67.0" stroke="#B8570A" stroke-width="3" stroke-linecap="round"/><path d="M416.0 134.0L416.0 118.0L400.0 118.0" fill="none" stroke="#1D2346" stroke-width="3"/></svg><p class="lb" style="left:437.6px;top:40.5px;width:123px;font-size:32px;color:#B8570A;font-weight:400;"><i>a</i> = ?</p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="4" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw">Диагонали ⟂ и делятся пополам:</p><p class="hw">катеты 6 и 8.</p><p class="hw"><i>a</i>² = 6² + 8² = 100, <i>a</i> = 10</p><p class="hw"><i>S</i> = ½ · 12 · 16 = 96</p><p class="hw">Ответ: <i>a</i> = 10 см, <i>S</i> = 96 см²</p></div></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 7. Включение в систему знаний (5 мин). Теорема Пифагора соединяется с площадями: высота равнобедренного треугольника → площадь; ромб → сторона и площадь. Алгоритм: найти (или построить) прямоугольный треугольник → применить теорему → применить формулу площади. Ответы: 6 см и 48 см²; 10 см и 96 см². Если класс слабый — разберите задачу 5 у доски, а задачу 6 задайте как «+».</aside>
+</section>
+<section id="s31">
+<div class="hd"><p class="pill">Этап 7 · Включение в систему знаний · 5 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div></div></div><div style="height:10px"></div><div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>7</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Экран телевизора — прямоугольник со сторонами 64 см и 48 см. Найдите диагональ экрана и площадь экрана.</p><p style="font-size:24px;line-height:1.25;color:#2F5F9E;margin-top:4px">Подсказка: 64 = 16 · 4, 48 = 16 · 3. Знакомая тройка?</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="310.7,201.0 489.3,201.0 489.3,67.0 310.7,67.0" fill="#FCE3C6" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><line x1="310.7" y1="201.0" x2="489.3" y2="67.0" stroke="#B8570A" stroke-width="4" stroke-linecap="round"/></svg><p class="lb" style="left:345.0px;top:216.2px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">64 см</p><p class="lb" style="left:505.3px;top:117.2px;width:110px;font-size:28px;color:#B8570A;font-weight:400;">48 см</p><p class="lb" style="left:331.0px;top:87.2px;width:110px;font-size:28px;color:#B8570A;font-weight:400;"><i>d</i> = ?</p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw"><i>d</i>² = 64² + 48² = 4096 + 2304 = 6400</p><p class="hw"><i>d</i> = 80 (см)</p><p class="hw"><i>S</i> = 64 · 48 = 3072 (см²)</p><p class="hw">Ответ: 80 см; 3072 см²</p></div></div></div></div><div style="display:flex;gap:96px"><div style="display:flex;flex-direction:column;gap:6px;width:800px"><div class="cond" style="width:800px;height:140px"><div class="nb"><p>8</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Поле — прямоугольник 80 м на 60 м. На сколько метров короче идти по диагонали, чем вдоль двух сторон?</p></div></div><p class="lbl" style="margin-top:2px">Чертёж</p><div class="win" style="position:relative;width:800px;height:268px"><div class="fragment" data-fragment-index="3" style="position:absolute;left:0;top:0;width:794px;height:262px"><div style="position:relative;width:800px;height:268px"><svg width="800" height="268" viewBox="0 0 800 268" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж"><polygon points="310.7,201.0 489.3,201.0 489.3,67.0 310.7,67.0" fill="#CBE5B5" stroke="#1D2346" stroke-width="4" stroke-linejoin="round"/><line x1="310.7" y1="201.0" x2="489.3" y2="67.0" stroke="#B8570A" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8"/><line x1="310.7" y1="201.0" x2="489.3" y2="201.0" stroke="#1D2346" stroke-width="5" stroke-linecap="round"/><line x1="489.3" y1="201.0" x2="489.3" y2="67.0" stroke="#1D2346" stroke-width="5" stroke-linecap="round"/></svg><p class="lb" style="left:353.5px;top:216.2px;width:93px;font-size:28px;color:#1D2346;font-weight:400;">80 м</p><p class="lb" style="left:506.8px;top:117.2px;width:93px;font-size:28px;color:#1D2346;font-weight:400;">60 м</p><p class="lb" style="left:371.5px;top:87.2px;width:41px;font-size:28px;color:#B8570A;font-weight:400;"><i>d</i></p><p class="lb" style="left:265.7px;top:191.0px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>A</i></p><p class="lb" style="left:492.3px;top:41.0px;width:42px;font-size:30px;color:#1D2346;font-weight:400;"><i>C</i></p></div></div></div></div><div style="display:flex;flex-direction:column;gap:4px;width:880px"><p class="lbl" style="margin-top:2px">Решение</p><div style="position:relative;width:880px;height:412px"><svg width="880" height="412" viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" aria-label="Клетчатое поле для решения"><rect width="880" height="412" fill="#FFFFFF"/><path d="M0 0V412M40 0V412M80 0V412M120 0V412M160 0V412M200 0V412M240 0V412M280 0V412M320 0V412M360 0V412M400 0V412M440 0V412M480 0V412M520 0V412M560 0V412M600 0V412M640 0V412M680 0V412M720 0V412M760 0V412M800 0V412M840 0V412M880 0V412M0 0H880M0 40H880M0 80H880M0 120H880M0 160H880M0 200H880M0 240H880M0 280H880M0 320H880M0 360H880M0 400H880" stroke="#BBCFEE" stroke-width="2" fill="none"/><rect x="1.5" y="1.5" width="877" height="409" fill="none" stroke="#7FA2D8" stroke-width="3" rx="6"/></svg><div class="fragment" data-fragment-index="4" style="position:absolute;left:18px;top:2px;width:850px"><p class="hw"><i>d</i>² = 80² + 60² = 6400 + 3600 = 10000</p><p class="hw"><i>d</i> = 100 (м)</p><p class="hw">Вдоль сторон: 80 + 60 = 140 (м)</p><p class="hw">140 − 100 = 40 (м). Ответ: на 40 м</p></div></div></div></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 7 (продолжение). Практические задачи. Задача 7: диагональ экрана 80 см (по-дюймовому ≈ 31,5″) и площадь 3072 см²; тройка (3; 4; 5) увеличена в 16 раз. Задача 8 — «школьные» тропинки: возвращает к мотивации. Обсудите: почему люди всегда протаптывают тропинки по диагонали? Ответы: 80 см и 3072 см²; 40 м.</aside>
+</section>
+<section id="s32">
+<div class="hd"><p class="pill">Этап 7 · Включение в систему знаний · 5 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Блиц по площадям: теперь и с теоремой</h2><div style="margin-top:14px"><div class="wg" data-w="areas" style="width:1776px;height:800px;--fs:38px"></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 7 (повторение). Блиц по площадям на экране учителя: те же типы фигур, но теперь — быстро. Ученики считают в уме или на листочке. Включите чипы «Прямоугольный △» и «Квадрат» для связи с темой; для задач «найди сторону по площади» вспомните, что сторона квадрата — это корень из площади. Цель — довести формулы площадей до автоматизма. Правило: ученик, который два раза подряд ошибся, объясняет формулу вслух.</aside>
+</section>
+<section id="s33">
+<div class="hd"><p class="pill">Этап 7 · Включение в систему знаний · 5 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Формулы площадей: вспомни и запиши</h2><div style="display:flex;flex-wrap:wrap;gap:36px;margin-top:26px"><div class="card" style="width:560px;padding:28px 30px"><p style="font-size:36px;font-weight:800;color:#B8570A">Прямоугольник</p><div class="fragment" data-fragment-index="1"><p style="font-size:52px;font-family:'PT Serif',serif;margin-top:10px"><i>S</i> = <i>a</i> · <i>b</i></p></div></div><div class="card" style="width:560px;padding:28px 30px"><p style="font-size:36px;font-weight:800;color:#B8570A">Квадрат</p><div class="fragment" data-fragment-index="2"><p style="font-size:52px;font-family:'PT Serif',serif;margin-top:10px"><i>S</i> = <i>a</i>²</p></div></div><div class="card" style="width:560px;padding:28px 30px"><p style="font-size:36px;font-weight:800;color:#B8570A">Параллелограмм</p><div class="fragment" data-fragment-index="3"><p style="font-size:52px;font-family:'PT Serif',serif;margin-top:10px"><i>S</i> = <i>a</i> · <i>h</i></p></div></div><div class="card" style="width:560px;padding:28px 30px"><p style="font-size:36px;font-weight:800;color:#B8570A">Треугольник</p><div class="fragment" data-fragment-index="4"><p style="font-size:52px;font-family:'PT Serif',serif;margin-top:10px"><i>S</i> = ½ <i>a</i> · <i>h</i></p></div></div><div class="card" style="width:560px;padding:28px 30px"><p style="font-size:36px;font-weight:800;color:#B8570A">Прямоугольный △</p><div class="fragment" data-fragment-index="5"><p style="font-size:52px;font-family:'PT Serif',serif;margin-top:10px"><i>S</i> = ½ <i>a</i> · <i>b</i> (катеты)</p></div></div><div class="card" style="width:560px;padding:28px 30px"><p style="font-size:36px;font-weight:800;color:#B8570A">Трапеция</p><div class="fragment" data-fragment-index="6"><p style="font-size:52px;font-family:'PT Serif',serif;margin-top:10px"><i>S</i> = (<i>a</i> + <i>b</i>)/2 · <i>h</i></p></div></div></div><p style="font-size:34px;margin-top:30px;color:#6E5A46">Закрой слайд ладонью и запиши по памяти. Эти формулы нужны не только для площадей: на них держатся почти все задачи с теоремой Пифагора.</p><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 7 (окончание). Формулы площадей — в карточках по щелчку. Сначала ученики называют формулу сами, потом открывается эталон. Попросите записать их в тетрадь по памяти (минуту) и сравнить. На следующем уроке — самостоятельная работа «Площади и Пифагор»; формулы будут проверяться. Скажите об этом заранее, это лучший способ заставить выучить.</aside>
+</section>
+<section id="s34">
+<div class="hd"><p class="pill">Этап 8 · Рефлексия · 3 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div></div></div><h2 style="margin-top:20px">Вернёмся к плану и цели</h2><div style="display:flex;gap:40px;margin-top:18px"><div style="width:1100px;display:flex;flex-direction:column;gap:14px"><div class="fragment" data-fragment-index="1"><div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px"><p style="font-size:48px;line-height:1;color:#2E7D32;font-weight:800;width:56px;text-align:center">✔</p><p style="font-size:38px;flex:1">Построили квадраты на сторонах и посчитали площади</p></div></div><div class="fragment" data-fragment-index="2"><div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px"><p style="font-size:48px;line-height:1;color:#2E7D32;font-weight:800;width:56px;text-align:center">✔</p><p style="font-size:38px;flex:1">Заметили: a² + b² = c² — высказали догадку</p></div></div><div class="fragment" data-fragment-index="3"><div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px"><p style="font-size:48px;line-height:1;color:#2E7D32;font-weight:800;width:56px;text-align:center">✔</p><p style="font-size:38px;flex:1">Проверили: для не прямоугольных треугольников не работает</p></div></div><div class="fragment" data-fragment-index="4"><div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px"><p style="font-size:48px;line-height:1;color:#2E7D32;font-weight:800;width:56px;text-align:center">✔</p><p style="font-size:38px;flex:1">Доказали догадку через площади</p></div></div><div class="fragment" data-fragment-index="5"><div class="card" style="display:flex;align-items:center;gap:22px;padding:20px 28px"><p style="font-size:48px;line-height:1;color:#2E7D32;font-weight:800;width:56px;text-align:center">✔</p><p style="font-size:38px;flex:1">Записали теорему и решили задачи</p></div></div></div><div class="card y fragment" data-fragment-index="6" style="width:636px;display:flex;flex-direction:column;gap:16px;align-self:flex-start"><p style="font-size:32px;font-weight:800;color:#B8570A">Цель достигнута?</p><p style="font-size:38px;">Мы нашли связь между сторонами прямоугольного треугольника:</p><div style="margin-top:6px"><p style="font-size:72px;line-height:1;font-family:'PT Serif',Georgia,serif;color:#1D2346"><i>c</i>² = <i>a</i>² + <i>b</i>²</p></div><p style="font-size:32px;color:#6E5A46">Лестница из начала урока: 5² − 3² = 16, высота 4 м.</p></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 8. Рефлексия учебной деятельности (3 мин). Сверяем с планом, составленным на этапе 3: каждый пункт отмечаем по щелчку. Вопросы: «Достигли ли цели?», «Что помогло?», «Где было трудно?». Щелчок 6 — цель и возвращение к задаче про лестницу (слайд 4). УУД: регулятивные (контроль, оценка), познавательные (рефлексия способов действия).</aside>
+</section>
+<section id="s35">
+<div class="hd"><p class="pill">Этап 8 · Рефлексия · 3 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div></div></div><h2 style="margin-top:20px">Рефлексия</h2><div style="display:flex;gap:48px;margin-top:22px"><div class="card g" style="width:560px;display:flex;flex-direction:column;gap:12px"><p style="font-size:40px;font-weight:800">Зелёный: всё понял(а)</p><p style="font-size:36px;">Могу объяснить доказательство и решить задачу сам(а).</p></div><div class="card y" style="width:560px;display:flex;flex-direction:column;gap:12px"><p style="font-size:40px;font-weight:800">Жёлтый: нужна практика</p><p style="font-size:36px;">Понял(а), но путаю, когда складывать, а когда вычитать, или ошибаюсь в квадратах.</p></div><div class="card o" style="width:560px;display:flex;flex-direction:column;gap:12px"><p style="font-size:40px;font-weight:800">Красный: остались вопросы</p><p style="font-size:36px;">Не понял(а), откуда берётся теорема или как ею пользоваться.</p></div></div><div class="card" style="margin-top:34px;padding:30px 34px"><p style="font-size:32px;font-weight:800;color:#B8570A">Продолжи фразу (устно или на стикере):</p><p style="font-size:40px;margin-top:6px">Сегодня я узнал(а)… · Мне было трудно… · Мне удалось… · Мне хочется ещё…</p></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 8. Самооценка по «светофору»: ученики поднимают карточку/показывают цвет (или клеят стикер на доску при выходе). Цвета подкреплены текстом, чтобы различать их и без цвета. Жёлтые и красные — повод для индивидуальной работы на следующем уроке.</aside>
+</section>
+<section id="s36">
+<div class="hd"><p class="pill">Этап 8 · Рефлексия · 3 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div></div></div><h2 style="margin-top:20px">Домашнее задание</h2><div style="display:flex;gap:32px;margin-top:22px"><div class="card g" style="width:560px"><p style="font-size:32px;font-weight:800;color:#2E7D32">Базовый уровень</p><p style="font-size:32px;margin-top:8px">Выучить теорему и доказательство; формулы площадей. Учебник: [п. __, № __].</p><p style="font-size:32px;margin-top:12px">1) Катеты 15 см и 20 см. Найдите гипотенузу.</p><p style="font-size:32px;margin-top:8px">2) Гипотенуза 29 см, катет 20 см. Найдите второй катет.</p></div><div class="card y" style="width:560px"><p style="font-size:32px;font-weight:800;color:#B8570A">Повышенный уровень</p><p style="font-size:32px;margin-top:8px">3) Диагональ прямоугольника 17 см, одна сторона 8 см. Найдите вторую сторону и площадь.</p><p style="font-size:32px;margin-top:8px">4) Боковая сторона равнобедренного треугольника 13 см, основание 10 см. Найдите высоту и площадь.</p></div><div class="card b" style="width:560px"><p style="font-size:32px;font-weight:800;color:#2F5F9E">Исследование</p><p style="font-size:32px;margin-top:8px">Открой страницу «Лаборатория Пифагора» (ссылка у учителя): выполни задания на ней и запиши свои выводы в тетрадь.</p><p style="font-size:30px;margin-top:12px;color:#6E5A46">Придумай свою задачу: выбери два катета, найди гипотенузу и проверь результат линейкой на чертеже.</p></div></div><p class="ft">Геометрия · 8 класс · Теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 8 (завершение). Домашнее задание по выбору, три уровня. Ответы: 1) 25 см (225 + 400 = 625); 2) 21 см (841 − 400 = 441); 3) вторая сторона 15 см (289 − 64 = 225), S = 8 · 15 = 120 см²; 4) h = 12 см (169 − 25 = 144), S = ½ · 10 · 12 = 60 см². В скобках [п. __, № __] подставьте номера из вашего учебника. «Исследование» — по желанию: страница для самостоятельной работы дома, ученики пользуются ею со своих телефонов или компьютеров.</aside>
+</section>
+</div></div>
+<div id="notes"></div>
+<div id="help"><kbd>→</kbd> <kbd>Пробел</kbd> следующий слайд · <kbd>←</kbd> назад<br><kbd>R</kbd> показать / скрыть все ответы на слайде (или клик по пустому полю)<br><kbd>N</kbd> заметки · <kbd>M</kbd> карта урока (для учителя)<br><kbd>F</kbd> во весь экран · <kbd>Home</kbd> в начало<br><kbd>1</kbd>–<kbd>9</kbd> перейти к этапу урока · <kbd>?</kbd> эта подсказка</div>
+<div id="bar"></div>
+<script>
+/* Интерактивы к урокам по теореме Пифагора. Без внешних библиотек. */
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const sv=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in (at||{}))e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fm=x=>String(Math.round(x*100)/100).replace('.',',');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const C={navy:'#1D2346',or:'#F58A27',ord:'#B8570A',bl:'#2F5F9E',gr:'#2E7D32',pen:'#1B3E8F',cream:'#FBF3E6',tint:'#FCE3C6',tintb:'#D9E7F7',tintg:'#CFE8C2',pur:'#6A4C93',red:'#B23C2C'};
+const WG={};
+
+function txt(par,x,y,s,o){o=o||{};return Object.assign(sv('text',{x,y,'text-anchor':o.a||'middle','font-size':o.fs||28,'font-family':o.ff||"'PT Serif',Georgia,serif",'font-style':o.it===false?'normal':'italic','font-weight':o.w||400,fill:o.c||C.navy,'dominant-baseline':o.db||'middle'},par),{textContent:s});}
+function frame(root,cls){root.innerHTML='';root.classList.add('wg');if(cls)root.classList.add(cls);}
+function slider(label,min,max,step,val,on,fmtf){
+  const w=el('label','wg-sl');const sp=el('span','wg-sl-l',label);const inp=el('input');inp.type='range';inp.min=min;inp.max=max;inp.step=step;inp.value=val;
+  const v=el('b','wg-sl-v');const f=fmtf||(x=>x);const upd=()=>{v.textContent=f(+inp.value);};upd();
+  inp.oninput=()=>{upd();on(+inp.value);};w.append(sp,inp,v);w.input=inp;w.set=x=>{inp.value=x;upd();};return w;}
+function btn(t,cls,on){const b=el('button','wb'+(cls?' '+cls:''),t);b.type='button';b.onclick=on;return b;}
+
+/* ============ 1. Назови стороны прямоугольного треугольника ============ */
+WG.sides=function(root){
+  frame(root);
+  const top=el('div','wg-top');const msg=el('div','wg-q');const score=el('div','wg-score');top.append(msg,score);
+  const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 800 500',class:'wg-svg'},box);
+  const bar=el('div','wg-bar');const bShow=btn('Показать названия','ghost');const bNext=btn('Другой треугольник ▶');bar.append(bShow,bNext);
+  root.append(top,box,bar);
+  let ok=0,tot=0,q,P,N,solved,tried;
+  function gen(){
+    const th=pick([0,25,50,75,110,160,200,235,290,335])*Math.PI/180,flip=Math.random()<.5;
+    let R=[0,0],A=[flip?-3.2:3.2,0],B=[0,4.4];
+    const rot=v=>[v[0]*Math.cos(th)-v[1]*Math.sin(th),v[0]*Math.sin(th)+v[1]*Math.cos(th)];
+    [R,A,B]=[R,A,B].map(rot);
+    const xs=[R[0],A[0],B[0]],ys=[R[1],A[1],B[1]];
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const sc=Math.min(520/(x1-x0),330/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+    const T=v=>[400+(v[0]-cx)*sc,250-(v[1]-cy)*sc];
+    P={R:T(R),A:T(A),B:T(B)};
+    const L=pick([['K','L','M'],['A','B','C'],['P','Q','R'],['D','E','F']]);
+    N={A:L[0],B:L[1],R:L[2]};q=pick(['hyp','leg','hyp','leg']);solved=false;tried=false;draw(false);
+  }
+  const mid=(p,r)=>[(p[0]+r[0])/2,(p[1]+r[1])/2];
+  function draw(reveal){
+    svg.innerHTML='';
+    const {R,A,B}=P;
+    sv('polygon',{points:[R,A,B].map(p=>p.join(',')).join(' '),fill:C.tint,stroke:'none'},svg);
+    const sides=[['hyp',A,B],['legA',R,A],['legB',R,B]];
+    sides.forEach(([k,p,r])=>{
+      const colr=reveal?(k==='hyp'?C.or:C.bl):C.navy;
+      sv('line',{x1:p[0],y1:p[1],x2:r[0],y2:r[1],stroke:colr,'stroke-width':reveal?9:6,'stroke-linecap':'round'},svg);
+      const h=sv('line',{x1:p[0],y1:p[1],x2:r[0],y2:r[1],stroke:'transparent','stroke-width':44,'stroke-linecap':'round',style:'cursor:pointer'},svg);
+      h.addEventListener('click',e=>{e.stopPropagation();hit(k,h);});
+      if(reveal){const m=mid(p,r),cen=[(R[0]+A[0]+B[0])/3,(R[1]+A[1]+B[1])/3];let dx=m[0]-cen[0],dy=m[1]-cen[1];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
+        txt(svg,m[0]+dx*54,m[1]+dy*34,k==='hyp'?'гипотенуза':'катет',{fs:30,c:k==='hyp'?C.ord:C.bl,w:700,it:false,ff:"Nunito,sans-serif"});}
+    });
+    const u=[(A[0]-R[0]),(A[1]-R[1])],v=[(B[0]-R[0]),(B[1]-R[1])];const lu=Math.hypot(...u),lv=Math.hypot(...v);u[0]/=lu;u[1]/=lu;v[0]/=lv;v[1]/=lv;
+    const s=26;sv('path',{d:`M${R[0]+u[0]*s} ${R[1]+u[1]*s}L${R[0]+(u[0]+v[0])*s} ${R[1]+(u[1]+v[1])*s}L${R[0]+v[0]*s} ${R[1]+v[1]*s}`,fill:'none',stroke:C.navy,'stroke-width':4},svg);
+    const cen=[(R[0]+A[0]+B[0])/3,(R[1]+A[1]+B[1])/3];
+    [['R',R],['A',A],['B',B]].forEach(([k,p])=>{let dx=p[0]-cen[0],dy=p[1]-cen[1];const d=Math.hypot(dx,dy)||1;txt(svg,p[0]+dx/d*34,p[1]+dy/d*34,N[k],{fs:34,c:C.navy,w:700});});
+    msg.innerHTML=q==='hyp'?'Нажми на <b>гипотенузу</b>':'Нажми на любой из <b>катетов</b>';
+    score.textContent=`Верно: ${ok} из ${tot}`;
+  }
+  function hit(k,h){
+    const right=q==='hyp'?k==='hyp':k!=='hyp';
+    if(!tried){tried=true;tot++;if(right)ok++;}
+    if(right){solved=true;draw(true);msg.innerHTML='✓ Верно! Гипотенуза — против прямого угла, катеты — рядом с ним.';}
+    else{h.setAttribute('stroke','rgba(178,60,44,.45)');msg.innerHTML='✗ Не то. Где прямой угол? Гипотенуза лежит <b>напротив</b> него.';setTimeout(()=>{if(!solved)draw(false);},900);}
+    score.textContent=`Верно: ${ok} из ${tot}`;
+  }
+  bNext.onclick=gen;bShow.onclick=()=>{draw(true);};
+  gen();
+};
+
+/* ============ 2. Блиц по площадям ============ */
+WG.areas=function(root,opt){
+  frame(root);
+  const KINDS={rect:'Прямоугольник',sq:'Квадрат',par:'Параллелограмм',tri:'Треугольник',rt:'Прямоугольный △',trap:'Трапеция',side:'Сторона квадрата'};
+  const on={rect:1,sq:1,par:1,tri:1,rt:1,trap:1,side:1};
+  const chips=el('div','wg-chips');
+  Object.keys(KINDS).forEach(k=>{const c=el('button','wb chip on',KINDS[k]);c.type='button';c.onclick=()=>{on[k]=on[k]?0:1;c.classList.toggle('on',!!on[k]);if(!Object.values(on).some(Boolean)){on[k]=1;c.classList.add('on');}};chips.append(c);});
+  const qbox=el('div','wg-q big');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 800 400',class:'wg-svg'},box);
+  const ans=el('div','wg-ans');const bar=el('div','wg-bar');const bShow=btn('Показать ответ','ghost');const bNext=btn('Дальше ▶');bar.append(bShow,bNext);
+  const cnt=el('div','wg-score','');
+  root.append(chips,qbox,box,ans,bar);
+  let n=0,cur;
+  const lbl=(x,y,s,o)=>txt(svg,x,y,s,Object.assign({fs:34},o||{}));
+  function gen(){
+    const ks=Object.keys(on).filter(k=>on[k]);const k=pick(ks);let q={};n++;
+    q.k=k;
+    if(k==='rect'){q.a=rnd(3,12);q.b=rnd(2,9);if(q.a===q.b)q.b++;q.S=q.a*q.b;q.text='Найди площадь прямоугольника';q.sol=`S = a · b = ${q.a} · ${q.b} = ${q.S}`;}
+    if(k==='sq'){q.a=rnd(2,13);q.S=q.a*q.a;q.text='Найди площадь квадрата';q.sol=`S = a² = ${q.a}² = ${q.S}`;}
+    if(k==='par'){q.a=rnd(4,14);q.h=rnd(2,9);q.S=q.a*q.h;q.text='Найди площадь параллелограмма';q.sol=`S = a · h = ${q.a} · ${q.h} = ${q.S}`;}
+    if(k==='tri'){do{q.a=rnd(4,16);q.h=rnd(3,12);}while((q.a*q.h)%2);q.S=q.a*q.h/2;q.text='Найди площадь треугольника';q.sol=`S = ½ · a · h = ½ · ${q.a} · ${q.h} = ${q.S}`;}
+    if(k==='rt'){do{q.a=rnd(3,13);q.b=rnd(3,12);}while((q.a*q.b)%2);q.S=q.a*q.b/2;q.text='Найди площадь прямоугольного треугольника (a и b — катеты)';q.sol=`S = ½ · a · b = ½ · ${q.a} · ${q.b} = ${q.S}`;}
+    if(k==='trap'){q.a=rnd(3,9);q.b=q.a+2*rnd(1,4);q.h=rnd(2,8);q.S=(q.a+q.b)/2*q.h;q.text='Найди площадь трапеции';q.sol=`S = (a + b)/2 · h = (${q.a} + ${q.b})/2 · ${q.h} = ${q.S}`;}
+    if(k==='side'){q.s=rnd(2,15);q.S=q.s*q.s;q.text=`Площадь квадрата ${q.S}. Найди его сторону`;q.sol=`a² = ${q.S}, значит a = ${q.s}`;}
+    cur=q;draw();
+  }
+  function draw(){
+    svg.innerHTML='';ans.innerHTML='';ans.className='wg-ans';const q=cur;qbox.textContent=`${n}. ${q.text}`;
+    const f=C.tint;
+    if(q.k==='rect'){sv('rect',{x:200,y:80,width:400,height:240,fill:f,stroke:C.navy,'stroke-width':5},svg);lbl(400,50,q.a);lbl(660,200,q.b);}
+    if(q.k==='sq'){sv('rect',{x:300,y:60,width:260,height:260,fill:f,stroke:C.navy,'stroke-width':5},svg);lbl(430,35,q.a);}
+    if(q.k==='par'){sv('polygon',{points:'200,320 560,320 680,100 320,100',fill:f,stroke:C.navy,'stroke-width':5},svg);sv('line',{x1:320,y1:100,x2:320,y2:320,stroke:C.bl,'stroke-width':4,'stroke-dasharray':'10 8'},svg);lbl(380,355,q.a);lbl(282,210,q.h,{c:C.bl});}
+    if(q.k==='tri'){sv('polygon',{points:'180,320 640,320 380,70',fill:f,stroke:C.navy,'stroke-width':5},svg);sv('line',{x1:380,y1:70,x2:380,y2:320,stroke:C.bl,'stroke-width':4,'stroke-dasharray':'10 8'},svg);lbl(410,355,q.a);lbl(420,200,q.h,{c:C.bl});}
+    if(q.k==='rt'){sv('polygon',{points:'220,320 620,320 220,80',fill:f,stroke:C.navy,'stroke-width':5},svg);sv('path',{d:'M220 290H250V320',fill:'none',stroke:C.navy,'stroke-width':4},svg);lbl(420,355,q.a);lbl(172,200,q.b);}
+    if(q.k==='trap'){sv('polygon',{points:'180,320 640,320 540,90 280,90',fill:f,stroke:C.navy,'stroke-width':5},svg);sv('line',{x1:280,y1:90,x2:280,y2:320,stroke:C.bl,'stroke-width':4,'stroke-dasharray':'10 8'},svg);lbl(410,58,q.a);lbl(410,355,q.b);lbl(248,205,q.h,{c:C.bl});}
+    if(q.k==='side'){sv('rect',{x:300,y:60,width:260,height:260,fill:f,stroke:C.navy,'stroke-width':5},svg);lbl(430,190,'S = '+q.S,{fs:44,it:false,ff:'Nunito',w:800});lbl(430,35,'a = ?',{c:C.ord});}
+    bShow.onclick=()=>{ans.className='wg-ans on';ans.innerHTML=`<b>${q.sol}</b>`;};
+  }
+  bNext.onclick=gen;gen();
+};
+
+/* ============ 3. Квадраты и корни ============ */
+WG.squares_drill=function(root){
+  frame(root);
+  let mode='sq',streak=0,best=0,q;
+  const chips=el('div','wg-chips');
+  const M={sq:'n² = ?',rt:'√ = ?',sum:'a² + b² = ?',tbl:'Таблица'};
+  const cs={};Object.keys(M).forEach(k=>{const c=btn(M[k],'chip'+(k===mode?' on':''),()=>{mode=k;Object.values(cs).forEach(x=>x.classList.remove('on'));c.classList.add('on');gen();});cs[k]=c;chips.append(c);});
+  const qb=el('div','wg-q big mono');const inp=el('input','wg-in');inp.type='text';inp.inputMode='numeric';inp.placeholder='ответ';inp.autocomplete='off';
+  const fb=el('div','wg-fb');const bar=el('div','wg-bar');const bOk=btn('Проверить');const bSh=btn('Показать','ghost');const bNx=btn('Дальше ▶','ghost');bar.append(inp,bOk,bSh,bNx);
+  const sc=el('div','wg-score');const tb=el('div','wg-tbl');
+  root.append(chips,qb,bar,fb,sc,tb);
+  const tri=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[7,24,25],[20,21,29]];
+  function gen(){
+    fb.textContent='';fb.className='wg-fb';inp.value='';tb.innerHTML='';
+    if(mode==='tbl'){qb.textContent='Таблица квадратов';inp.style.display=bOk.style.display=bSh.style.display=bNx.style.display='none';
+      let h='<table><tr>';for(let i=1;i<=20;i++)h+=`<td><b>${i}</b>² = ${i*i}</td>`+(i%5===0?'</tr><tr>':'');tb.innerHTML=h+'</tr></table>';sc.textContent='';return;}
+    inp.style.display=bOk.style.display=bSh.style.display=bNx.style.display='';
+    if(mode==='sq'){const n=pick([2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,6,7,8,9,11,12,13]);q={t:`${n}² =`,a:n*n};}
+    if(mode==='rt'){const n=rnd(2,20);q={t:`√${n*n} =`,a:n};}
+    if(mode==='sum'){const [a,b,c]=pick(tri);const k=pick([1,1,1]);q={t:`${a}² + ${b}² =`,a:a*a+b*b};}
+    qb.textContent=q.t;if(root.__ready)inp.focus({preventScroll:true});sc.textContent=`Серия верных: ${streak} · рекорд: ${best}`;
+  }
+  function check(){const v=parseInt(inp.value.replace(/\s/g,''),10);if(isNaN(v))return;if(v===q.a){streak++;best=Math.max(best,streak);fb.className='wg-fb ok';fb.textContent='✓ Верно!';setTimeout(gen,650);}else{streak=0;fb.className='wg-fb no';fb.textContent='✗ Ещё раз';}sc.textContent=`Серия верных: ${streak} · рекорд: ${best}`;}
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();check();}});
+  bOk.onclick=check;bSh.onclick=()=>{fb.className='wg-fb';fb.textContent='Ответ: '+q.a;streak=0;};bNx.onclick=gen;gen();root.__ready=1;
+};
+
+/* ============ 4. Квадраты на сторонах ============ */
+WG.squares=function(root,opt){
+  opt=opt||{};frame(root,'wg-row');
+  let a=3,b=4,g=90,mode='right',rows=[];
+  const left=el('div','wg-left');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 760 620',class:'wg-svg'},box);left.append(box);
+  const right=el('div','wg-right');
+  const modes=el('div','wg-chips');const mR=btn('Прямоугольный (90°)','chip on',()=>{mode='right';mR.classList.add('on');mA.classList.remove('on');sg.style.display='none';draw();});
+  const mA=btn('Меняем угол','chip',()=>{mode='angle';mA.classList.add('on');mR.classList.remove('on');sg.style.display='';draw();});modes.append(mR,mA);
+  const sa=slider('a',1,12,1,a,v=>{a=v;draw();});const sb=slider('b',1,12,1,b,v=>{b=v;draw();});
+  const sg=slider('Угол C',40,140,1,g,v=>{g=v;draw();},v=>v+'°');sg.style.display='none';
+  const read=el('div','wg-read');let show=false;const bShow=btn('Показать сравнение','ghost',()=>{show=!show;bShow.textContent=show?'Скрыть сравнение':'Показать сравнение';draw();tbl();});const bAdd=btn('Записать в таблицу');const bClr=btn('Очистить','ghost',()=>{rows=[];tbl();});
+  const tb=el('div','wg-tbl small');const bd=el('div','wg-bar');bd.append(bAdd,bClr,bShow);
+  if(!opt.noangle)right.append(modes);right.append(sa,sb,sg,read,bd,tb);root.append(left,right);
+  let last=null;
+  function sqOn(P,Q,R){ // outward square on PQ, away from R
+    const dx=Q[0]-P[0],dy=Q[1]-P[1];let nx=-dy,ny=dx;const mx=(P[0]+Q[0])/2-R[0],my=(P[1]+Q[1])/2-R[1];if(nx*mx+ny*my<0){nx=-nx;ny=-ny;}
+    return [P,Q,[Q[0]+nx,Q[1]+ny],[P[0]+nx,P[1]+ny]];
+  }
+  function draw(){
+    const gam=mode==='right'?90:g,gr=gam*Math.PI/180;
+    const Cc=[0,0],B=[a,0],A=[b*Math.cos(gr),b*Math.sin(gr)];
+    const s1=sqOn(Cc,B,A),s2=sqOn(Cc,A,B),s3=sqOn(A,B,Cc);
+    const all=[...s1,...s2,...s3];const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const sc=Math.min(680/(x1-x0),560/(y1-y0)),ox=380-(x0+x1)/2*sc,oy=310+(y0+y1)/2*sc;
+    const T=p=>[ox+p[0]*sc,oy-p[1]*sc];
+    svg.innerHTML='';
+    const P=(pp,fill,st)=>sv('polygon',{points:pp.map(T).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),fill,stroke:st||C.navy,'stroke-width':3,'stroke-linejoin':'round'},svg);
+    P(s1,C.tintb);P(s2,C.tintg);P(s3,'#F8D9B8');
+    // клеточки как в этюдах: единичные клетки на всех трёх квадратах (прямой угол)
+    if(mode==='right'){
+      const gl=(p,q,col)=>{const m=T(p),n=T(q);sv('line',{x1:m[0],y1:m[1],x2:n[0],y2:n[1],stroke:col,'stroke-width':Math.max(1.6,Math.min(3,sc/9))},svg);};
+      const grid=(p0,u,v,nu,nv,col)=>{
+        for(let i=1;i<nu;i++)gl([p0[0]+u[0]*i,p0[1]+u[1]*i],[p0[0]+u[0]*i+v[0]*nv,p0[1]+u[1]*i+v[1]*nv],col);
+        for(let i=1;i<nv;i++)gl([p0[0]+v[0]*i,p0[1]+v[1]*i],[p0[0]+v[0]*i+u[0]*nu,p0[1]+v[1]*i+u[1]*nu],col);};
+      grid([0,0],[1,0],[0,-1],a,a,'rgba(29,35,70,.55)');
+      grid([0,0],[0,1],[-1,0],b,b,'rgba(29,35,70,.55)');
+      // гипотенуза: клетки идут от вершины A вдоль AB; если c не целое, последний ряд неполный
+      const cl=Math.hypot(a,b),u=[(B[0]-A[0])/cl,(B[1]-A[1])/cl],nrm=[(s3[2][0]-s3[1][0])/cl,(s3[2][1]-s3[1][1])/cl];
+      const nI=Math.ceil(cl-1e-9);
+      for(let i=1;i<nI;i++){gl([A[0]+u[0]*i,A[1]+u[1]*i],[A[0]+u[0]*i+nrm[0]*cl,A[1]+u[1]*i+nrm[1]*cl],'rgba(29,35,70,.55)');
+        gl([A[0]+nrm[0]*i,A[1]+nrm[1]*i],[A[0]+nrm[0]*i+u[0]*cl,A[1]+nrm[1]*i+u[1]*cl],'rgba(29,35,70,.55)');}
+    }
+    const tri=[Cc,B,A];sv('polygon',{points:tri.map(T).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),fill:'#FFFDF8',stroke:C.navy,'stroke-width':5,'stroke-linejoin':'round'},svg);
+    if(mode==='right'){const c0=T(Cc);const q=Math.min(26,sc*0.5);sv('path',{d:`M${c0[0]+q} ${c0[1]}L${c0[0]+q} ${c0[1]-q}L${c0[0]} ${c0[1]-q}`,fill:'none',stroke:C.navy,'stroke-width':3.5},svg);}
+    const cen=pp=>{const m=pp.map(T);return [(m[0][0]+m[2][0])/2,(m[0][1]+m[2][1])/2];};
+    const c1=cen(s1),c2=cen(s2),c3=cen(s3);
+    const S1=a*a,S2=b*b,S3=(A[0]-B[0])**2+(A[1]-B[1])**2;
+    {const t=txt(svg,c1[0],c1[1],'a² = '+S1,{fs:34,c:C.bl,w:700,it:false,ff:'Nunito'});t.setAttribute('stroke','#FFFDF8');t.setAttribute('stroke-width','9');t.setAttribute('paint-order','stroke');t.setAttribute('stroke-linejoin','round');}
+    {const t=txt(svg,c2[0],c2[1],'b² = '+S2,{fs:34,c:C.gr,w:700,it:false,ff:'Nunito'});t.setAttribute('stroke','#FFFDF8');t.setAttribute('stroke-width','9');t.setAttribute('paint-order','stroke');t.setAttribute('stroke-linejoin','round');}
+    {const t=txt(svg,c3[0],c3[1],'c² = '+fm(S3),{fs:34,c:C.ord,w:700,it:false,ff:'Nunito'});t.setAttribute('stroke','#FFFDF8');t.setAttribute('stroke-width','9');t.setAttribute('paint-order','stroke');t.setAttribute('stroke-linejoin','round');}
+    // text for read
+    const sum=S1+S2,eq=Math.abs(sum-S3)<1e-6,cmp=eq?'=':(sum>S3?'>':'<');
+    let h=`<div class="wg-eq"><span class="k1">S₁ = a² = ${S1}</span><span class="k2">S₂ = b² = ${S2}</span></div>`;
+    if(mode==='right'){h+=`<div class="wg-eq"><span class="k3">S₃ = (a+b)² − 4·½ab = ${(a+b)**2} − ${2*a*b} = ${(a+b)**2-2*a*b}</span></div>`;}
+    else h+=`<div class="wg-eq"><span class="k3">S₃ = c² = ${fm(S3)} (длину c измерили)</span></div>`;
+    if(show)h+=`<div class="wg-cmp ${eq?'eq':'ne'}">S₁ + S₂ = ${sum} &nbsp;${cmp}&nbsp; S₃ = ${fm(S3)}</div>`;
+    read.innerHTML=h;
+    last={a,b,g:gam,S1,S2,S3:Math.round(S3*100)/100,sum,eq,cmp};
+  }
+  bAdd.onclick=()=>{if(!last)return;rows.push(last);if(rows.length>7)rows.shift();tbl();};
+  function tbl(){let h='<table><tr><th>a</th><th>b</th><th>∠C</th><th>a²</th><th>b²</th><th>c²</th>'+(show?'<th>a²+b²</th><th></th>':'')+'</tr>';rows.forEach(r=>{h+=`<tr class="${show?(r.eq?'eq':'ne'):''}"><td>${r.a}</td><td>${r.b}</td><td>${Math.round(r.g)}°</td><td>${r.S1}</td><td>${r.S2}</td><td>${fm(r.S3)}</td>`+(show?`<td>${r.sum}</td><td>${r.cmp}</td>`:'')+'</tr>';});tb.innerHTML=h+'</table>';}
+  tbl();draw();
+};
+
+/* ============ 5. Доказательство перекладыванием ============ */
+WG.proof=function(root){
+  frame(root,'wg-row');
+  let a=3,b=4,t=0,anim=null;
+  const left=el('div','wg-left');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 700 620',class:'wg-svg'},box);left.append(box);
+  const right=el('div','wg-right');
+  const sa=slider('a',1,9,1,a,v=>{a=v;if(a===b&&false){} draw();});const sb=slider('b',1,9,1,b,v=>{b=v;draw();});
+  const row=el('div','wg-chips');const b1=btn('Расклад 1','chip on',()=>go(0));const b2=btn('Расклад 2','chip',()=>go(1));const b3=btn('▶ Переложить','',()=>go(t<.5?1:0));row.append(b1,b2,b3);
+  const read=el('div','wg-read');let sh=false;const bSh=btn('Показать вывод','ghost',()=>{sh=!sh;bSh.textContent=sh?'Скрыть вывод':'Показать вывод';draw();});right.append(sa,sb,row,read,bSh);root.append(left,right);
+  const tris=(a,b)=>{const s=a+b;
+    const s1=[[[0,0],[a,0],[0,b]],[[s,0],[s,a],[a,0]],[[s,s],[b,s],[s,a]],[[0,s],[0,b],[b,s]]];
+    const s2=[[[a,0],[a,a],[s,0]],[[s,a],[s,0],[a,a]],[[a,s],[0,s],[a,a]],[[0,a],[a,a],[0,s]]];
+    return [s1,s2];};
+  function go(to){if(anim)cancelAnimationFrame(anim);const from=t,t0=performance.now(),D=1500;const step=now=>{let k=Math.min(1,(now-t0)/D);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;t=from+(to-from)*k;draw();if(now-t0<D)anim=requestAnimationFrame(step);else{t=to;draw();}};anim=requestAnimationFrame(step);}
+  function draw(){
+    const s=a+b,sc=Math.min(600/s,560/s),ox=(700-s*sc)/2,oy=(620+s*sc)/2-10;
+    const T=p=>[ox+p[0]*sc,oy-p[1]*sc];
+    svg.innerHTML='';
+    sv('rect',{x:ox,y:oy-s*sc,width:s*sc,height:s*sc,fill:'#FFFDF8',stroke:C.navy,'stroke-width':5},svg);
+    // remaining regions
+    const poly=(pp,fill,op)=>{if(op<.02)return null;return sv('polygon',{points:pp.map(T).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),fill,opacity:op,stroke:C.navy,'stroke-width':2.5,'stroke-linejoin':'round'},svg);};
+    poly([[a,0],[s,a],[b,s],[0,b]],'#F8D9B8',1-t);                       // c^2
+    poly([[0,0],[a,0],[a,a],[0,a]],C.tintb,t);                            // a^2
+    poly([[a,a],[s,a],[s,s],[a,s]],C.tintg,t);                            // b^2
+    const [s1,s2]=tris(a,b);
+    const TP=[];
+    for(let i=0;i<4;i++){const pp=s1[i].map((p,j)=>[p[0]+(s2[i][j][0]-p[0])*t,p[1]+(s2[i][j][1]-p[1])*t]);
+      poly(pp,[C.or,'#F7A85A','#F58A27','#F7A85A'][i],1);TP.push(pp);}
+    // подписи сторон внутри треугольников: v0v1 = a, v0v2 = b, v1v2 = c
+    {const mn=Math.min(a,b)*sc,fs=Math.min(30,mn*.5);
+     if(fs>=13)TP.forEach(pp=>{const P=pp.map(T),cx=(P[0][0]+P[1][0]+P[2][0])/3,cy=(P[0][1]+P[1][1]+P[2][1])/3;
+      [[0,1,'a','#1F4E8C'],[0,2,'b','#1B5E20'],[1,2,'c','#6B2E00']].forEach(([i,j,ch,col])=>{
+        const mx=(P[i][0]+P[j][0])/2,my=(P[i][1]+P[j][1])/2,k=ch==='c'?.34:.32;
+        const e=txt(svg,mx+(cx-mx)*k,my+(cy-my)*k,ch,{fs,c:col,w:800});
+        e.setAttribute('stroke','#FFF3E0');e.setAttribute('stroke-width','5');e.setAttribute('paint-order','stroke');e.setAttribute('stroke-linejoin','round');});});}
+    const L=(p,s_,c)=>{const q=T(p);txt(svg,q[0],q[1],s_,{fs:34,c,w:700,it:false,ff:'Nunito'});};
+    if(t<.15)L([ (a+b)/2+ (b-a)/2*0 , s/2 ],'c²'+(a===b?'':''),C.ord);
+    if(t>.85){L([a/2,a/2],'a²',C.bl);L([a+b/2,a+b/2],'b²',C.gr);}
+    read.innerHTML=`<div class="wg-eq"><span>Большой квадрат: сторона a + b = ${s}</span></div>`
+      +`<div class="wg-eq"><span class="k0">4 одинаковых треугольника: ½ab · 4 = ${2*a*b}</span></div>`
+      +(sh?`<div class="wg-eq"><span class="k3">Расклад 1: остаётся c² = ${s*s} − ${2*a*b} = ${s*s-2*a*b}</span></div>`
+      +`<div class="wg-eq"><span class="k1">Расклад 2: остаётся a² + b² = ${a*a} + ${b*b} = ${a*a+b*b}</span></div>`
+      +`<div class="wg-cmp eq">Площадь большого квадрата и 4 треугольников одна и та же, поэтому c² = a² + b²</div>`:'');
+    b1.classList.toggle('on',t<.01);b2.classList.toggle('on',t>.99);
+  }
+  draw();
+};
+
+/* ============ 6. Верёвка строителей ============ */
+WG.rope=function(root){
+  frame(root,'wg-row');
+  let s=[3,4,5];
+  const left=el('div','wg-left');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 760 560',class:'wg-svg'},box);left.append(box);
+  const right=el('div','wg-right');const chips=el('div','wg-chips');
+  const pre=[[3,4,5],[3,4,6],[2,3,4],[5,12,13],[4,4,4],[6,8,10],[6,8,11]];
+  const cs=pre.map(p=>btn(p.join('-'),'chip',()=>{s=p.slice();draw();}));cs.forEach(c=>chips.append(c));
+  const custom=el('div','wg-custom','');const ins=[0,1,2].map(i=>{const x=el('input','wg-in sm');x.type='text';x.inputMode='numeric';x.value=s[i];x.onkeydown=e=>e.stopPropagation();x.oninput=()=>{const v=ins.map(z=>parseFloat(z.value.replace(',','.')));if(v.every(z=>z>0)){s=v;draw(true);}};return x;});
+  custom.append(el('span','',' своя верёвка: '),...ins);
+  const read=el('div','wg-read');right.append(el('div','wg-hint','Верёвка с узлами, стороны — в «шагах» между узлами. Какой угол получился?'),chips,custom,read);root.append(left,right);
+  function draw(fromInput){
+    const [p,q,r0]=s.slice().sort((x,y)=>x-y);const ok=p+q>r0;
+    if(!fromInput)ins.forEach((x,i)=>x.value=s[i]);
+    cs.forEach((c,i)=>c.classList.toggle('on',pre[i].join()===s.slice().sort((x,y)=>x-y).join()||pre[i].join()===s.join()));
+    svg.innerHTML='';
+    if(!ok){txt(svg,380,280,'Такой треугольник не получится',{fs:34,it:false,ff:'Nunito',c:C.red,w:700});read.innerHTML='<div class="wg-cmp ne">Одна сторона не может быть больше суммы двух других</div>';return;}
+    const c=r0,a=p,b=q;const cosC=(a*a+b*b-c*c)/(2*a*b),Cang=Math.acos(Math.max(-1,Math.min(1,cosC)));
+    const Cp=[0,0],Bp=[a,0],Ap=[b*Math.cos(Cang),b*Math.sin(Cang)];
+    const xs=[0,a,Ap[0]],ys=[0,0,Ap[1]];const x0=Math.min(...xs),x1=Math.max(...xs),y1=Math.max(...ys);
+    const sc=Math.min(600/(x1-x0),380/(y1||1)),ox=380-(x0+x1)/2*sc,oy=440;
+    const T=v=>[ox+v[0]*sc,oy-v[1]*sc];
+    const pts=[Cp,Bp,Ap].map(T);
+    sv('polygon',{points:pts.map(v=>v.join(',')).join(' '),fill:'#FDEBD3',stroke:'#B88B4A','stroke-width':7,'stroke-linejoin':'round','stroke-dasharray':'2 0'},svg);
+    // knots
+    const edges=[[Cp,Bp,a],[Bp,Ap,c],[Ap,Cp,b]];
+    edges.forEach(([P1,P2,len])=>{const n=Math.round(len);for(let i=0;i<=n;i++){const k=n?i/n:0;const X=T([P1[0]+(P2[0]-P1[0])*k,P1[1]+(P2[1]-P1[1])*k]);sv('circle',{cx:X[0],cy:X[1],r:8,fill:C.navy,stroke:'#FFFDF8','stroke-width':2},svg);}});
+    const deg=Cang*180/Math.PI,right90=Math.abs(deg-90)<1e-6;
+    const c0=T(Cp);
+    if(right90){const q2=34;sv('path',{d:`M${c0[0]+q2} ${c0[1]}L${c0[0]+q2} ${c0[1]-q2}L${c0[0]} ${c0[1]-q2}`,fill:'none',stroke:C.gr,'stroke-width':5},svg);}
+    else sv('path',{d:`M${c0[0]+46} ${c0[1]}A46 46 0 0 0 ${c0[0]+46*Math.cos(Cang)} ${c0[1]-46*Math.sin(Cang)}`,fill:'none',stroke:C.red,'stroke-width':5},svg);
+    txt(svg,c0[0]+(right90?64:80),c0[1]-26,Math.round(deg*10)/10+'°',{fs:34,it:false,ff:'Nunito',w:800,c:right90?C.gr:C.red});
+    txt(svg,(pts[0][0]+pts[1][0])/2,pts[0][1]+34,a,{fs:34});txt(svg,(pts[1][0]+pts[2][0])/2+30,(pts[1][1]+pts[2][1])/2-8,c,{fs:34});txt(svg,(pts[0][0]+pts[2][0])/2-30,(pts[0][1]+pts[2][1])/2,b,{fs:34});
+    const sq=a*a+b*b,cc=c*c;const eq=Math.abs(sq-cc)<1e-9;
+    read.innerHTML=`<div class="wg-eq"><span>${fm(a)}² + ${fm(b)}² = ${fm(sq)}</span><span>${fm(c)}² = ${fm(cc)}</span></div>`
+      +`<div class="wg-cmp ${eq?'eq':'ne'}">${eq?'Равны — и угол прямой!':(sq>cc?'a² + b² больше c² — угол острый':'a² + b² меньше c² — угол тупой')}</div>`;
+  }
+  draw();
+};
+
+/* ============ 7. Пифагоровы тройки ============ */
+WG.triples=function(root){
+  frame(root,'wg-row');
+  let m=2,n=1,k=1;
+  const left=el('div','wg-left');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 700 520',class:'wg-svg'},box);left.append(box);
+  const right=el('div','wg-right');
+  const sm=slider('m',2,9,1,m,v=>{m=v;if(n>=m){n=m-1;sn.set(n);}sn.input.max=m-1;draw();});
+  const sn=slider('n',1,8,1,n,v=>{n=Math.min(v,m-1);sn.set(n);draw();});
+  const sk=slider('множитель k',1,5,1,k,v=>{k=v;draw();});
+  const read=el('div','wg-read');const list=el('div','wg-tbl small');const bl=btn('Показать все тройки с c ≤ 50','ghost',()=>{let L=[];for(let mm=2;mm<8;mm++)for(let nn=1;nn<mm;nn++){if(gcd(mm,nn)!==1||(mm-nn)%2===0)continue;const A=mm*mm-nn*nn,B=2*mm*nn,Cc=mm*mm+nn*nn;for(let kk=1;kk*Cc<=50;kk++)L.push([Math.min(A,B)*kk,Math.max(A,B)*kk,Cc*kk]);}
+    L.sort((x,y)=>x[2]-y[2]||x[0]-y[0]);list.innerHTML='<div class="wg-hint">'+L.map(x=>`<b>${x.join('-')}</b>`).join(' · ')+'</div>';});
+  right.append(sm,sn,sk,read,bl,list);root.append(left,right);
+  function draw(){
+    const A=(m*m-n*n)*k,B=2*m*n*k,Cc=(m*m+n*n)*k;const lo=Math.min(A,B),hi=Math.max(A,B);
+    svg.innerHTML='';const sc=Math.min(520/hi,360/lo);const ox=90,oy=440;
+    const P0=[ox,oy],P1=[ox+hi*sc,oy],P2=[ox,oy-lo*sc];
+    sv('polygon',{points:[P0,P1,P2].map(v=>v.join(',')).join(' '),fill:C.tint,stroke:C.navy,'stroke-width':5,'stroke-linejoin':'round'},svg);
+    sv('path',{d:`M${ox+26} ${oy}L${ox+26} ${oy-26}L${ox} ${oy-26}`,fill:'none',stroke:C.navy,'stroke-width':3.5},svg);
+    txt(svg,ox+hi*sc/2,oy+34,hi,{fs:34});txt(svg,ox-34,oy-lo*sc/2,lo,{fs:34});txt(svg,(P1[0]+P2[0])/2+34,(P1[1]+P2[1])/2-16,Cc,{fs:34,c:C.ord});
+    read.innerHTML=`<div class="wg-hint">a = m² − n², b = 2mn, c = m² + n²</div><div class="wg-eq big"><span>(${lo}; ${hi}; ${Cc})</span></div><div class="wg-cmp eq">${lo}² + ${hi}² = ${lo*lo} + ${hi*hi} = ${lo*lo+hi*hi} = ${Cc}² ✓</div>`;
+  }
+  draw();
+};
+
+/* ============ 8. Лестница у стены ============ */
+WG.ladder=function(root){
+  frame(root,'wg-row');
+  let L=5,x=1.5;
+  const left=el('div','wg-left');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 800 560',class:'wg-svg'},box);left.append(box);
+  const right=el('div','wg-right');
+  const sl=slider('Расстояние от стены x, м',0.5,4.9,0.1,x,v=>{x=v;draw();},v=>fm(v));
+  const read=el('div','wg-read');const sel=el('div','wg-chips');
+  [5,10,13].forEach(v=>{const c=btn('Лестница '+v+' м','chip'+(v===L?' on':''),()=>{L=v;[...sel.children].forEach(z=>z.classList.remove('on'));c.classList.add('on');sl.input.max=L-0.1;sl.input.min=0.5;x=Math.min(x,L-0.1);sl.set(x);draw();});sel.append(c);});
+  right.append(el('div','wg-hint','Двигай ползунок: как меняется высота, на которую достаёт лестница? Подбери расстояние так, чтобы лестница доставала до окна.'),sel,sl,read);root.append(left,right);
+  function draw(){
+    const y=Math.sqrt(L*L-x*x);svg.innerHTML='';
+    const sc=440/L,gx=580,gy=500;
+    sv('rect',{x:gx,y:60,width:50,height:440,fill:'#D8C3A5',stroke:C.navy,'stroke-width':3},svg);
+    sv('line',{x1:40,y1:gy,x2:gx,y2:gy,stroke:C.navy,'stroke-width':6},svg);
+    const win=L===5?4:(L===10?8:12);const wy=gy-win*sc*(L===13?0.98:1);
+    if(L===5||L===10||L===13){const wh=win*440/L;sv('rect',{x:gx-6,y:gy-wh-24,width:62,height:48,fill:'#9ED0F2',stroke:C.navy,'stroke-width':3,rx:4},svg);txt(svg,gx+64,gy-wh,'окно: '+win+' м',{fs:26,it:false,ff:'Nunito',w:700,c:C.bl,a:'start'});}
+    const bx=gx-x*sc,by=gy-y*sc;
+    sv('line',{x1:bx,y1:gy,x2:gx,y2:by,stroke:C.ord,'stroke-width':10,'stroke-linecap':'round'},svg);
+    sv('line',{x1:bx,y1:gy,x2:gx,y2:gy,stroke:C.bl,'stroke-width':5,'stroke-dasharray':'10 8'},svg);
+    sv('line',{x1:gx,y1:gy,x2:gx,y2:by,stroke:C.gr,'stroke-width':5,'stroke-dasharray':'10 8'},svg);
+    txt(svg,(bx+gx)/2,gy+30,'x = '+fm(x),{fs:30,c:C.bl,it:false,ff:'Nunito',w:700});
+    txt(svg,gx+64,(gy+by)/2,'y = '+fm(y),{fs:30,c:C.gr,it:false,ff:'Nunito',w:700,a:'start'});
+    txt(svg,(bx+gx)/2-34,(gy+by)/2,String(L)+' м',{fs:30,c:C.ord,it:false,ff:'Nunito',w:700,a:'end'});
+    const hit=Math.abs(y-win)<0.06;
+    read.innerHTML=`<div class="wg-eq"><span>x² + y² = ${fm(x*x)} + ${fm(y*y)} = ${fm(x*x+y*y)}</span></div><div class="wg-eq"><span>${L}² = ${L*L}</span></div>`
+      +(hit?`<div class="wg-cmp eq">Достаёт до окна! x = ${fm(x)} м, y = ${fm(y)} м</div>`:`<div class="wg-cmp ne">Высота ${fm(y)} м, окно на ${win} м</div>`);
+  }
+  draw();
+};
+
+/* ============ 9. Диагональ прямоугольника ============ */
+WG.diag=function(root){
+  frame(root,'wg-row');
+  let p=6,q=8;
+  const left=el('div','wg-left');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 760 520',class:'wg-svg'},box);left.append(box);
+  const right=el('div','wg-right');
+  const sp=slider('Длина a',2,15,1,p,v=>{p=v;draw();});const sq=slider('Ширина b',2,15,1,q,v=>{q=v;draw();});const read=el('div','wg-read');
+  right.append(el('div','wg-hint','Диагональ делит прямоугольник на два прямоугольных треугольника с катетами a и b. Когда диагональ получается целой?'),sp,sq,read);root.append(left,right);
+  function draw(){
+    svg.innerHTML='';const d=Math.hypot(p,q),sc=Math.min(600/p,380/q),w=p*sc,h=q*sc,x0=(760-w)/2,y0=(480-h)/2+10;
+    sv('rect',{x:x0,y:y0,width:w,height:h,fill:C.tint,stroke:C.navy,'stroke-width':5},svg);
+    sv('line',{x1:x0,y1:y0+h,x2:x0+w,y2:y0,stroke:C.ord,'stroke-width':6},svg);
+    txt(svg,x0+w/2,y0+h+30,p,{fs:32});txt(svg,x0-30,y0+h/2,q,{fs:32});txt(svg,x0+w/2-10,y0+h/2-26,'d',{fs:34,c:C.ord});
+    const int=Math.abs(d-Math.round(d))<1e-9;
+    read.innerHTML=`<div class="wg-eq"><span>d² = ${p}² + ${q}² = ${p*p+q*q}</span></div><div class="wg-eq"><span>d = √${p*p+q*q} ≈ ${fm(d)}</span></div>`+(int?`<div class="wg-cmp eq">Диагональ целая: ${p}-${q}-${Math.round(d)} — пифагорова тройка!</div>`:`<div class="wg-cmp ne">Диагональ — не целое число</div>`);
+  }
+  draw();
+};
+
+
+/* ============ Найди сторону по теореме Пифагора ============ */
+WG.solve=function(root,opt){
+  opt=opt||{};frame(root,'wg-row');
+  let mode=opt.mode||'hyp',streak=0,best=0,q=null,done=false;
+  const T=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41],[12,35,37]];
+  const left=el('div','wg-left');const box=el('div','wg-figbox');const svg=sv('svg',{viewBox:'0 0 760 520',class:'wg-svg'},box);left.append(box);
+  const right=el('div','wg-right');
+  const chips=el('div','wg-chips');const M={hyp:'Найди гипотенузу',leg:'Найди катет',mix:'Вперемешку'};const cs={};
+  if(!opt.fixed)Object.keys(M).forEach(k=>{const c=btn(M[k],'chip'+(k===mode?' on':''),()=>{mode=k;Object.values(cs).forEach(x=>x.classList.remove('on'));c.classList.add('on');gen();});cs[k]=c;chips.append(c);});
+  const cond=el('div','wg-q big');
+  const inp=el('input','wg-in');inp.type='text';inp.inputMode='numeric';inp.placeholder='ответ';inp.autocomplete='off';
+  const bar=el('div','wg-bar');const bOk=btn('Проверить');const bSh=btn('Показать решение','ghost');const bNx=btn('Дальше ▶','ghost');bar.append(inp,bOk,bSh,bNx);
+  const fb=el('div','wg-fb');const sol=el('div','wg-read');const sc=el('div','wg-score');
+  right.append(chips,cond,bar,fb,sol,sc);root.append(left,right);
+  function gen(){
+    done=false;fb.textContent='';fb.className='wg-fb';sol.innerHTML='';inp.value='';
+    const [x,y,z]=pick(T);const k=pick([1,1,1,2,3]);const A=x*k,B=y*k,Cc=z*k;
+    const swap=Math.random()<.5;const a=swap?B:A,b=swap?A:B;
+    const kind=mode==='mix'?pick(['hyp','leg']):mode;
+    if(kind==='hyp')q={kind,a,b,c:Cc,ans:Cc};
+    else{const unk=Math.random()<.5?'a':'b';q={kind,a,b,c:Cc,unk,ans:unk==='a'?a:b};}
+    draw();cap();
+    if(root.__ready)inp.focus({preventScroll:true});
+    sc.textContent=`Серия верных: ${streak} · рекорд: ${best}`;
+  }
+  function draw(){
+    svg.innerHTML='';
+    const sc2=Math.min(520/q.b,340/q.a),w=q.b*sc2,h=q.a*sc2,x0=(760-w)/2,y0=(500-h)/2+10;
+    // right angle at C (bottom-left), leg b horizontal, leg a vertical
+    const P={C:[x0,y0+h],B:[x0+w,y0+h],A:[x0,y0]};
+    sv('polygon',{points:`${P.C} ${P.B} ${P.A}`,fill:C.tint,stroke:C.navy,'stroke-width':5,'stroke-linejoin':'round'},svg);
+    const m=Math.min(34,w/4,h/4);sv('path',{d:`M${x0+m},${y0+h} L${x0+m},${y0+h-m} L${x0},${y0+h-m}`,fill:'none',stroke:C.navy,'stroke-width':4},svg);
+    const lab=(v,unk)=>unk?'?':String(v);
+    const hypU=q.kind==='hyp',aU=q.kind==='leg'&&q.unk==='a',bU=q.kind==='leg'&&q.unk==='b';
+    const col=u=>u?C.ord:C.navy;
+    txt(svg,x0-34,y0+h/2,lab(q.a,aU),{fs:40,c:col(aU),w:aU?800:400});
+    txt(svg,x0+w/2,y0+h+36,lab(q.b,bU),{fs:40,c:col(bU),w:bU?800:400});
+    txt(svg,x0+w/2+34,y0+h/2-30,lab(q.c,hypU),{fs:40,c:col(hypU),w:hypU?800:400});
+  }
+  function cap(){
+    const k=q.kind;
+    cond.innerHTML=k==='hyp'?`Катеты ${q.a} и ${q.b}. Найди гипотенузу.`:`Гипотенуза ${q.c}, катет ${q.unk==='a'?q.b:q.a}. Найди второй катет.`;
+  }
+  function steps(){
+    if(q.kind==='hyp')return [`c² = a² + b² = ${q.a}² + ${q.b}² = ${q.a*q.a} + ${q.b*q.b} = ${q.c*q.c}`,`c = √${q.c*q.c} = ${q.c}`];
+    const o=q.unk==='a'?q.b:q.a,n=q.unk==='a'?'a':'b',on=q.unk==='a'?'b':'a';
+    return [`${n}² = c² − ${on}² = ${q.c}² − ${o}² = ${q.c*q.c} − ${o*o} = ${q.ans*q.ans}`,`${n} = √${q.ans*q.ans} = ${q.ans}`];
+  }
+  function showSol(){sol.innerHTML=steps().map(s=>`<div class="wg-eq"><span>${s}</span></div>`).join('');}
+  function check(){
+    if(done)return;const v=parseInt(inp.value.replace(/\s/g,''),10);if(isNaN(v))return;
+    if(v===q.ans){streak++;best=Math.max(best,streak);fb.className='wg-fb ok';fb.textContent='✓ Верно!';done=true;showSol();setTimeout(()=>{if(done)gen();},1800);}
+    else{streak=0;fb.className='wg-fb no';fb.textContent='✗ Проверь: гипотенуза — самая длинная сторона, лежит против прямого угла.';}
+    sc.textContent=`Серия верных: ${streak} · рекорд: ${best}`;
+  }
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();check();}});
+  bOk.onclick=check;bSh.onclick=()=>{streak=0;showSol();sc.textContent=`Серия верных: ${streak} · рекорд: ${best}`;};bNx.onclick=()=>{streak=0;gen();};
+  gen();root.__ready=1;
+};
+
+WG.mount=function(scope){(scope||document).querySelectorAll('[data-w]').forEach(e=>{if(e.__w)return;e.__w=1;const f=WG[e.dataset.w];let o={};try{o=JSON.parse(e.dataset.opt||'{}');}catch(_){}if(f)f(e,o);});};
+window.WG=WG;
+})();
+
+</script>
+<script>
+const $=(s,el=document)=>el.querySelector(s);
+const deck=$('#deck'),vp=$('#viewport'),bar=$('#bar'),notes=$('#notes'),help=$('#help');
+const slides=[...deck.querySelectorAll('section')];
+const nav=slides.map((s,i)=>s.hasAttribute('data-teacher')?-1:i).filter(i=>i>=0);
+const noteText=slides.map(s=>{const a=s.querySelector('aside');return a?a.textContent.trim():''});
+const groups=slides.map(s=>{const m=new Map();[...s.querySelectorAll('.fragment')].forEach((e,i)=>{const k=e.dataset.fragmentIndex!==undefined?+e.dataset.fragmentIndex:1000+i;if(!m.has(k))m.set(k,[]);m.get(k).push(e);});return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);});
+const stageOf=slides.map(s=>{const st=s.querySelector('.hd .steps');if(!st)return 0;return [...st.children].findIndex(c=>c.classList.contains('on'))+1;});
+const stNames=[];slides.forEach((s,i)=>{const n=stageOf[i];if(n&&!stNames[n]){const p=s.querySelector('.hd .pill');stNames[n]=p?p.textContent.replace(/^Этап \d+ · /,'').replace(/ · \d+ мин$/,'').trim():('Этап '+n);}});
+const nSt=Math.max(0,...stageOf);
+const stTitle=n=>{const i=stageOf.indexOf(n);const p=i>=0?slides[i].querySelector('.hd .pill'):null;const m=p?p.textContent.match(/(\d+) мин/):null;return n+'. '+stNames[n]+(m?' · '+m[1]+' мин':'');};
+let cur=0,back=0;
+function fit(){const s=Math.min(vp.clientWidth/1920,vp.clientHeight/1080);deck.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',()=>{fit();renderCovers(cur);});fit();
+const revealEls=els=>els.forEach(e=>{e.classList.add('visible');e.querySelectorAll('.fragment').forEach(x=>x.classList.add('visible'));});
+function setAll(k,on){slides[k].querySelectorAll('.fragment').forEach(e=>e.classList.toggle('visible',on));renderCovers(k);}
+function renderCovers(k){
+  const s=slides[k];s.querySelectorAll('.cover').forEach(c=>c.remove());
+  const sc=deck.getBoundingClientRect().width/1920||1,sr=s.getBoundingClientRect();
+  groups[k].forEach(els=>{
+    if(els.every(e=>e.classList.contains('visible')))return;
+    const top=els.filter(e=>!e.parentElement.closest('.fragment'));
+    const zone=top.length>0&&top.every(e=>getComputedStyle(e).position==='absolute'&&e.parentElement!==s);
+    let L=1e9,T=1e9,R=-1e9,B=-1e9;
+    top.forEach(e=>{const t=(getComputedStyle(e).position==='absolute'&&e.parentElement!==s)?e.parentElement:e;const r=t.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom);});
+    if(L>R)return;
+    const c=document.createElement('div');c.className='cover'+(zone?' zone':'');
+    c.style.cssText='left:'+((L-sr.left)/sc-6)+'px;top:'+((T-sr.top)/sc-6)+'px;width:'+((R-L)/sc+12)+'px;height:'+((B-T)/sc+12)+'px';
+    c.onclick=ev=>{ev.stopPropagation();revealEls(els);c.remove();};
+    s.append(c);
+  });
+}
+function toggleReveal(){const s=slides[cur];const all=[...s.querySelectorAll('.fragment')].every(e=>e.classList.contains('visible'));setAll(cur,!all);}
+const mk=(t,f,ti,c)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;if(ti)b.title=ti;if(c)b.className=c;return b;};
+const cnt=document.createElement('div');cnt.className='cnt';
+const prog=document.createElement('div');prog.className='prog';prog.innerHTML='<i></i>';
+const bNotes=mk('✎ Заметки',()=>toggleNotes(),'Заметки учителю (N)','ghost');
+const bMap=mk('🗺 Карта урока',()=>toggleMap(),'Скрытый слайд для учителя (M)','ghost');
+const bP1=mk('🖨 Листы',()=>doPrint(false),'Печать / PDF без ответов — рабочие листы для учеников','ghost');
+const bP2=mk('🖨 С ответами',()=>doPrint(true),'Печать / PDF со всеми ответами и решениями','ghost');
+const bFs=mk('⛶',()=>fs(),'Во весь экран (F)','ghost');
+const bQ=mk('?',()=>help.classList.toggle('on'),'Подсказка по клавишам','ghost');
+const sp=()=>{const d=document.createElement('div');d.className='sp';return d;};
+const stBox=document.createElement('div');stBox.className='stages';
+const stBtn=[];for(let n=1;n<=nSt;n++){const b=document.createElement('button');b.title=stTitle(n);b.innerHTML='<b>'+n+'</b><span>'+stNames[n]+'</span>';b.onclick=()=>goStage(n);stBtn[n]=b;stBox.append(b);}
+function goStage(n){const k=slides.findIndex((s,i)=>stageOf[i]===n);if(k>=0)go(k);}
+slides.forEach(s=>{const st=s.querySelector('.hd .steps');if(st)[...st.children].forEach((c,i)=>{c.title=stTitle(i+1);c.onclick=e=>{e.stopPropagation();goStage(i+1);};});});
+bar.append(mk('‹',()=>prev(),'Назад'),cnt,(nSt?stBox:prog),bNotes,bMap,sp(),bP1,bP2,bFs,bQ,mk('›',()=>next(),'Дальше'));
+if(!slides.some(s=>s.hasAttribute('data-teacher')))bMap.style.display='none';
+function go(k,all){
+  slides[cur].classList.remove('active');cur=Math.max(0,Math.min(slides.length-1,k));
+  slides[cur].classList.add('active');setAll(cur,!!all);
+  const p=nav.indexOf(cur);
+  cnt.textContent=p>=0?(p+1)+' / '+nav.length:'карта';
+  prog.firstChild.style.width=(p>=0?(p+1)/nav.length*100:0)+'%';
+  bMap.classList.toggle('on',slides[cur].hasAttribute('data-teacher'));
+  const cs=stageOf[cur];stBtn.forEach((b,n)=>{if(!b)return;b.classList.toggle('cur',n===cs);b.classList.toggle('done',cs>0&&n<cs);});
+  notes.innerHTML='<b>Учителю:</b> '+(noteText[cur]||'—').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+function next(){
+  const n=nav.find(i=>i>cur);if(n!==undefined)go(n);
+}
+function prev(){
+  const p=[...nav].reverse().find(i=>i<cur);if(p!==undefined)go(p,true);
+}
+function toggleNotes(){notes.classList.toggle('on');bNotes.classList.toggle('on',notes.classList.contains('on'));}
+function toggleMap(){
+  const t=slides.findIndex(s=>s.hasAttribute('data-teacher'));if(t<0)return;
+  if(cur===t){go(back,true);}else{back=cur;go(t,true);}
+}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+function doPrint(ans){document.body.classList.toggle('print-ans',ans);setTimeout(()=>{print();},50);}
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/INPUT|TEXTAREA/.test((e.target.tagName||'')))return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home'){go(0);}
+  else if(/^[1-9]$/.test(k)&&+k<=nSt){goStage(+k);}
+  else if(k==='End'){go(nav[nav.length-1],true);}
+  else if('fFаА'.includes(k)&&k.length===1)fs();
+  else if('nNтТ'.includes(k)&&k.length===1)toggleNotes();
+  else if('mMьЬ'.includes(k)&&k.length===1)toggleMap();
+  else if('rRкК'.includes(k)&&k.length===1)toggleReveal();
+  else if(k==='?')help.classList.toggle('on');
+  else if(k==='Escape')help.classList.remove('on');
+});
+vp.addEventListener('click',e=>{if(e.target.closest('.wg,input,button,textarea,a,.steps,.cover'))return;if(e.clientX>vp.clientWidth*0.2)next();else prev();});
+let tx=null;vp.addEventListener('touchstart',e=>{tx=e.target.closest('.wg')?null:e.touches[0].clientX;},{passive:true});
+vp.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){d<0?next():prev();}},{passive:true});
+let idle;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(document.fullscreenElement)document.body.classList.add('idle');},2500);});
+addEventListener('beforeprint',()=>{});
+if(window.WG)WG.mount(deck);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>renderCovers(cur));
+const h=parseInt(location.hash.slice(1));go(h&&h>=1&&h<=slides.length?h-1:0);
+</script>
+</body>
+</html>
