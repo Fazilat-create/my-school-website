@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 1. Определение квадратного уравнения (8 класс)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+p,h1,h2,h3{margin:0}
+div{box-sizing:border-box}
+section{background:#FBF3E6;color:#1D2346;font-family:'Nunito','Segoe UI',Arial,sans-serif;font-size:32px;line-height:1.3;padding:40px 72px 0 72px;counter-increment:page}
+section[data-teacher]{counter-increment:none}
+section.dark{background:#1D2346;color:#FBF3E6}
+h1,h2,h3{font-family:'PT Serif',Georgia,serif;font-weight:700;color:#1D2346}
+section.dark h1,section.dark h2,section.dark h3{color:#FBF3E6}
+h1{font-size:104px;line-height:1.05}
+h2{font-size:56px;line-height:1.1}
+h3{font-size:36px;line-height:1.15}
+.hd{display:flex;align-items:center;justify-content:space-between;height:48px}
+.pill{background:#F58A27;color:#1D2346;font-size:26px;font-weight:800;line-height:1.2;padding:8px 24px;border-radius:26px;white-space:nowrap}
+.pill2{background:#1D2346;color:#FBF3E6;font-size:26px;font-weight:800;line-height:1.2;padding:8px 24px;border-radius:26px;white-space:nowrap}
+.steps{display:flex;gap:6px}
+.st{height:14px;border-radius:7px;background:#E9D6B8}
+.st.on{background:#F58A27}
+.st.done{background:#1D2346}
+.pg{position:absolute;right:72px;bottom:24px;font-size:24px;line-height:1.2;color:#7A5F46}
+.pg::after{content:counter(page)}
+.ft{position:absolute;left:72px;bottom:24px;font-size:24px;line-height:1.2;color:#7A5F46}
+section.dark .pg,section.dark .ft{color:#C9B79B}
+section.dark .st{background:#3A4478}
+section.dark .st.done{background:#8E86B5}
+section.dark .st.on{background:#F58A27}
+.card{background:#FFFAF1;border:2px solid #F0C99B;border-radius:24px;padding:22px 28px}
+.card.b{background:#E7F0FB;border-color:#B9D0EE}
+.card.g{background:#EAF4E1;border-color:#BFDDAA}
+.card.y{background:#FFF1C7;border-color:#EFCB5B}
+.card.o{background:#FCE3C6;border-color:#F0C99B}
+.card.r{background:#FBE4E0;border-color:#E9B1A7}
+section.dark .card{background:#2C3566;border-color:#46508A;color:#FBF3E6}
+.nb{width:56px;height:56px;border-radius:28px;background:#F58A27;display:flex;align-items:center;justify-content:center;flex:none}
+.nb p{font-size:30px;font-weight:800;line-height:1;color:#1D2346}
+.lbl{font-size:26px;font-weight:800;line-height:1.1;color:#8A5A1C}
+.fragment{opacity:0}
+.fragment.visible{opacity:1}
+.hw{font-family:'Caveat','Comic Sans MS',cursive;font-size:40px;line-height:1.25;color:#1B3E8F}
+.ans{color:#2E7D32;font-weight:800}
+.bad{color:#B23C2C;font-weight:800}
+.mu{color:#6E5A46}
+.or{color:#B8570A}
+.bl{color:#2F5F9E}
+.row{display:flex;gap:28px}
+.col{display:flex;flex-direction:column;gap:18px}
+.grid{display:grid;gap:22px}
+table{border-collapse:collapse}
+th,td{border:2px solid #F0C99B;padding:8px 14px;text-align:left;vertical-align:top;line-height:1.3}
+th{background:#FCE3C6;font-weight:800}
+td{background:#FFFAF1}
+.tag{display:inline-block;font-size:24px;font-weight:800;padding:4px 14px;border-radius:14px;background:#1D2346;color:#FBF3E6;line-height:1.2}
+.tag.o{background:#F58A27;color:#1D2346}
+.tag.g{background:#2E7D32;color:#fff}
+.strike{text-decoration:line-through;text-decoration-color:#B23C2C;text-decoration-thickness:4px}
+.hl{background:#FFE08A;border-radius:8px;padding:0 6px}
+/* ===== рабочая тетрадь ===== */
+.field{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#C9D9F1 2px,transparent 2px),linear-gradient(90deg,#C9D9F1 2px,transparent 2px);background-size:40px 40px;background-position:-1px -1px;border:3px solid #7FA2D8;border-radius:8px; padding: 20px 24px;}
+.field .hw{font-size:34px;line-height:40px;margin:0;white-space:nowrap}
+.field .hw .fq{font-size:.85em}
+.field .hw.bd{font-size:38px;line-height:40px;margin-top:0}
+.field .hw.bd.ex{line-height:80px;font-size:40px;padding-top:6px}
+.field .hw.bd.ex .fq{font-size:.95em}
+section.full{padding:0}
+section.full .ft,section.full .pg{display:none}
+/* ===== математика ===== */
+.m{font-family:'PT Serif',Georgia,serif}
+.card p.m,.field p.m{white-space:nowrap}
+.rt{display:inline-flex;align-items:flex-end;white-space:nowrap;vertical-align:baseline}
+.rs{font-family:'PT Serif',Georgia,serif;font-style:normal;line-height:1;font-size:1.14em;margin-right:-.03em;transform:translateY(.05em)}
+.rc{border-top:.06em solid currentColor;padding:.03em .08em 0 .05em;line-height:1.1}
+.fq{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 .1em;line-height:1.15}
+.fq>.nu{border-bottom:.055em solid currentColor;padding:0 .14em .04em;white-space:nowrap}
+.fq>.de{padding:.12em .14em 0;white-space:nowrap}
+.fq .fq{font-size:.9em}
+
+/* ===== оболочка презентации ===== */
+html,body{margin:0;padding:0;width:100%;height:100%}
+body{background:#2b2116;overflow:hidden;font-family:'Nunito','Segoe UI',Arial,sans-serif}
+#viewport{position:fixed;left:0;right:0;top:0;bottom:46px;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#deck section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden;border-radius:8px}
+#deck section.active{visibility:visible}
+#deck aside{display:none}
+.fragment{transition:opacity .35s}
+#bar{position:fixed;left:0;right:0;bottom:0;height:46px;z-index:20;display:flex;align-items:center;gap:8px;padding:0 14px;background:rgba(255,250,243,.96);border-top:1px solid #f1d6b6;font-family:'Nunito',sans-serif;transition:opacity .3s}
+#bar button{height:32px;min-width:38px;border-radius:10px;border:none;background:#1d2346;color:#fff;font:700 15px 'Nunito',sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap}
+#bar button.ghost{background:#fff;color:#8a6a4a;border:2px solid #f1d6b6}
+#bar button.on{background:#f58a27;color:#1d2346}
+#bar .cnt{font-size:15px;color:#8a6a4a;min-width:64px;text-align:center;font-weight:700}
+#bar .prog{flex:1;height:10px;border-radius:5px;background:#f6e2c9;overflow:hidden}
+#bar .prog i{display:block;height:100%;background:#f58a27;width:0;transition:width .25s}
+#bar .sp{width:6px}
+body.idle #bar{opacity:0}
+#notes{position:fixed;left:14px;right:14px;bottom:56px;z-index:21;background:#1d2346;color:#fff;border-radius:16px;padding:14px 22px;font-size:19px;line-height:1.45;display:none;max-height:42vh;overflow:auto;font-family:'Nunito',sans-serif}
+#notes.on{display:block}
+#notes p{margin:0 0 6px}
+#notes b{color:#f9b26f}
+#notes .n1{color:#ff9f8f}#notes .n2{color:#9fd0ff}#notes .n3{color:#d7b6ff}#notes .n4{color:#9fe3a5}#notes .n5{color:#ffd76a}
+#notes .rc{border-top-color:#fff}
+#help{position:fixed;right:14px;bottom:56px;z-index:22;background:#fffaf3;border:2px solid #f1d6b6;border-radius:16px;padding:12px 18px;font:600 15px/1.5 'Nunito',sans-serif;color:#1d2346;display:none}
+#help.on{display:block}
+#help kbd{background:#1d2346;color:#fff;border-radius:6px;padding:1px 7px;font-size:13px}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto;width:1920px}
+  #viewport{position:static;overflow:visible}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  #bar,#notes,#help{display:none!important}
+  #deck section{position:relative!important;visibility:visible!important;border-radius:0;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #deck section:last-of-type{break-after:auto;page-break-after:auto}
+  #deck section[data-teacher]{display:none!important}
+  body.print-teacher #deck section{display:none!important}
+  body.print-teacher #deck section[data-teacher]{display:block!important}
+  body.print-sr #deck section{display:none!important}
+  body.print-sr #deck section[data-sr]{display:block!important}
+  .fragment{transition:none}
+  body.print-ans .fragment,body.print-teacher .fragment{opacity:1!important}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="deck">
+
+<!-- ================= ОБЛОЖКА ================= -->
+<section id="cover" class="dark">
+<div style="display:flex;gap:40px;height:960px;align-items:center">
+<div style="width:1080px;display:flex;flex-direction:column;gap:26px">
+<p class="pill" style="align-self:flex-start">Алгебра · 8 класс · Урок 1 из 3</p>
+<h1>Определение квадратного уравнения</h1>
+<p style="font-size:44px;line-height:1.25;color:#F9C393">Первый урок темы: что такое квадратное уравнение и из чего оно состоит</p>
+<p style="font-size:32px;color:#E9DCC4">Начинаем с повторения: что мы уже знаем о квадратном трёхчлене.</p></div>
+<div style="width:620px;display:flex;flex-direction:column;gap:26px;align-items:center">
+<div class="card" style="padding:36px 50px;text-align:center"><p class="m" style="font-size:64px">a<i>x</i>² + b<i>x</i> + c = 0</p><p style="font-size:28px;color:#6E5A46;margin-top:12px">где <i>a</i> ≠ 0</p></div></div></div><p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+<aside><p><b class="n0">Ход этапа:</b> Онлайн-урок изучения нового материала, 45 минут. Структура: теория → практика сразу после неё.</p><p><b class="n4">🎯 Как проверить цель:</b> Мини-проверка в конце урока.</p></aside>
+</section>
+
+<!-- ================= ЦЕЛИ УРОКА ================= -->
+<section id="goals" class="">
+<div class="hd"><p class="pill">Этап 0 · Введение · 2 мин</p><div class="steps"><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<h2 style="margin-top:20px">Что будем различать</h2>
+<p style="font-size:30px;color:#6E5A46;margin-top:6px">После урока ты сможешь:</p>
+<div style="margin-top:30px; display:flex; flex-direction:column; gap:20px;">
+  <div class="card b" style="display:flex; align-items:center; gap:20px; padding:20px 30px;">
+    <p class="m" style="font-size:40px; color:#2F5F9E; font-weight:800;">01</p>
+    <p style="font-size:32px;">объяснить определение квадратного уравнения</p>
+  </div>
+  <div class="card b" style="display:flex; align-items:center; gap:20px; padding:20px 30px;">
+    <p class="m" style="font-size:40px; color:#2F5F9E; font-weight:800;">02</p>
+    <p style="font-size:32px;">определить коэффициенты a, b и c</p>
+  </div>
+  <div class="card b" style="display:flex; align-items:center; gap:20px; padding:20px 30px;">
+    <p class="m" style="font-size:40px; color:#2F5F9E; font-weight:800;">03</p>
+    <p style="font-size:32px;">различить полное, неполное и приведённое уравнение</p>
+  </div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= АКТУАЛИЗАЦИЯ 1 (ЛИНЕЙНЫЕ) ================= -->
+<section id="w1" class="">
+<div class="hd"><p class="pill">Этап 1 · Актуализация · 7 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Решаем устно: линейные уравнения</h2><p style="font-size:30px;color:#6E5A46;margin-top:6px">Найдите корень уравнения. Щелчок — ответ.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:24px;gap:22px">
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">1) 3<i>x</i> − 15 = 0</p><div class="fragment " data-fragment-index="1" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = 5</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">2) 2<i>x</i> + 8 = 0</p><div class="fragment " data-fragment-index="2" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = −4</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">3) −4<i>x</i> = 12</p><div class="fragment " data-fragment-index="3" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = −3</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">4) <i>x</i> + 7 = 2</p><div class="fragment " data-fragment-index="4" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = −5</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">5) 5<i>x</i> = 0</p><div class="fragment " data-fragment-index="5" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = 0</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">6) 7 − <i>x</i> = 9</p><div class="fragment " data-fragment-index="6" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = −2</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">7) 4<i>x</i> = <i>x</i> + 6</p><div class="fragment " data-fragment-index="7" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = 2</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">8) 2<i>x</i> − 1 = 3<i>x</i> + 2</p><div class="fragment " data-fragment-index="8" style=""><p class="ans" style="font-size:34px;margin-top:6px"><i>x</i> = −3</p></div></div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= АКТУАЛИЗАЦИЯ 2 (КОРНИ) ================= -->
+<section id="tool" class="">
+<div class="hd"><p class="pill">Этап 1 · Актуализация · 7 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Квадратные корни</h2><p style="font-size:30px;color:#6E5A46;margin-top:6px">Считаем устно, щелчок — ответ.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:22px;gap:14px 20px">
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">1) <span class="rt"><span class="rs">√</span><span class="rc">16</span></span></p><div class="fragment " data-fragment-index="1" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 4</p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">2) <span class="rt"><span class="rs">√</span><span class="rc">81</span></span></p><div class="fragment " data-fragment-index="2" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 9</p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">3) <span class="rt"><span class="rs">√</span><span class="rc">49</span></span></p><div class="fragment " data-fragment-index="3" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 7</p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">4) <span class="rt"><span class="rs">√</span><span class="rc">100</span></span></p><div class="fragment " data-fragment-index="4" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 10</p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">5) <span class="rt"><span class="rs">√</span><span class="rc">18</span></span></p><div class="fragment " data-fragment-index="5" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 3<span class="rt"><span class="rs">√</span><span class="rc">2</span></span></p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">6) <span class="rt"><span class="rs">√</span><span class="rc">50</span></span></p><div class="fragment " data-fragment-index="6" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 5<span class="rt"><span class="rs">√</span><span class="rc">2</span></span></p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">7) <span class="rt"><span class="rs">√</span><span class="rc">12</span></span></p><div class="fragment " data-fragment-index="7" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 2<span class="rt"><span class="rs">√</span><span class="rc">3</span></span></p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">8) <span class="rt"><span class="rs">√</span><span class="rc">75</span></span></p><div class="fragment " data-fragment-index="8" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 5<span class="rt"><span class="rs">√</span><span class="rc">3</span></span></p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">9) (<span class="rt"><span class="rs">√</span><span class="rc">5</span></span>)²</p><div class="fragment " data-fragment-index="9" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 5</p></div></div>
+  <div class="card " style="padding:14px 22px"><p class="m" style="font-size:36px">10) (<span class="rt"><span class="rs">√</span><span class="rc">7</span></span>)² + 1</p><div class="fragment " data-fragment-index="10" style=""><p class="ans" style="font-size:30px;margin-top:4px">= 8</p></div></div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= АКТУАЛИЗАЦИЯ 3 (РАЗЛОЖЕНИЕ) ================= -->
+<section id="fact" class="">
+<div class="hd"><p class="pill">Этап 1 · Актуализация · 7 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Разложите многочлен на множители</h2><p style="font-size:30px;color:#6E5A46;margin-top:6px">Пока без уравнений, просто выражения. Щелчок — ответ.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:24px;gap:22px">
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">1) 5<i>x</i>² − 10<i>x</i></p><div class="fragment " data-fragment-index="1" style=""><p class="ans" style="font-size:34px;margin-top:6px">5<i>x</i>(<i>x</i> − 2)</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">2) <i>x</i>² − 9</p><div class="fragment " data-fragment-index="2" style=""><p class="ans" style="font-size:34px;margin-top:6px">(<i>x</i> − 3)(<i>x</i> + 3)</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">3) 3<i>x</i>² + 6<i>x</i></p><div class="fragment " data-fragment-index="3" style=""><p class="ans" style="font-size:34px;margin-top:6px">3<i>x</i>(<i>x</i> + 2)</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">4) <i>x</i>² − 4<i>x</i> + 4</p><div class="fragment " data-fragment-index="4" style=""><p class="ans" style="font-size:34px;margin-top:6px">(<i>x</i> − 2)²</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">5) 2<i>x</i>² + 4<i>x</i></p><div class="fragment " data-fragment-index="5" style=""><p class="ans" style="font-size:34px;margin-top:6px">2<i>x</i>(<i>x</i> + 2)</p></div></div>
+  <div class="card " style="padding:18px 26px"><p class="m" style="font-size:44px">6) 4<i>x</i>² − 25</p><div class="fragment " data-fragment-index="6" style=""><p class="ans" style="font-size:34px;margin-top:6px">(2<i>x</i> − 5)(2<i>x</i> + 5)</p></div></div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= ОПРЕДЕЛЕНИЕ ================= -->
+<section id="def" class="">
+<div class="hd"><p class="pill">Этап 2 · Новое понятие · 8 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Определение квадратного уравнения</h2>
+<div class="card o" style="margin-top:30px; padding:36px 50px;">
+  <p style="font-size:28px;font-weight:800;color:#8A5A1C">ОПРЕДЕЛЕНИЕ</p>
+  <p style="font-size:36px;line-height:1.5;margin-top:14px; text-align:center;">
+    Квадратным называют уравнение вида <br>
+    <span class="m" style="font-size:76px; font-weight:700;">a<i>x</i>² + b<i>x</i> + c = 0</span>
+  </p>
+  <p style="font-size:32px;text-align:center; margin-top:20px;">где a, b, c — числа, x — переменная, и <b class="hl">a ≠ 0</b>.</p>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= ПРАКТИКА ПОСЛЕ ОПРЕДЕЛЕНИЯ ================= -->
+<section id="p1" class="">
+<div class="hd"><p class="pill">Этап 2 · Закрепление · 4 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<h2 style="margin-top:20px">Практика: Это квадратное уравнение?</h2>
+<p style="font-size:30px;color:#6E5A46;margin-top:6px">Нажми на каждое уравнение, чтобы проверить. Щелчок — ответ.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:24px; font-size:32px;">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>1) 12<i>x</i>³ + 11 = 0</p>
+    <div class="fragment " data-fragment-index="1"><span class="bad" style="font-size:36px;">✗</span></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>2) 100<i>x</i>² = 0</p>
+    <div class="fragment " data-fragment-index="2"><span class="ans" style="font-size:36px;">✓</span></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>3) 6<i>x</i>² − 4 = 0</p>
+    <div class="fragment " data-fragment-index="3"><span class="ans" style="font-size:36px;">✓</span></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>4) 3<i>x</i>² + <i>x</i> − 6 = 0</p>
+    <div class="fragment " data-fragment-index="4"><span class="ans" style="font-size:36px;">✓</span></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>5) −<i>x</i> − 7 = 0</p>
+    <div class="fragment " data-fragment-index="5"><span class="bad" style="font-size:36px;">✗</span></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>6) <i>x</i>² + <i>x</i>³ = 0</p>
+    <div class="fragment " data-fragment-index="6"><span class="bad" style="font-size:36px;">✗</span></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>7) −17<i>x</i>³ = 0</p>
+    <div class="fragment " data-fragment-index="7"><span class="bad" style="font-size:36px;">✗</span></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <p>8) <i>x</i>² + 4<i>x</i> − 2 = 0</p>
+    <div class="fragment " data-fragment-index="8"><span class="ans" style="font-size:36px;">✓</span></div>
+  </div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= КОЭФФИЦИЕНТЫ ================= -->
+<section id="coef" class="">
+<div class="hd"><p class="pill">Этап 2 · Новое понятие · 4 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Роль коэффициентов</h2>
+<div class="row" style="margin-top:20px; gap:40px; align-items:stretch;">
+  <div class="card b" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:30px;">
+    <p class="m" style="font-size:56px;">3<i>x</i>² − 5<i>x</i> + 2 = 0</p>
+    <div style="display:flex; gap:30px; margin-top:20px;">
+      <div style="text-align:center;">
+        <p style="font-size:40px; font-weight:800; color:#F58A27;">a = 3</p>
+        <p style="font-size:22px; color:#6E5A46;">при <i>x</i>²</p>
+      </div>
+      <div style="text-align:center;">
+        <p style="font-size:40px; font-weight:800; color:#2F5F9E;">b = −5</p>
+        <p style="font-size:22px; color:#6E5A46;">при <i>x</i></p>
+      </div>
+      <div style="text-align:center;">
+        <p style="font-size:40px; font-weight:800; color:#2E7D32;">c = 2</p>
+        <p style="font-size:22px; color:#6E5A46;">свободный</p>
+      </div>
+    </div>
+  </div>
+  <div class="card y" style="width:500px; display:flex; flex-direction:column; justify-content:center; padding:30px;">
+    <p style="font-size:28px; font-weight:800; color:#8A5A1C; margin-bottom:10px;">Запомним:</p>
+    <ul style="font-size:24px; line-height:1.5; padding-left:20px;">
+      <li><b>a</b> стоит при <i>x</i>².</li>
+      <li><b>b</b> стоит при <i>x</i>.</li>
+      <li><b>c</b> — свободный член, он не содержит <i>x</i>.</li>
+    </ul>
+  </div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= ПРАКТИКА ПОСЛЕ КОЭФФИЦИЕНТОВ ================= -->
+<section id="p2" class="">
+<div class="hd"><p class="pill">Этап 2 · Закрепление · 4 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<h2 style="margin-top:14px">Практика: Заполни таблицу</h2>
+<p style="font-size:28px;color:#6E5A46;margin-top:6px">Назови коэффициенты. Щелчок — ответ.</p>
+<div style="margin-top:16px;">
+  <table style="width:100%; font-size:26px; border-collapse:collapse; border:2px solid #F0C99B;">
+    <tr style="background:#EAF4E1;">
+      <th style="padding:12px; text-align:center; border-bottom:2px solid #F0C99B; width:40%;">Уравнение</th>
+      <th style="padding:12px; text-align:center; border-bottom:2px solid #F0C99B;">Коэффициенты</th>
+    </tr>
+    <tr>
+      <td class="m" style="padding:12px; text-align:center; border-bottom:2px solid #F0C99B;">5<i>x</i>² − 14<i>x</i> + 17 = 0</td>
+      <td style="padding:12px; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="1"><i>a</i> = 5, <i>b</i> = −14, <i>c</i> = 17</div></td>
+    </tr>
+    <tr>
+      <td class="m" style="padding:12px; text-align:center; border-bottom:2px solid #F0C99B;">−7<i>x</i>² − 13<i>x</i> + 8 = 0</td>
+      <td style="padding:12px; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="2"><i>a</i> = −7, <i>b</i> = −13, <i>c</i> = 8</div></td>
+    </tr>
+    <tr>
+      <td class="m" style="padding:12px; text-align:center; border-bottom:2px solid #F0C99B;">−<i>x</i>² + <i>x</i> + <span class="fq"><span class="nu">1</span><span class="de">3</span></span> = 0</td>
+      <td style="padding:12px; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="3"><i>a</i> = −1, <i>b</i> = 1, <i>c</i> = <span class="fq"><span class="nu">1</span><span class="de">3</span></span></div></td>
+    </tr>
+    <tr>
+      <td class="m" style="padding:12px; text-align:center; border-bottom:2px solid #F0C99B;"><i>x</i>² + 0,25<i>x</i> = 0</td>
+      <td style="padding:12px; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="4"><i>a</i> = 1, <i>b</i> = 0,25, <i>c</i> = 0</div></td>
+    </tr>
+    <tr>
+      <td class="m" style="padding:12px; text-align:center;"><i>x</i>² − 8 = 0</td>
+      <td style="padding:12px;"><div class="fragment " data-fragment-index="5"><i>a</i> = 1, <i>b</i> = 0, <i>c</i> = −8</div></td>
+    </tr>
+  </table>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= ПРАКТИКА С КОРНЯМИ ================= -->
+<section id="p2b" class="">
+<div class="hd"><p class="pill">Этап 2 · Закрепление · 4 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<h2 style="margin-top:14px">Практика: Заполните таблицу (сложные)</h2>
+<p style="font-size:28px;color:#6E5A46;margin-top:6px">Будь внимателен со знаками и дробями. Щелчок — ответ.</p>
+<div style="margin-top:16px;">
+  <table style="width:100%; font-size:24px; border-collapse:collapse; border:2px solid #F0C99B;">
+    <tr style="background:#EAF4E1;">
+      <th style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B; width:5%;">№</th>
+      <th style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B; width:35%;">Квадратное уравнение</th>
+      <th style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">Старший коэффициент</th>
+      <th style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">Средний коэффициент</th>
+      <th style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">Свободный член</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">1</td>
+      <td class="m" style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">−3<i>x</i>² + 8<i>x</i> + 4 = 0</td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="1">−3</div></td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="1">8</div></td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="1">4</div></td>
+    </tr>
+    <tr>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">2</td>
+      <td class="m" style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">2<i>x</i>² + <i>x</i> − 1 = 0</td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="2">2</div></td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="2">1</div></td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="2">−1</div></td>
+    </tr>
+    <tr>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">3</td>
+      <td class="m" style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;">−6<i>x</i>² + 5<i>x</i> = 0</td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="3">−6</div></td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="3">5</div></td>
+      <td style="padding:10px; text-align:center; border-bottom:2px solid #F0C99B;"><div class="fragment " data-fragment-index="3">0</div></td>
+    </tr>
+    <tr>
+      <td style="padding:10px; text-align:center;">4</td>
+      <td class="m" style="padding:10px; text-align:center;"><i>x</i>² + <span class="fq"><span class="nu">5</span><span class="de">8</span></span><i>x</i> + <span class="rt"><span class="rs">√</span><span class="rc">3</span></span> = 0</td>
+      <td style="padding:10px; text-align:center;"><div class="fragment " data-fragment-index="4">1</div></td>
+      <td style="padding:10px; text-align:center;"><div class="fragment " data-fragment-index="4"><span class="fq"><span class="nu">5</span><span class="de">8</span></span></div></td>
+      <td style="padding:10px; text-align:center;"><div class="fragment " data-fragment-index="4"><span class="rt"><span class="rs">√</span><span class="rc">3</span></span></div></td>
+    </tr>
+  </table>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= СХЕМА 1 (ПОЛНОЕ/НЕПОЛНОЕ) ================= -->
+<section id="types1" class="">
+<div class="hd"><p class="pill">Этап 3 · Виды уравнений · 6 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Полное и неполное уравнения</h2><p style="font-size:30px;color:#6E5A46;margin-top:6px">Классификация по наличию членов.</p>
+<div style="display:flex; gap:30px; margin-top:30px; align-items:stretch;">
+  <div class="card b" style="flex:1; display:flex; flex-direction:column; padding:30px;">
+    <p style="font-size:36px; font-weight:800; color:#2F5F9E; text-align:center;">ПОЛНОЕ</p>
+    <p style="font-size:28px; text-align:center; margin-top:10px; color:#6E5A46;">b ≠ 0 и c ≠ 0</p>
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; margin-top:20px;">
+      <p class="m" style="font-size:44px;">2<i>x</i>² + 3<i>x</i> − 5 = 0</p>
+    </div>
+  </div>
+  <div class="card y" style="flex:1; display:flex; flex-direction:column; padding:30px;">
+    <p style="font-size:36px; font-weight:800; color:#8A5A1C; text-align:center;">НЕПОЛНОЕ</p>
+    <p style="font-size:28px; text-align:center; margin-top:10px; color:#6E5A46;">b = 0 или c = 0</p>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:20px; gap:10px;">
+      <p class="m" style="font-size:36px;">4<i>x</i>² − 9 = 0</p>
+      <p class="m" style="font-size:36px;">5<i>x</i>² + 2<i>x</i> = 0</p>
+      <p class="m" style="font-size:36px;"><i>x</i>² = 0</p>
+    </div>
+  </div>
+</div>
+<div class="card g" style="margin-top:24px;"><p style="font-size:28px">В неполном уравнении может отсутствовать член с <i>x</i>, свободный член или оба сразу. Смотри на <b>b</b> и <b>c</b>, но сначала убедись, что <b>a ≠ 0</b>.</p></div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= СХЕМА 2 (ПРИВЕДЕННОЕ) ================= -->
+<section id="types2" class="">
+<div class="hd"><p class="pill">Этап 3 · Виды уравнений · 6 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div><h2 style="margin-top:20px">Приведённое уравнение</h2><p style="font-size:30px;color:#6E5A46;margin-top:6px">Классификация по коэффициенту при <i>x</i>².</p>
+<div style="display:flex; gap:30px; margin-top:30px; align-items:stretch;">
+  <div class="card g" style="flex:1; display:flex; flex-direction:column; padding:30px;">
+    <p style="font-size:36px; font-weight:800; color:#2E7D32; text-align:center;">ПРИВЕДЁННОЕ</p>
+    <p style="font-size:28px; text-align:center; margin-top:10px; color:#6E5A46;">a = 1</p>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:20px; gap:10px;">
+      <p class="m" style="font-size:36px;"><i>x</i>² − 4<i>x</i> + 3 = 0</p>
+      <p style="font-size:24px; color:#6E5A46;">приведённое полное</p>
+      <p class="m" style="font-size:36px;"><i>x</i>² − 9 = 0</p>
+      <p style="font-size:24px; color:#6E5A46;">приведённое неполное</p>
+    </div>
+  </div>
+  <div class="card r" style="flex:1; display:flex; flex-direction:column; padding:30px;">
+    <p style="font-size:36px; font-weight:800; color:#B23C2C; text-align:center;">НЕПРИВЕДЁННОЕ</p>
+    <p style="font-size:28px; text-align:center; margin-top:10px; color:#6E5A46;">a ≠ 1</p>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:20px; gap:10px;">
+      <p class="m" style="font-size:36px;">2<i>x</i>² + 2<i>x</i> − 1 = 0</p>
+      <p class="m" style="font-size:36px;">3<i>x</i>² = 0</p>
+    </div>
+  </div>
+</div>
+<div class="card y" style="margin-top:24px;"><p style="font-size:28px">Полное / неполное и приведённое / неприведённое — две независимые характеристики одного уравнения.</p></div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= ПРАКТИКА ПОСЛЕ ВИДОВ ================= -->
+<section id="p3" class="">
+<div class="hd"><p class="pill">Этап 3 · Закрепление · 4 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<h2 style="margin-top:20px">Практика: Определи вид</h2>
+<p style="font-size:30px;color:#6E5A46;margin-top:6px">Полное/неполное? Приведённое/неприведённое? Щелчок — ответ.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;">
+  <div class="card " style="padding:20px;"><p class="m" style="font-size:40px;">А) 2x² + 3x − 1 = 0</p><div class="fragment " data-fragment-index="1" style=""><p class="ans" style="font-size:26px; margin-top:8px;">a=2, b=3, c=−1. Полное, неприведённое.</p></div></div>
+  <div class="card " style="padding:20px;"><p class="m" style="font-size:40px;">Б) x² − 4 = 0</p><div class="fragment " data-fragment-index="2" style=""><p class="ans" style="font-size:26px; margin-top:8px;">a=1, b=0, c=−4. Неполное, приведённое.</p></div></div>
+  <div class="card " style="padding:20px;"><p class="m" style="font-size:40px;">В) 5x² − 10x = 0</p><div class="fragment " data-fragment-index="3" style=""><p class="ans" style="font-size:26px; margin-top:8px;">a=5, b=−10, c=0. Неполное, неприведённое.</p></div></div>
+  <div class="card " style="padding:20px;"><p class="m" style="font-size:40px;">Г) −x² + 8 = 0</p><div class="fragment " data-fragment-index="4" style=""><p class="ans" style="font-size:26px; margin-top:8px;">a=−1, b=0, c=8. Неполное, неприведённое.</p></div></div>
+  <div class="card " style="padding:20px;"><p class="m" style="font-size:40px;">Д) 7x² = 0</p><div class="fragment " data-fragment-index="5" style=""><p class="ans" style="font-size:26px; margin-top:8px;">a=7, b=0, c=0. Неполное, неприведённое.</p></div></div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= ЗАКРЕПЛЕНИЕ НА HOLST (СЛАЙД 1 - РАСПОЗНАВАНИЕ) ================= -->
+<section id="board1" class="">
+<div class="hd"><p class="pill">Этап 5 · На доске · 10 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:14px"><h3 style="font-size:40px">Решаем на доске · Распознавание</h3><p style="font-size:26px;color:#6E5A46">Выберите квадратные и заполните таблицу</p></div>
+
+<div style="margin-top:20px; padding:0;">
+  <table style="width:100%; border-collapse:collapse; border:2px solid #1D2346; font-size:32px;">
+    <tr style="background:#2F5F9E; color:#fff;">
+      <th style="padding:15px; border:2px solid #1D2346; text-align:center; width:35%;">Уравнение</th>
+      <th style="padding:15px; border:2px solid #1D2346; text-align:center; width:10%;">a</th>
+      <th style="padding:15px; border:2px solid #1D2346; text-align:center; width:10%;">b</th>
+      <th style="padding:15px; border:2px solid #1D2346; text-align:center; width:10%;">c</th>
+      <th style="padding:15px; border:2px solid #1D2346; text-align:center; width:35%;">Вид</th>
+    </tr>
+    <tr style="background:#E7F0FB;">
+      <td class="m" style="padding:15px; border:2px solid #1D2346; text-align:center;">x² − 6x + 8 = 0</td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+    </tr>
+    <tr style="background:#fff;">
+      <td class="m" style="padding:15px; border:2px solid #1D2346; text-align:center;">5x² + 3x − 2 = 0</td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+    </tr>
+    <tr style="background:#E7F0FB;">
+      <td class="m" style="padding:15px; border:2px solid #1D2346; text-align:center;">5x² − 4x − 12 = 0</td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+    </tr>
+    <tr style="background:#fff;">
+      <td class="m" style="padding:15px; border:2px solid #1D2346; text-align:center;">4x² − 3x − 22 = 0</td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+    </tr>
+    <tr style="background:#E7F0FB;">
+      <td class="m" style="padding:15px; border:2px solid #1D2346; text-align:center;">3x² + 5x − 2 = 0</td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+      <td style="padding:15px; border:2px solid #1D2346;"></td>
+    </tr>
+  </table>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+<aside><p><b class="n0">Ход этапа:</b> Перенесите на доску Holst. Ученики заполняют пустые ячейки прямо на доске.</p></aside>
+</section>
+
+<!-- ================= ЗАКРЕПЛЕНИЕ НА HOLST (СЛАЙД 2 - СОСТАВЛЕНИЕ) ================= -->
+<section id="board2" class="">
+<div class="hd"><p class="pill">Этап 5 · На доске · 10 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:14px"><h3 style="font-size:40px">Решаем на доске · Составление</h3><p style="font-size:26px;color:#6E5A46">Составьте квадратное уравнение по коэффициентам</p></div>
+
+<div class="field" style="height:600px; margin-top:20px; padding:20px 30px;">
+  <div style="display:flex; height:100%;">
+    
+    <!-- a -->
+    <div style="flex: 0.8; display:flex; flex-direction:column;">
+      <div style="background:#FCE3C6; padding:10px; text-align:center; font-weight:800; font-size:26px; border-bottom:2px solid #C9D9F1; border-top:2px solid #C9D9F1; border-left:2px solid #C9D9F1;">a</div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+    </div>
+
+    <!-- b -->
+    <div style="flex: 0.8; display:flex; flex-direction:column;">
+      <div style="background:#FCE3C6; padding:10px; text-align:center; font-weight:800; font-size:26px; border-bottom:2px solid #C9D9F1; border-top:2px solid #C9D9F1; border-left:2px solid #C9D9F1;">b</div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+    </div>
+
+    <!-- c -->
+    <div style="flex: 0.8; display:flex; flex-direction:column;">
+      <div style="background:#FCE3C6; padding:10px; text-align:center; font-weight:800; font-size:26px; border-bottom:2px solid #C9D9F1; border-top:2px solid #C9D9F1; border-left:2px solid #C9D9F1;">c</div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+    </div>
+
+    <!-- Уравнение -->
+    <div style="flex: 4; display:flex; flex-direction:column;">
+      <div style="background:#FCE3C6; padding:10px; text-align:center; font-weight:800; font-size:26px; border-bottom:2px solid #C9D9F1; border-top:2px solid #C9D9F1; border-left:2px solid #C9D9F1;">Уравнение</div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1;"></div>
+    </div>
+
+    <!-- Вид -->
+    <div style="flex: 2; display:flex; flex-direction:column;">
+      <div style="background:#FCE3C6; padding:10px; text-align:center; font-weight:800; font-size:26px; border-bottom:2px solid #C9D9F1; border-top:2px solid #C9D9F1; border-left:2px solid #C9D9F1; border-right:2px solid #C9D9F1;">Вид</div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1; border-right:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1; border-right:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1; border-right:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1; border-right:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1; border-right:2px solid #C9D9F1;"></div>
+      <div style="flex:1; border-bottom:2px solid #C9D9F1; border-left:2px solid #C9D9F1; border-right:2px solid #C9D9F1;"></div>
+    </div>
+
+  </div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+<aside><p><b class="n0">Ход этапа:</b> Перенесите на доску Holst. Ученики придумывают коэффициенты сами (или вы диктуете), вписывают их в узкие столбцы, а затем в широком столбце пишут получившееся уравнение и определяют его вид.</p></aside>
+</section>
+
+<!-- ================= ЗАКРЕПЛЕНИЕ НА HOLST (СЛАЙД 3 - ПРИВЕДЕНИЕ) ================= -->
+<section id="board3" class="">
+<div class="hd"><p class="pill">Этап 5 · На доске · 10 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div><div class="st " style="width:54px"></div></div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:14px"><h3 style="font-size:40px">Решаем на доске · Приведение</h3><p style="font-size:26px;color:#6E5A46">Приведи к виду ax² + bx + c = 0</p></div>
+
+<div class="field" style="height:550px; margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:40px 80px; align-content:start; padding:30px;">
+  <div>
+    <p class="hw bd" style="font-size:32px; margin-bottom:50px;">1) x(x−1) − x + 2 = 0</p>
+    <p class="hw bd" style="font-size:32px; margin-bottom:50px;">2) (2x−4)² + 3x − 8 = 16x² − 4</p>
+    <p class="hw bd" style="font-size:32px;">3) 7x − 3(x−1)² = 8x − 5</p>
+  </div>
+  <div>
+    <p class="hw bd" style="font-size:32px; margin-bottom:50px;">4) 6x − (3x−2)² = 4x²</p>
+    <p class="hw bd" style="font-size:32px; margin-bottom:50px;">5) (x+3)² − 2(x−1) = 5</p>
+    <p class="hw bd" style="font-size:32px;">6) (2x+1)(x−2) = 3x</p>
+  </div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+<aside><p><b class="n0">Ход этапа:</b> Перенесите на доску Holst. Ученики раскрывают скобки и приводят подобные слагаемые, записывая результат прямо под уравнением.</p></aside>
+</section>
+
+<!-- ================= МИНИ-ПРОВЕРКА ================= -->
+<section id="check" class="">
+<div class="hd"><p class="pill">Этап 6 · Итог · 6 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div></div></div><h2 style="margin-top:20px">Мини-проверка</h2>
+<div class="grid" style="grid-template-columns:1fr;gap:20px;margin-top:24px;">
+  <div class="card " style="padding:20px;">
+    <p style="font-size:28px; font-weight:800;">1. Запиши определение квадратного уравнения.</p>
+    <div class="fragment " data-fragment-index="1"><p class="ans" style="font-size:26px; margin-top:8px;">Уравнение вида ax² + bx + c = 0, где a, b, c — числа, a ≠ 0.</p></div>
+  </div>
+  <div class="card " style="padding:20px;">
+    <p style="font-size:28px; font-weight:800;">2. Какое условие обязательно для коэффициента a?</p>
+    <div class="fragment " data-fragment-index="1"><p class="ans" style="font-size:26px; margin-top:8px;">a ≠ 0. Иначе уравнение не будет квадратным.</p></div>
+  </div>
+  <div class="card " style="padding:20px;">
+    <p style="font-size:28px; font-weight:800;">3. В уравнении 6x² − 2 = 0 чему равны b и c? Укажи вид.</p>
+    <div class="fragment " data-fragment-index="1"><p class="ans" style="font-size:26px; margin-top:8px;">b = 0, c = −2. Уравнение неполное, неприведённое (a = 6).</p></div>
+  </div>
+  <div class="card " style="padding:20px;">
+    <p style="font-size:28px; font-weight:800;">4. Уравнение x² + 5x + 4 = 0 является приведённым? Почему?</p>
+    <div class="fragment " data-fragment-index="1"><p class="ans" style="font-size:26px; margin-top:8px;">Да. Коэффициент a = 1. Оно полное, так как b = 5 и c = 4 не равны нулю.</p></div>
+  </div>
+</div>
+<p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+</section>
+
+<!-- ================= ИТОГ И ДЗ ================= -->
+<section id="home" class="dark">
+<div class="hd"><p class="pill">Этап 6 · Итог · 6 мин</p><div class="steps"><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st done" style="width:54px"></div><div class="st on" style="width:54px"></div></div></div><h2 style="margin-top:20px">Подводим итоги</h2><div class="row" style="margin-top:30px;gap:30px"><div class="col" style="width:900px"><div class="card " style="background:#2C3566;border-color:#46508A"><p style="font-size:30px;font-weight:800;color:#F9C393">Что мы узнали</p><ul style="font-size:30px;line-height:1.5;margin-top:10px;padding-left:34px"><li>Квадратное уравнение имеет вид <i>ax</i>² + <i>bx</i> + <i>c</i> = 0, где <i>a</i> ≠ 0.</li><li>У него три коэффициента: старший <i>a</i>, второй <i>b</i>, свободный член <i>c</i>.</li><li>Уравнения бывают полными/неполными и приведёнными/неприведёнными.</li></ul></div><div class="card " style="background:#2C3566;border-color:#46508A"><p style="font-size:30px;font-weight:800;color:#F9C393">Самооценка</p><p style="font-size:28px;margin-top:8px">Поднимите руку, если можете ответить:</p><p style="font-size:28px;margin-top:4px">1) Что такое квадратное уравнение?<br>2) Назвать коэффициенты?<br>3) Определить вид уравнения?</p></div></div><div class="col" style="width:840px"><div class="card y" style="background:#FFF1C7;border-color:#EFCB5B"><p class="lbl">Домашняя работа</p><p style="font-size:30px;line-height:1.5;margin-top:10px;color:#1D2346">1. Выучите определение квадратного уравнения.<br>2. Из учебника: № 1–4 (распознать квадратные уравнения).<br>3. Приведите к виду <i>ax</i>² + <i>bx</i> + <i>c</i> = 0 и назовите коэффициенты: <i>x</i>² = 3<i>x</i> − 2.<br>4. ★ Составьте квадратное уравнение с <i>a</i> = 3, <i>b</i> = −1, <i>c</i> = 0 и определите его вид.</p></div></div></div><p class="ft">Алгебра · 8 класс · Урок 1 из 3 · Определение квадратного уравнения</p><p class="pg">стр. </p>
+<aside><p><b class="n0">Ход этапа:</b> 2–3 минуты. Спросите: «Какой момент урока был самым трудным?» — это даст обратную связь перед следующим уроком.</p><p><b class="n4">🎯 Как проверить цель:</b> Если ученики уверенно отвечают на три вопроса самооценки — цель урока достигнута.</p></aside>
+</section>
+
+</div></div>
+
+<!-- ================= НИЖНЯЯ ПАНЕЛЬ ================= -->
+<div id="bar">
+  <button id="prev" title="Назад">◀</button>
+  <button id="next" title="Вперёд">▶</button>
+  <span class="cnt" id="cnt">1 / 1</span>
+  <div class="prog"><i id="prog"></i></div>
+  <span class="sp"></span>
+  <button id="frag" title="Показать все фрагменты">Фрагменты</button>
+  <button id="notesBtn" class="ghost" title="Заметки">Заметки</button>
+  <button id="helpBtn" class="ghost" title="Помощь">?</button>
+</div>
+
+<div id="notes"></div>
+<div id="help">
+  <p><b>Управление</b></p>
+  <p><kbd>←</kbd> / <kbd>→</kbd> — слайды<br><kbd>Пробел</kbd> / <kbd>Enter</kbd> — следующий фрагмент<br><kbd>F</kbd> — все фрагменты<br><kbd>N</kbd> — заметки<br><kbd>T</kbd> — скрытые слайды учителя<br><kbd>P</kbd> — печать</p>
+  <p style="margin-top:6px;font-size:13px;color:#8a6a4a">Для печати: <kbd>Ctrl/Cmd + P</kbd>. Чтобы напечатать только задания — добавьте класс <b>print-sr</b> к body через консоль; только ответы — <b>print-ans</b>.</p>
+</div>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#deck section'));
+  var viewport = document.getElementById('viewport');
+  var bar = document.getElementById('bar');
+  var cnt = document.getElementById('cnt');
+  var prog = document.getElementById('prog');
+  var notes = document.getElementById('notes');
+  var help = document.getElementById('help');
+
+  var current = 0;
+  var fragIndex = 0;
+  var showAllFragments = false;
+  var teacherMode = false;
+  var notesForcedOpen = false;
+
+  function getFragments(slide){
+    if(!slide) return [];
+    return Array.prototype.slice.call(slide.querySelectorAll('.fragment'));
+  }
+
+  function updateFragments(){
+    var slide = slides[current];
+    var frags = getFragments(slide);
+    frags.forEach(function(f,i){
+      var idx = parseInt(f.getAttribute('data-fragment-index')||'1',10);
+      if(showAllFragments) { f.classList.add('visible'); return; }
+      if(idx <= fragIndex) f.classList.add('visible');
+      else f.classList.remove('visible');
+    });
+  }
+
+  function updateNotes(){
+    if(!notes) return;
+    if(notesForcedOpen) {
+      notes.classList.add('on');
+      return;
+    }
+    var slide = slides[current];
+    var aside = slide ? slide.querySelector('aside') : null;
+    if(aside && aside.innerHTML.trim()){
+      notes.innerHTML = aside.innerHTML;
+    } else {
+      notes.innerHTML = '';
+    }
+  }
+
+  function updateUI(){
+    var slide = slides[current];
+    if(!slide) return;
+    if(!teacherMode && slide.hasAttribute('data-teacher')){
+      return;
+    }
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===current); });
+    cnt.textContent = (current+1) + ' / ' + slides.length;
+    prog.style.width = ((current+1)/slides.length*100)+'%';
+    updateFragments();
+    updateNotes();
+  }
+
+  function showSlide(i, resetFrags){
+    if(i<0 || i>=slides.length) return;
+    if(!teacherMode){
+      while(i<slides.length && slides[i].hasAttribute('data-teacher')) i++;
+      if(i>=slides.length) return;
+    }
+    current = i;
+    if(resetFrags!==false){
+      var frags = getFragments(slides[current]);
+      var maxIdx = 0;
+      frags.forEach(function(f){
+        var idx = parseInt(f.getAttribute('data-fragment-index')||'1',10);
+        if(idx>maxIdx) maxIdx=idx;
+      });
+      fragIndex = 0;
+      showAllFragments = false;
+      document.getElementById('frag').classList.remove('on');
+    }
+    updateUI();
+  }
+
+  function nextFragment(){
+    var slide = slides[current];
+    var frags = getFragments(slide);
+    if(!frags.length){
+      showSlide(current+1, true);
+      return;
+    }
+    var maxIdx = 0;
+    frags.forEach(function(f){
+      var idx = parseInt(f.getAttribute('data-fragment-index')||'1',10);
+      if(idx>maxIdx) maxIdx=idx;
+    });
+    if(fragIndex < maxIdx){
+      fragIndex++;
+      updateFragments();
+    } else {
+      showSlide(current+1, true);
+    }
+  }
+
+  function prevFragment(){
+    var frags = getFragments(slides[current]);
+    if(!frags.length || fragIndex===0){
+      showSlide(current-1, true);
+      return;
+    }
+    fragIndex--;
+    updateFragments();
+  }
+
+  document.getElementById('prev').onclick = function(){ prevFragment(); };
+  document.getElementById('next').onclick = function(){ nextFragment(); };
+  document.getElementById('frag').onclick = function(){
+    var slide = slides[current];
+    var frags = getFragments(slide);
+    if(!frags.length) return;
+    showAllFragments = !showAllFragments;
+    this.classList.toggle('on', showAllFragments);
+    updateFragments();
+  };
+  
+  document.getElementById('notesBtn').onclick = function(){
+    notesForcedOpen = !notesForcedOpen;
+    notes.classList.toggle('on', notesForcedOpen);
+    this.classList.toggle('ghost', !notesForcedOpen);
+    this.classList.toggle('on', notesForcedOpen);
+    updateNotes();
+  };
+  
+  document.getElementById('helpBtn').onclick = function(){
+    help.classList.toggle('on');
+  };
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight' || e.key==='PageDown'){
+      e.preventDefault(); nextFragment();
+    } else if(e.key==='ArrowLeft' || e.key==='PageUp'){
+      e.preventDefault(); prevFragment();
+    } else if(e.key===' ' || e.key==='Enter'){
+      e.preventDefault(); nextFragment();
+    } else if(e.key==='f' || e.key==='F'){
+      document.getElementById('frag').click();
+    } else if(e.key==='n' || e.key==='N'){
+      document.getElementById('notesBtn').click();
+    } else if(e.key==='t' || e.key==='T'){
+      teacherMode = !teacherMode;
+      if(teacherMode && slides[current].hasAttribute('data-teacher')){
+        updateUI();
+      } else if(!teacherMode && slides[current].hasAttribute('data-teacher')){
+        showSlide(current+1, true);
+      } else {
+        updateUI();
+      }
+    } else if(e.key==='p' || e.key==='P'){
+      window.print();
+    }
+  });
+
+  viewport.addEventListener('wheel', function(e){
+    if(Math.abs(e.deltaY) < 10) return;
+    e.preventDefault();
+    if(e.deltaY > 0) nextFragment();
+    else prevFragment();
+  }, {passive:false});
+
+  function fit(){
+    var sw = window.innerWidth;
+    var sh = window.innerHeight - 46;
+    var scale = Math.min(sw/1920, sh/1080);
+    deck.style.transform = 'translate(-50%,-50%) scale('+scale+')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  showSlide(0, true);
+
+  var idleTimer;
+  function resetIdle(){
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function(){ document.body.classList.add('idle'); }, 4000);
+  }
+  document.addEventListener('mousemove', resetIdle);
+  document.addEventListener('keydown', resetIdle);
+  resetIdle();
+})();
+</script>
+</body>
+</html>
