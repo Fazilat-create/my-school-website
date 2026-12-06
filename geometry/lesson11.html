@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теорема, обратная теореме Пифагора — 8 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+p,h1,h2,h3{margin:0}
+div{box-sizing:border-box}
+section{background:#FBF3E6;color:#1D2346;font-family:'Nunito','Segoe UI',Arial,sans-serif;font-size:32px;line-height:1.3;padding:40px 72px 0 72px;counter-increment:page}
+section.dark{background:#1D2346;color:#FBF3E6}
+h1,h2,h3{font-family:'PT Serif',Georgia,serif;font-weight:700;color:#1D2346}
+section.dark h1,section.dark h2,section.dark h3{color:#FBF3E6}
+h1{font-size:112px;line-height:1.05}
+h2{font-size:56px;line-height:1.1}
+h3{font-size:36px;line-height:1.15}
+.hd{display:flex;align-items:center;justify-content:space-between;height:48px}
+.pill{background:#F58A27;color:#1D2346;font-size:26px;font-weight:800;line-height:1.2;padding:8px 24px;border-radius:26px;white-space:nowrap}
+.pill2{background:#1D2346;color:#FBF3E6;font-size:26px;font-weight:800;line-height:1.2;padding:8px 24px;border-radius:26px;white-space:nowrap}
+.steps{display:flex;gap:6px}
+.st{height:14px;border-radius:7px;background:#E9D6B8}
+.st.on{background:#F58A27}
+.st.done{background:#1D2346}
+.pg{position:absolute;right:72px;bottom:24px;font-size:24px;line-height:1.2;color:#7A5F46}
+.pg::after{content:counter(page)}
+.ft{position:absolute;left:72px;bottom:24px;font-size:24px;line-height:1.2;color:#7A5F46}
+section.dark .pg,section.dark .ft{color:#C9B79B}
+section.dark .st{background:#3A4478}
+section.dark .st.done{background:#8E86B5}
+section.dark .st.on{background:#F58A27}
+.card{background:#FFFAF1;border:2px solid #F0C99B;border-radius:24px;padding:22px 28px}
+.card.b{background:#E7F0FB;border-color:#B9D0EE}
+.card.g{background:#EAF4E1;border-color:#BFDDAA}
+.card.y{background:#FFF1C7;border-color:#EFCB5B}
+.card.o{background:#FCE3C6;border-color:#F0C99B}
+.cond{background:#FFFAF1;border:2px solid #F0C99B;border-radius:22px;padding:14px 24px;box-sizing:border-box;display:flex;align-items:center;gap:18px}
+.nb{width:56px;height:56px;border-radius:28px;background:#F58A27;display:flex;align-items:center;justify-content:center;flex:none}
+.nb p{font-size:30px;font-weight:800;line-height:1;color:#1D2346}
+.ct{flex:1}
+.lbl{font-size:26px;font-weight:800;line-height:1.1;color:#8A5A1C;height:30px}
+.win{background:#FFFDF8;border:3px dashed #D3A468;border-radius:20px;box-sizing:border-box}
+.fragment{opacity:0}
+.fragment.visible{opacity:1}
+.hw{font-family:'Caveat','Comic Sans MS',cursive;font-size:36px;line-height:40px;height:40px;color:#1B3E8F;white-space:nowrap}
+.lb{position:absolute;text-align:center;line-height:1.1;font-family:'PT Serif',Georgia,serif;font-style:italic;color:#1D2346}
+.ans{color:#2E7D32;font-weight:800}
+.bad{color:#B23C2C;font-weight:800}
+.mu{color:#6E5A46}
+.or{color:#B8570A}
+.bl{color:#2F5F9E}
+.fr{display:flex;flex-direction:column;align-items:center}
+.eq{display:flex;align-items:center;gap:14px}
+
+table.tb{border-collapse:collapse}
+table.tb th,table.tb td{border:2px solid #E5C9A3;padding:8px 14px;text-align:center}
+table.tb th{background:#FCE3C6;font-weight:800}
+ul{margin:0;padding-left:38px}
+.wg{font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#1D2346;font-size:var(--fs,26px);display:flex;flex-direction:column;gap:.5em;width:100%;height:100%;box-sizing:border-box;text-align:left;line-height:1.3;user-select:none}
+.wg *{box-sizing:border-box}
+.wg-row{flex-direction:row;gap:1em}
+.wg-left{flex:1.25;min-width:0;display:flex}
+.wg-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5em;overflow:auto}
+.wg-right>*{flex-shrink:0}
+.wg>*{flex-shrink:0}
+.wg>.wg-figbox{flex-shrink:1}
+.wg-figbox{flex:1;min-height:0;min-width:0;background:#FFFDF8;border:2px solid #F0C99B;border-radius:.8em;display:flex;width:100%}
+.wg-svg{width:100%;height:100%;display:block}
+.wg-top{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.wg-q{font-weight:800}
+.wg-q.big{font-size:1.3em}
+.wg-q.mono{font-family:'PT Serif',Georgia,serif;font-size:2em}
+.wg-score{color:#6E5A46;font-weight:700}
+.wg-bar{display:flex;gap:.6em;flex-wrap:wrap;align-items:center}
+.wb{border:none;border-radius:.7em;background:#1D2346;color:#fff;font:800 .85em 'Nunito',sans-serif;padding:.45em .9em;cursor:pointer}
+.wb.ghost{background:#fff;color:#8a6a4a;border:2px solid #f1d6b6}
+.wb.chip{background:#fff;color:#8a6a4a;border:2px solid #f1d6b6;padding:.3em .8em}
+.wb.chip.on{background:#F58A27;border-color:#F58A27;color:#1D2346}
+.wg-chips{display:flex;gap:.4em;flex-wrap:wrap}
+.wg-sl{display:flex;align-items:center;gap:.6em;font-weight:800}
+.wg-sl input{flex:1;accent-color:#F58A27;min-width:0}
+.wg-sl-v{min-width:2.8em;text-align:right}
+.wg-read{display:flex;flex-direction:column;gap:.35em}
+.wg-eq{display:flex;gap:.6em;flex-wrap:wrap;font-weight:700}
+.wg-eq.big{font-size:1.5em}
+.wg-eq span{background:#FFFAF1;border:2px solid #F0C99B;border-radius:.6em;padding:.1em .6em}
+.wg-eq .k1{background:#E7F0FB;border-color:#B9D0EE;color:#2F5F9E}
+.wg-eq .k2{background:#EAF4E1;border-color:#BFDDAA;color:#2E7D32}
+.wg-eq .k3{background:#FCE3C6;border-color:#F0C99B;color:#B8570A}
+.wg-cmp{border-radius:.7em;padding:.4em .8em;font-weight:800}
+.wg-cmp.eq{background:#EAF4E1;border:2px solid #7cc36a;color:#2E7D32}
+.wg-cmp.ne{background:#FBE5DF;border:2px solid #e59a88;color:#8A4A3A}
+.wg-hint{color:#6E5A46;font-weight:600}
+.wg-tbl table{border-collapse:collapse;width:100%}
+.wg-tbl th,.wg-tbl td{border:1.5px solid #E5C9A3;padding:.15em .5em;text-align:center}
+.wg-tbl.small{font-size:.85em}
+.wg-tbl tr.eq td{background:#EAF4E1}.wg-tbl tr.ne td{background:#FBE5DF}
+.wg-in{border:2px solid #F0C99B;border-radius:.6em;padding:.3em .6em;font:800 1em 'Nunito',sans-serif;width:6em;user-select:text}
+.wg-in.sm{width:3.2em;text-align:center}
+.wg-fb{font-weight:800;min-height:1.4em}.wg-fb.ok{color:#2E7D32}.wg-fb.no{color:#B23C2C}
+.wg-ans{min-height:1.6em;font-weight:800;color:#2E7D32;opacity:0}.wg-ans.on{opacity:1}
+.wg-custom{display:flex;align-items:center;gap:.4em;font-weight:700}
+
+/* ===== оболочка презентации ===== */
+html,body{margin:0;padding:0;width:100%;height:100%}
+body{background:#2b2116;overflow:hidden;font-family:'Nunito','Segoe UI',Arial,sans-serif}
+#viewport{position:fixed;left:0;right:0;top:0;bottom:46px;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#deck section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden;border-radius:8px}
+#deck section.active{visibility:visible}
+#deck section[hidden]{display:block}
+#deck aside{display:none}
+.fragment{transition:opacity .35s}
+.cover{position:absolute;z-index:30;box-sizing:border-box;border:2px dashed #f5b27a;border-radius:16px;background:#fff;cursor:pointer;transition:background .15s}
+.cover:hover{background:#fff6ec}
+.cover.zone{border:none;background:transparent}
+.cover.zone:hover{background:rgba(245,138,39,.06)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:46px;z-index:20;display:flex;align-items:center;gap:8px;padding:0 14px;background:rgba(255,250,243,.96);border-top:1px solid #f1d6b6;font-family:'Nunito',sans-serif;transition:opacity .3s}
+#bar button{height:32px;min-width:38px;border-radius:10px;border:none;background:#1d2346;color:#fff;font:700 15px 'Nunito',sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap}
+#bar button.ghost{background:#fff;color:#8a6a4a;border:2px solid #f1d6b6}
+#bar button.on{background:#f58a27;color:#1d2346}
+#bar .cnt{font-size:15px;color:#8a6a4a;min-width:64px;text-align:center;font-weight:700}
+#bar .prog{flex:1;height:10px;border-radius:5px;background:#f6e2c9;overflow:hidden}
+#bar .prog i{display:block;height:100%;background:#f58a27;width:0;transition:width .25s}
+#bar .sp{width:6px}
+body.idle #bar{opacity:0}
+#notes{position:fixed;left:14px;right:14px;bottom:56px;z-index:21;background:#1d2346;color:#fff;border-radius:16px;padding:14px 22px;font-size:20px;line-height:1.4;display:none;max-height:38vh;overflow:auto;font-family:'Nunito',sans-serif}
+#notes.on{display:block}
+#notes b{color:#f9b26f}
+#help{position:fixed;right:14px;bottom:56px;z-index:22;background:#fffaf3;border:2px solid #f1d6b6;border-radius:16px;padding:12px 18px;font:600 15px/1.5 'Nunito',sans-serif;color:#1d2346;display:none}
+#help.on{display:block}
+#help kbd{background:#1d2346;color:#fff;border-radius:6px;padding:1px 7px;font-size:13px}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto;width:1920px}
+  #viewport{position:static;overflow:visible}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  #bar,#notes,#help{display:none!important}
+  #deck section{position:relative!important;visibility:visible!important;border-radius:0;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #deck section:last-of-type{break-after:auto;page-break-after:auto}
+  #deck section[data-teacher]{position:absolute!important;visibility:hidden!important;height:0!important;break-after:auto!important;page-break-after:auto!important}
+  .fragment{transition:none}
+  .cover{display:none!important}
+  body.print-ans .fragment{opacity:1!important}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="deck">
+
+<!-- ======================= 1. ТИТУЛ ======================= -->
+<section id="cover" class="dark">
+<div style="display:flex;gap:40px;height:900px">
+  <div style="width:1130px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+    <p class="pill" style="align-self:flex-start">Геометрия · 8 класс</p>
+    <h1 style="font-size:96px">Теорема, обратная теореме Пифагора</h1>
+    <p style="font-size:44px;line-height:1.25;color:#F9C393">Урок закрепления: «детектив прямоугольного треугольника»</p>
+    <p style="font-size:32px;color:#E9DCC4">Проверяем треугольники, ловим прямые углы, решаем практические задачи</p>
+  </div>
+  <div style="width:560px;display:flex;align-items:center;justify-content:center">
+    <div style="background:#FBF3E6;border-radius:40px;padding:26px 36px 26px 36px">
+      <svg width="460" height="520" viewBox="0 0 460 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прямоугольный треугольник с квадратами на сторонах">
+        <rect x="60" y="300" width="120" height="120" fill="#E7F0FB" stroke="#1D2346" stroke-width="4"/>
+        <rect x="180" y="180" width="120" height="120" fill="#EAF4E1" stroke="#1D2346" stroke-width="4"/>
+        <polygon points="180,300 60,300 60,180 180,180" fill="#FCE3C6" stroke="#1D2346" stroke-width="4"/>
+        <polygon points="60,300 180,300 60,180" fill="#F58A27" opacity=".85" stroke="#1D2346" stroke-width="4"/>
+        <path d="M80 300 L80 280 L60 280" fill="none" stroke="#1D2346" stroke-width="3"/>
+        <text x="96" y="248" font-family="Caveat,cursive" font-size="34" font-style="italic" fill="#1D2346" text-anchor="middle">a</text>
+        <text x="128" y="320" font-family="Caveat,cursive" font-size="34" font-style="italic" fill="#1D2346" text-anchor="middle">b</text>
+        <text x="124" y="176" font-family="Caveat,cursive" font-size="34" font-style="italic" fill="#1D2346" text-anchor="middle">c</text>
+        <text x="230" y="480" font-family="PT Serif,serif" font-size="28" font-weight="700" fill="#1D2346" text-anchor="middle">a² + b² = c² ?</text>
+        <text x="230" y="512" font-family="PT Serif,serif" font-size="24" fill="#B8570A" text-anchor="middle">→ тогда угол прямой!</text>
+      </svg>
+    </div>
+  </div>
+</div>
+<aside>Урок закрепления знаний (45 минут, 8 класс) по теме «Теорема, обратная теореме Пифагора». Структура: мотивация → разминка (квадраты, верно/неверно) → переворот утверждений → обратная теорема → история Египта → письменная проверка → цель → станции тренажа → самостоятельная работа → пифагоровы тройки → домашнее задание → рефлексия. Слайд 2 (скрыт) — технологическая карта, клавиша M.</aside>
+</section>
+
+<!-- ======================= 2. ТЕХНОЛОГИЧЕСКАЯ КАРТА (скрыт) ======================= -->
+<section id="map" data-teacher="1">
+<div style="display:flex"><p class="pill2">Для учителя · слайд скрыт при показе</p></div>
+<h2 style="margin-top:24px">Структура урока: 45 минут</h2>
+<div style="margin-top:20px">
+<table class="tb" style="font-size:24px;width:1776px">
+<tr><th style="width:30%">Этап урока</th><th style="width:6%">Мин</th><th style="width:50%">Что происходит</th><th style="width:14%">Слайды</th></tr>
+<tr><td style="text-align:left">1. Мотивация</td><td>2</td><td style="text-align:left">Детектив: как проверить прямой угол без транспортира</td><td>3</td></tr>
+<tr><td style="text-align:left">2. Актуализация знаний</td><td>8</td><td style="text-align:left">Квадраты чисел → верно/неверно → переворот утверждений (5 примеров) → обратная теорема → история → письменная проверка</td><td>4–11</td></tr>
+<tr><td style="text-align:left">3. Постановка цели</td><td>2</td><td style="text-align:left">Что научимся делать</td><td>12</td></tr>
+<tr><td style="text-align:left">4. Тренировка (станции 1–3)</td><td>14</td><td style="text-align:left">Проверка треугольников, практика, фигуры; динамическая пауза</td><td>13–21</td></tr>
+<tr><td style="text-align:left">5. Самостоятельная работа</td><td>8</td><td style="text-align:left">Два варианта + самопроверка</td><td>22–24</td></tr>
+<tr><td style="text-align:left">6. Включение в систему</td><td>6</td><td style="text-align:left">Пифагоровы тройки (2 слайда), ★ задача</td><td>25–27</td></tr>
+<tr><td style="text-align:left">7. Домашнее задание</td><td>2</td><td style="text-align:left">Три уровня и исследование</td><td>28</td></tr>
+<tr><td style="text-align:left">8. Рефлексия</td><td>3</td><td style="text-align:left">Итоги и светофор</td><td>29–30</td></tr>
+</table>
+</div>
+<aside>Скрытый слайд-подсказка. Если времени мало: на этапе 2 оставьте переворот утверждений и историю; на этапе 4 выберите по 1–2 задачи со станции; этап 6 — пифагоровы тройки + ★. Номера слайдов — с учётом скрытого.</aside>
+</section>
+
+<!-- ======================= 3. МОТИВАЦИЯ ======================= -->
+<section id="d02">
+<div class="hd"><p class="pill">Этап 1 · Мотивация · 2 мин</p><div class="steps"><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Детектив: где прямой угол?</h2>
+<div style="display:flex;gap:28px;margin-top:34px">
+  <div class="card" style="width:860px;padding:30px 34px">
+    <p style="font-size:40px;font-weight:800;color:#B8570A">Проблема</p>
+    <p style="font-size:38px;margin-top:14px">Строители размечают фундамент. Есть только верёвка с узлами. Как проверить, что угол действительно прямой, без транспортира и угольника?</p>
+    <div class="fragment" data-fragment-index="1" style="margin-top:18px">
+      <p style="font-size:38px;color:#2E7D32;font-weight:800">Идея: измерить стороны и проверить равенство <i>a</i>² + <i>b</i>² = <i>c</i>².</p>
+    </div>
+  </div>
+  <div class="card y" style="width:860px;padding:30px 34px">
+    <p style="font-size:40px;font-weight:800;color:#B8570A">Сегодня</p>
+    <p style="font-size:38px;margin-top:14px">Мы научимся по трём сторонам треугольника узнавать, прямоугольный ли он, — это и есть теорема, обратная теореме Пифагора.</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 1. Мотивация (2 мин). Поставьте проблему: как без инструментов проверить прямой угол? Подведите к мысли: нужен признак по сторонам.</aside>
+</section>
+
+<!-- ======================= 4. РАЗМИНКА: КВАДРАТЫ ЧИСЕЛ ======================= -->
+<section id="d04">
+<div class="hd"><p class="pill">Этап 2 · Разминка · 2 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Разминка: квадраты чисел</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px">
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">9² = ?</p><div class="fragment" data-fragment-index="1"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">81</p></div></div>
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">12² = ?</p><div class="fragment" data-fragment-index="2"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">144</p></div></div>
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">15² = ?</p><div class="fragment" data-fragment-index="3"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">225</p></div></div>
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">20² = ?</p><div class="fragment" data-fragment-index="4"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">400</p></div></div>
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">√169 = ?</p><div class="fragment" data-fragment-index="5"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">13</p></div></div>
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">√289 = ?</p><div class="fragment" data-fragment-index="6"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">17</p></div></div>
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">7² + 24² = ?</p><div class="fragment" data-fragment-index="7"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">625</p></div></div>
+  <div class="card" style="padding:26px 20px;text-align:center"><p style="font-size:44px;font-family:'PT Serif',serif">√625 = ?</p><div class="fragment" data-fragment-index="8"><p style="font-size:48px;font-weight:800;color:#2E7D32;margin-top:8px">25</p></div></div>
+</div>
+<p style="font-size:32px;margin-top:30px;color:#6E5A46">Без свободного счёта квадратов обратная теорема не работает: сравнивать нужно именно квадраты.</p>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2, блок 1 (разминка). Устный счёт по цепочке. Обязательно проговорите 7-24-25 — это пифагорова тройка, она встретится дальше. Щелчок открывает ответы.</aside>
+</section>
+
+<!-- ======================= 5. РАЗМИНКА: ВЕРНО/НЕВЕРНО ======================= -->
+<section id="d05">
+<div class="hd"><p class="pill">Этап 2 · Разминка · 2 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Разминка: верно или неверно?</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-top:24px">
+  <div class="card" style="padding:26px 30px"><p style="font-size:36px;font-family:'PT Serif',serif">Теорема Пифагора верна для любого треугольника</p><div class="fragment" data-fragment-index="1"><p style="font-size:32px;margin-top:10px;color:#B23C2C"><b>Неверно.</b> Только для прямоугольного.</p></div></div>
+  <div class="card" style="padding:26px 30px"><p style="font-size:36px;font-family:'PT Serif',serif">Гипотенуза — самая длинная сторона прямоугольного треугольника</p><div class="fragment" data-fragment-index="2"><p style="font-size:32px;margin-top:10px;color:#2E7D32"><b>Верно.</b> Она лежит против прямого угла.</p></div></div>
+  <div class="card" style="padding:26px 30px"><p style="font-size:36px;font-family:'PT Serif',serif">Катеты 6 и 8 — значит гипотенуза 14</p><div class="fragment" data-fragment-index="3"><p style="font-size:32px;margin-top:10px;color:#B23C2C"><b>Неверно.</b> 6² + 8² = 100, гипотенуза 10.</p></div></div>
+  <div class="card" style="padding:26px 30px"><p style="font-size:36px;font-family:'PT Serif',serif">Квадрат гипотенузы равен сумме квадратов катетов</p><div class="fragment" data-fragment-index="4"><p style="font-size:32px;margin-top:10px;color:#2E7D32"><b>Верно.</b> Это теорема Пифагора.</p></div></div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2, блок 2 (разминка). Быстрая проверка понимания прямой теоремы перед переворотом. Карточки «Да/Нет» или голосование.</aside>
+</section>
+
+<!-- ======================= 6. ПЕРЕВОРОТ УТВЕРЖДЕНИЙ: 5 ПРИМЕРОВ ======================= -->
+<section id="d03_flip">
+<div class="hd"><p class="pill">Этап 2 · Актуализация · 3 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Приём: меняем посылку и следствие местами</h2>
+<p style="font-size:34px;margin-top:14px;color:#6E5A46">Прочитайте прямое утверждение. <b>Сформулируйте обратное</b> — поменяйте местами «если» и «то». Запишите в тетрадь.</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:22px">
+  <div class="card b" style="padding:20px 28px;width:1776px">
+    <p style="font-size:34px"><b>1.</b> Если идёт дождь, то асфальт мокрый.</p>
+    <div class="fragment" data-fragment-index="1"><p style="font-size:32px;margin-top:8px;color:#2E7D32">Обратное: Если асфальт мокрый, то идёт дождь. <span style="color:#B23C2C">(не всегда верно — могла проехать поливальная машина)</span></p></div>
+  </div>
+  <div class="card b" style="padding:20px 28px;width:1776px">
+    <p style="font-size:34px"><b>2.</b> Если фигура — квадрат, то у неё все стороны равны.</p>
+    <div class="fragment" data-fragment-index="2"><p style="font-size:32px;margin-top:8px;color:#2E7D32">Обратное: Если у фигуры все стороны равны, то это квадрат. <span style="color:#B23C2C">(неверно — это может быть ромб)</span></p></div>
+  </div>
+  <div class="card b" style="padding:20px 28px;width:1776px">
+    <p style="font-size:34px"><b>3.</b> Если число делится на 10, то оно делится на 5.</p>
+    <div class="fragment" data-fragment-index="3"><p style="font-size:32px;margin-top:8px;color:#2E7D32">Обратное: Если число делится на 5, то оно делится на 10. <span style="color:#B23C2C">(неверно — например, 15)</span></p></div>
+  </div>
+  <div class="card b" style="padding:20px 28px;width:1776px">
+    <p style="font-size:34px"><b>4.</b> Если треугольник равносторонний, то все его углы равны.</p>
+    <div class="fragment" data-fragment-index="4"><p style="font-size:32px;margin-top:8px;color:#2E7D32">Обратное: Если все углы треугольника равны, то он равносторонний. <span style="color:#2E7D32">(верно!)</span></p></div>
+  </div>
+  <div class="card b" style="padding:20px 28px;width:1776px">
+    <p style="font-size:34px"><b>5.</b> Если углы смежные, то их сумма 180°.</p>
+    <div class="fragment" data-fragment-index="5"><p style="font-size:32px;margin-top:8px;color:#2E7D32">Обратное: Если сумма углов 180°, то они смежные. <span style="color:#B23C2C">(неверно — могут быть просто два угла, не имеющие общей стороны)</span></p></div>
+  </div>
+</div>
+<div class="fragment" data-fragment-index="6" style="margin-top:18px">
+  <div class="card o" style="padding:20px 28px;width:1776px">
+    <p style="font-size:34px"><b>Вывод:</b> обратное утверждение <b>не всегда</b> истинно. Его нужно либо доказывать, либо проверять.</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2, блок 3. Ученики формулируют обратные утверждения сами (письменно в тетради), затем щелчок открывает вариант и оценку истинности. Важно: примеры 1, 2, 3, 5 показывают, что обратное НЕ всегда верно; пример 4 — что бывает и верное обратное. Это готовит к вопросу: «а для Пифагора обратное верно?»</aside>
+</section>
+
+<!-- ======================= 7. ПЕРЕВОРАЧИВАЕМ ПИФАГОРА ======================= -->
+<section id="d03_pyth">
+<div class="hd"><p class="pill">Этап 2 · Актуализация · 2 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">А теперь — с теоремой Пифагора</h2>
+<div style="display:flex;flex-direction:column;gap:22px;margin-top:26px">
+  <div class="card b" style="padding:26px 32px;width:1776px">
+    <p style="font-size:38px;font-weight:800;color:#2F5F9E">Прямая теорема (уже знаем)</p>
+    <p style="font-size:38px;margin-top:12px;font-family:'PT Serif',serif"><b>Если</b> треугольник прямоугольный, <b>то</b> <i>c</i>² = <i>a</i>² + <i>b</i>².</p>
+    <p style="font-size:28px;margin-top:8px;color:#6E5A46">Посылка: «треугольник прямоугольный». Следствие: «равенство квадратов».</p>
+  </div>
+  <div class="fragment" data-fragment-index="1">
+    <div class="card g" style="padding:26px 32px;width:1776px">
+      <p style="font-size:38px;font-weight:800;color:#2E7D32">Меняем местами</p>
+      <p style="font-size:38px;margin-top:12px;font-family:'PT Serif',serif"><b>Если</b> <i>c</i>² = <i>a</i>² + <i>b</i>², <b>то</b> треугольник прямоугольный.</p>
+      <p style="font-size:28px;margin-top:8px;color:#6E5A46">Посылка: «равенство квадратов». Следствие: «треугольник прямоугольный».</p>
+    </div>
+  </div>
+  <div class="fragment" data-fragment-index="2">
+    <div class="card y" style="padding:26px 32px;width:1776px">
+      <p style="font-size:36px">Это и есть <b>теорема, обратная теореме Пифагора</b>. В отличие от большинства примеров на прошлом слайде, <b>она верна</b> — это доказывается в математике, и мы будем ею пользоваться.</p>
+    </div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2, блок 4. Ключевой момент: обратная теорема получается перестановкой. Но, в отличие от бытовых примеров, здесь перевёрнутое утверждение истинно. Спросите: «А как вы думаете, почему для Пифагора обратное верно, а для дождя — нет?» — не углубляясь в доказательство.</aside>
+</section>
+
+<!-- ======================= 8. ИСТОРИЯ: ЕГИПЕТ ======================= -->
+<section id="d03_egypt" class="dark">
+<div class="hd"><p class="pill">Этап 2 · Актуализация · 2 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px;color:#FBF3E6">Историческая справка: Пифагор не первый</h2>
+<div style="display:flex;gap:28px;margin-top:26px">
+  <div class="card" style="width:1040px;padding:28px 32px;background:#2C3566;border-color:#4B5890">
+    <p style="font-size:36px;color:#FBF3E6">Задолго до Пифагора египтяне знали, что треугольник со сторонами <b>3, 4 и 5</b> — прямоугольный. При разметке участков они использовали верёвку с 12 узлами: 3 части, 4 части, 5 частей — и угол между короткими сторонами получался прямым.</p>
+    <p style="font-size:34px;margin-top:18px;color:#F9C393">Такой треугольник до сих пор называют <b>египетским</b>.</p>
+  </div>
+  <div class="card" style="width:736px;padding:28px 32px;background:#2C3566;border-color:#4B5890">
+    <p style="font-size:36px;color:#FBF3E6">Пифагор (VI век до н. э.) много путешествовал, в том числе по Египту. По преданию, именно там он познакомился с этим соотношением — и понял, что оно работает <b>не только</b> для 3–4–5, а для <b>любого</b> прямоугольного треугольника.</p>
+  </div>
+</div>
+<div class="fragment" data-fragment-index="1" style="margin-top:26px">
+  <div class="card" style="padding:24px 32px;width:1776px;background:#3A4478;border-color:#5B68A8">
+    <p style="font-size:34px;color:#FBF3E6">То, что египтяне применяли как <b>практическое правило</b> для разметки, Пифагор превратил в <b>общую теорему</b> и доказал её.</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2, блок 5 (история). Египтяне применяли верёвку с узлами для построения прямых углов; Пифагор, по преданию, учился в Египте у жрецов. Не утверждайте, что египтяне «доказали» теорему — они применяли эмпирически.</aside>
+</section>
+
+<!-- ======================= 9. ПИСЬМЕННО: ПРЯМОУГОЛЬНЫЙ ИЛИ НЕТ ======================= -->
+<section id="d06">
+<div class="hd"><p class="pill">Этап 2 · Актуализация · 3 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Письменно: прямоугольный или нет?</h2>
+<p style="font-size:34px;margin-top:12px;color:#6E5A46">Запишите в тетради: наибольшую сторону, её квадрат, сумму квадратов двух других, сравните. На каждую строку — 1 минута.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:22px">
+  <div class="card" style="padding:22px 28px">
+    <p style="font-size:36px;font-family:'PT Serif',serif">1) 3, 4, 5</p>
+    <div class="fragment" data-fragment-index="1"><p style="font-size:30px;margin-top:8px;color:#2E7D32">5² = 25; 3² + 4² = 25 → <b>да</b></p></div>
+  </div>
+  <div class="card" style="padding:22px 28px">
+    <p style="font-size:36px;font-family:'PT Serif',serif">2) 5, 12, 13</p>
+    <div class="fragment" data-fragment-index="2"><p style="font-size:30px;margin-top:8px;color:#2E7D32">13² = 169; 5² + 12² = 169 → <b>да</b></p></div>
+  </div>
+  <div class="card" style="padding:22px 28px">
+    <p style="font-size:36px;font-family:'PT Serif',serif">3) 8, 15, 17</p>
+    <div class="fragment" data-fragment-index="3"><p style="font-size:30px;margin-top:8px;color:#2E7D32">17² = 289; 8² + 15² = 289 → <b>да</b></p></div>
+  </div>
+  <div class="card" style="padding:22px 28px">
+    <p style="font-size:36px;font-family:'PT Serif',serif">4) 6, 7, 10</p>
+    <div class="fragment" data-fragment-index="4"><p style="font-size:30px;margin-top:8px;color:#B23C2C">10² = 100; 6² + 7² = 85 → <b>нет</b></p></div>
+  </div>
+  <div class="card" style="padding:22px 28px">
+    <p style="font-size:36px;font-family:'PT Serif',serif">5) 9, 12, 15</p>
+    <div class="fragment" data-fragment-index="5"><p style="font-size:30px;margin-top:8px;color:#2E7D32">15² = 225; 9² + 12² = 225 → <b>да</b></p></div>
+  </div>
+  <div class="card" style="padding:22px 28px">
+    <p style="font-size:36px;font-family:'PT Serif',serif">6) 10, 24, 26</p>
+    <div class="fragment" data-fragment-index="6"><p style="font-size:30px;margin-top:8px;color:#2E7D32">26² = 676; 10² + 24² = 676 → <b>да</b></p></div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2, блок 6. Теперь это письменная работа: ученики записывают проверку в тетрадь, ответы открываются по щелчку для самопроверки. Не торопите — это первое применение обратной теоремы. Обратите внимание: 6-7-10 и 10-24-26 — «ловушки» (похожи на тройки, но 6-7-10 не является).</aside>
+</section>
+
+<!-- ======================= 10. АЛГОРИТМ ПРОВЕРКИ ======================= -->
+<section id="d07">
+<div class="hd"><p class="pill">Этап 2 · Актуализация · 1 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Обратная теорема: памятка</h2>
+<div style="display:flex;gap:28px;margin-top:26px">
+  <div class="card g" style="width:1040px;padding:30px 34px">
+    <p style="font-size:40px;font-weight:800;color:#2E7D32">Теорема</p>
+    <p style="font-size:40px;margin-top:16px;font-family:'PT Serif',serif">Если в треугольнике квадрат одной стороны равен сумме квадратов двух других сторон, то этот треугольник прямоугольный.</p>
+    <p style="font-size:36px;margin-top:18px;font-family:'PT Serif',serif">Если <i>c</i>² = <i>a</i>² + <i>b</i>², то угол против стороны <i>c</i> равен 90°.</p>
+  </div>
+  <div class="card y" style="width:736px;padding:30px 34px">
+    <p style="font-size:40px;font-weight:800;color:#B8570A">Алгоритм проверки</p>
+    <ol style="font-size:34px;margin:14px 0 0 36px;line-height:1.35">
+      <li>Найти наибольшую сторону — это <i>c</i>.</li>
+      <li>Вычислить <i>c</i>².</li>
+      <li>Вычислить <i>a</i>² + <i>b</i>².</li>
+      <li>Сравнить: равно → прямоугольный; не равно → нет.</li>
+    </ol>
+  </div>
+</div>
+<p style="font-size:34px;margin-top:26px;color:#6E5A46">Сравнивать можно не сами стороны, а их квадраты. Не перепутайте: проверка идёт только для квадратов.</p>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 2, блок 7. Фиксация формулировки и алгоритма после письменной работы. Типичная ошибка — сравнивать сами стороны.</aside>
+</section>
+
+<!-- ======================= 11. ЦЕЛЬ ======================= -->
+<section id="d08">
+<div class="hd"><p class="pill">Этап 3 · Постановка цели · 2 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Цель урока</h2>
+<div class="card y" style="margin-top:26px;padding:30px 34px"><p style="font-size:42px;">Сегодня мы научимся применять теорему, обратную теореме Пифагора, для проверки прямого угла:</p></div>
+<div style="display:flex;flex-direction:column;gap:18px;margin-top:26px">
+  <div class="fragment" data-fragment-index="1"><div class="card" style="display:flex;align-items:center;gap:24px;padding:20px 28px"><div class="nb"><p>1</p></div><p style="font-size:42px;flex:1">Проверять, является ли треугольник с данными сторонами прямоугольным</p></div></div>
+  <div class="fragment" data-fragment-index="2"><div class="card" style="display:flex;align-items:center;gap:24px;padding:20px 28px"><div class="nb"><p>2</p></div><p style="font-size:42px;flex:1">Находить стороны, при которых треугольник будет прямоугольным</p></div></div>
+  <div class="fragment" data-fragment-index="3"><div class="card" style="display:flex;align-items:center;gap:24px;padding:20px 28px"><div class="nb"><p>3</p></div><p style="font-size:42px;flex:1">Решать практические задачи: разметка, конструкции, расстояния</p></div></div>
+  <div class="fragment" data-fragment-index="4"><div class="card" style="display:flex;align-items:center;gap:24px;padding:20px 28px"><div class="nb"><p>4</p></div><p style="font-size:42px;flex:1">Распознавать пифагоровы тройки и отличать их от других наборов сторон</p></div></div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 3. Цель формулируется как набор умений, каждое — станция маршрута.</aside>
+</section>
+
+<!-- ======================= 12. СТАНЦИЯ 1: ПРОВЕРКА ======================= -->
+<section id="d09" class="dark">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="width:1100px;display:flex;flex-direction:column;gap:32px;margin-top:110px">
+  <p style="font-size:40px;color:#F9C393;font-weight:800">Станция 1</p>
+  <h1 style="font-size:104px">Проверка треугольника</h1>
+  <p style="font-size:44px;color:#FBF3E6">Даны стороны. Определи, прямоугольный ли треугольник.</p>
+  <div style="display:flex;gap:22px"><p class="pill">Базовый уровень</p><p class="pill2" style="background:#3A4478">Задачи 1–4</p></div>
+</div>
+<div style="position:absolute;left:1240px;top:430px;width:560px;height:380px">
+  <div style="position:relative;width:560px;height:380px">
+    <svg width="560" height="380" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж">
+      <polygon points="80,340 480,340 80,40" fill="#2C3566" stroke="#F58A27" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M110 340 L110 310 L80 310" fill="none" stroke="#F58A27" stroke-width="3"/>
+    </svg>
+    <p class="lb" style="left:100px;top:166px;width:200px;font-size:140px;color:#F9C393;font-weight:700;font-style:normal;">1</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4. Станция 1 (задачи 1–4). Самостоятельно в тетради, сверка по щелчку. Алгоритм проговариваем.</aside>
+</section>
+
+<!-- ======================= 13. ЗАДАЧИ 1–2 ======================= -->
+<section id="d10">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="height:10px"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;gap:96px">
+    <div style="display:flex;flex-direction:column;gap:6px;width:800px">
+      <div class="cond" style="width:800px;height:140px"><div class="nb"><p>1</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Стороны треугольника 9 см, 12 см, 15 см. Является ли он прямоугольным?</p></div></div>
+      <p class="lbl" style="margin-top:2px">Проверка</p>
+      <div class="win" style="position:relative;width:800px;height:268px">
+        <div class="fragment" data-fragment-index="1" style="position:absolute;left:18px;top:6px;width:760px">
+          <p class="hw" style="font-size:34px">Наибольшая сторона 15 см.</p>
+          <p class="hw" style="font-size:34px">15² = 225; 9² + 12² = 81 + 144 = 225</p>
+          <p class="hw" style="font-size:34px">225 = 225 → треугольник прямоугольный.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;width:880px">
+      <div class="cond" style="width:880px;height:140px"><div class="nb"><p>2</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Стороны треугольника 6 см, 7 см, 9 см. Является ли он прямоугольным?</p></div></div>
+      <p class="lbl" style="margin-top:2px">Проверка</p>
+      <div class="win" style="position:relative;width:880px;height:268px">
+        <div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:6px;width:840px">
+          <p class="hw" style="font-size:34px">Наибольшая сторона 9 см.</p>
+          <p class="hw" style="font-size:34px">9² = 81; 6² + 7² = 36 + 49 = 85</p>
+          <p class="hw" style="font-size:34px">81 ≠ 85 → треугольник не прямоугольный.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Задача 1 — тройка 9-12-15. Задача 2 — «не получается». Требуйте записи сравнения: 81 ≠ 85.</aside>
+</section>
+
+<!-- ======================= 14. ЗАДАЧИ 3–4 ======================= -->
+<section id="d11">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="height:10px"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;gap:96px">
+    <div style="display:flex;flex-direction:column;gap:6px;width:800px">
+      <div class="cond" style="width:800px;height:140px"><div class="nb"><p>3</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Стороны треугольника 1,5 м; 2 м; 2,5 м. Является ли он прямоугольным?</p></div></div>
+      <p class="lbl" style="margin-top:2px">Проверка</p>
+      <div class="win" style="position:relative;width:800px;height:268px">
+        <div class="fragment" data-fragment-index="1" style="position:absolute;left:18px;top:6px;width:760px">
+          <p class="hw" style="font-size:34px">Наибольшая сторона 2,5 м.</p>
+          <p class="hw" style="font-size:34px">2,5² = 6,25; 1,5² + 2² = 2,25 + 4 = 6,25</p>
+          <p class="hw" style="font-size:34px">6,25 = 6,25 → да, прямоугольный.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;width:880px">
+      <div class="cond" style="width:880px;height:140px"><div class="nb"><p>4</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Стороны треугольника 2 см, 3 см, 4 см. Есть ли в нём прямой угол?</p></div></div>
+      <p class="lbl" style="margin-top:2px">Проверка</p>
+      <div class="win" style="position:relative;width:880px;height:268px">
+        <div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:6px;width:840px">
+          <p class="hw" style="font-size:34px">Наибольшая сторона 4 см.</p>
+          <p class="hw" style="font-size:34px">4² = 16; 2² + 3² = 4 + 9 = 13</p>
+          <p class="hw" style="font-size:34px">16 ≠ 13 → прямого угла нет.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Задача 3 — десятичные дроби (1,5-2-2,5). Задача 4 — проверка понимания формулировки.</aside>
+</section>
+
+<!-- ======================= 15. ДИНАМИЧЕСКАЯ ПАУЗА ======================= -->
+<section id="d12" class="dark">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:70px">
+  <p style="font-size:38px;color:#F9C393;font-weight:800">Динамическая пауза · 2 минуты</p>
+  <h1 style="font-size:96px;text-align:center">Проверь прямой угол телом</h1>
+  <div style="display:flex;gap:26px;margin-top:12px">
+    <div class="card" style="width:520px;padding:26px 30px;background:#2C3566;border-color:#4B5890"><p style="font-size:34px;color:#FBF3E6">1. Встань. Руки в стороны — это катеты, между ними прямой угол.</p></div>
+    <div class="card" style="width:520px;padding:26px 30px;background:#2C3566;border-color:#4B5890"><p style="font-size:34px;color:#FBF3E6">2. Наклонись в сторону и покажи «гипотенузу», проговори: «c² = a² + b²».</p></div>
+    <div class="card" style="width:520px;padding:26px 30px;background:#2C3566;border-color:#4B5890"><p style="font-size:34px;color:#FBF3E6">3. Потянись вверх, вдох-выдох. Садись, готов к станции 2.</p></div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Динамическая пауза — смена деятельности.</aside>
+</section>
+
+<!-- ======================= 16. СТАНЦИЯ 2: ПРАКТИКА ======================= -->
+<section id="d13" class="dark">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="width:1100px;display:flex;flex-direction:column;gap:32px;margin-top:110px">
+  <p style="font-size:40px;color:#F9C393;font-weight:800">Станция 2</p>
+  <h1 style="font-size:104px">Практика</h1>
+  <p style="font-size:44px;color:#FBF3E6">Разметка, конструкции, расстояния: где пригодится обратная теорема.</p>
+  <div style="display:flex;gap:22px"><p class="pill">Прикладной уровень</p><p class="pill2" style="background:#3A4478">Задачи 5–8</p></div>
+</div>
+<div style="position:absolute;left:1240px;top:430px;width:560px;height:380px">
+  <div style="position:relative;width:560px;height:380px">
+    <svg width="560" height="380" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж">
+      <polygon points="80,340 480,340 80,40" fill="#2C3566" stroke="#F58A27" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M110 340 L110 310 L80 310" fill="none" stroke="#F58A27" stroke-width="3"/>
+    </svg>
+    <p class="lb" style="left:100px;top:166px;width:200px;font-size:140px;color:#F9C393;font-weight:700;font-style:normal;">2</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4. Станция 2 (задачи 5–8).</aside>
+</section>
+
+<!-- ======================= 17. ЗАДАЧИ 5–6 ======================= -->
+<section id="d14">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="height:10px"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;gap:96px">
+    <div style="display:flex;flex-direction:column;gap:6px;width:800px">
+      <div class="cond" style="width:800px;height:140px"><div class="nb"><p>5</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Для разметки фундамента взяли верёвку с узлами через 3 дм, 4 дм и 5 дм. Объясните, почему угол между сторонами 3 дм и 4 дм будет прямым.</p></div></div>
+      <p class="lbl" style="margin-top:2px">Обоснование</p>
+      <div class="win" style="position:relative;width:800px;height:268px">
+        <div class="fragment" data-fragment-index="1" style="position:absolute;left:18px;top:6px;width:760px">
+          <p class="hw" style="font-size:34px">5² = 25; 3² + 4² = 9 + 16 = 25</p>
+          <p class="hw" style="font-size:34px">25 = 25 → треугольник прямоугольный</p>
+          <p class="hw" style="font-size:34px">Угол между сторонами 3 и 4 — прямой.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;width:880px">
+      <div class="cond" style="width:880px;height:140px"><div class="nb"><p>6</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Проверяют прямоугольность участка. Отложили стороны 6 м и 8 м, а диагональ получилась 9 м. Будет ли участок прямоугольным?</p></div></div>
+      <p class="lbl" style="margin-top:2px">Проверка</p>
+      <div class="win" style="position:relative;width:880px;height:268px">
+        <div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:6px;width:840px">
+          <p class="hw" style="font-size:34px">Диагональ 9 м: 9² = 81</p>
+          <p class="hw" style="font-size:34px">6² + 8² = 36 + 64 = 100</p>
+          <p class="hw" style="font-size:34px">81 ≠ 100 → участок не прямоугольный.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Задача 5 — «египетский треугольник» 3-4-5 на верёвке. Задача 6 — практическая проверка: диагональ не совпала.</aside>
+</section>
+
+<!-- ======================= 18. ЗАДАЧИ 7–8 ======================= -->
+<section id="d15">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="height:10px"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;gap:96px">
+    <div style="display:flex;flex-direction:column;gap:6px;width:800px">
+      <div class="cond" style="width:800px;height:140px"><div class="nb"><p>7</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Дан треугольник со сторонами 7 см, 24 см и 25 см. Докажите, что он прямоугольный, и найдите его площадь.</p></div></div>
+      <p class="lbl" style="margin-top:2px">Доказательство</p>
+      <div class="win" style="position:relative;width:800px;height:268px">
+        <div class="fragment" data-fragment-index="1" style="position:absolute;left:18px;top:6px;width:760px">
+          <p class="hw" style="font-size:34px">25² = 625; 7² + 24² = 49 + 576 = 625</p>
+          <p class="hw" style="font-size:34px">625 = 625 → прямоугольный.</p>
+          <p class="hw" style="font-size:34px">S = ½ · 7 · 24 = 84 (см²)</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;width:880px">
+      <div class="cond" style="width:880px;height:140px"><div class="nb"><p>8</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">Найдите такое натуральное <i>x</i>, при котором треугольник со сторонами 9, 12 и <i>x</i> будет прямоугольным.</p></div></div>
+      <p class="lbl" style="margin-top:2px">Решение</p>
+      <div class="win" style="position:relative;width:880px;height:268px">
+        <div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:6px;width:840px">
+          <p class="hw" style="font-size:34px"><i>x</i> — наибольшая сторона (гипотенуза).</p>
+          <p class="hw" style="font-size:34px"><i>x</i>² = 9² + 12² = 81 + 144 = 225</p>
+          <p class="hw" style="font-size:34px"><i>x</i> = 15.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Задача 7 — обратная теорема + площадь. Задача 8 — обратная задача.</aside>
+</section>
+
+<!-- ======================= 19. СТАНЦИЯ 3: ФИГУРЫ ======================= -->
+<section id="d16" class="dark">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="width:1100px;display:flex;flex-direction:column;gap:32px;margin-top:110px">
+  <p style="font-size:40px;color:#F9C393;font-weight:800">Станция 3</p>
+  <h1 style="font-size:104px">Фигуры</h1>
+  <p style="font-size:44px;color:#FBF3E6">Используй обратную теорему, чтобы доказать наличие прямого угла в фигуре.</p>
+  <div style="display:flex;gap:22px"><p class="pill">Повышенный уровень</p><p class="pill2" style="background:#3A4478">Задачи 9–10</p></div>
+</div>
+<div style="position:absolute;left:1240px;top:430px;width:560px;height:380px">
+  <div style="position:relative;width:560px;height:380px">
+    <svg width="560" height="380" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж">
+      <polygon points="80,340 480,340 80,40" fill="#2C3566" stroke="#F58A27" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M110 340 L110 310 L80 310" fill="none" stroke="#F58A27" stroke-width="3"/>
+    </svg>
+    <p class="lb" style="left:100px;top:166px;width:200px;font-size:140px;color:#F9C393;font-weight:700;font-style:normal;">3</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 4. Станция 3 (задачи 9–10).</aside>
+</section>
+
+<!-- ======================= 20. ЗАДАЧИ 9–10 ======================= -->
+<section id="d17">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<div style="height:10px"></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;gap:96px">
+    <div style="display:flex;flex-direction:column;gap:6px;width:800px">
+      <div class="cond" style="width:800px;height:140px"><div class="nb"><p>9</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">В четырёхугольнике <i>ABCD</i> стороны 9 см, 12 см, 9 см, 12 см, а диагональ 15 см. Докажите, что все углы четырёхугольника прямые, то есть это прямоугольник.</p></div></div>
+      <p class="lbl" style="margin-top:2px">Доказательство</p>
+      <div class="win" style="position:relative;width:800px;height:268px">
+        <div class="fragment" data-fragment-index="1" style="position:absolute;left:18px;top:6px;width:760px">
+          <p class="hw" style="font-size:32px">Диагональ 15: 15² = 225.</p>
+          <p class="hw" style="font-size:32px">9² + 12² = 81 + 144 = 225.</p>
+          <p class="hw" style="font-size:32px">По обратной теореме треугольник со сторонами 9, 12, 15 — прямоугольный.</p>
+          <p class="hw" style="font-size:32px">Аналогично второй треугольник. Значит, все углы прямые → прямоугольник.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;width:880px">
+      <div class="cond" style="width:880px;height:140px"><div class="nb"><p>10</p></div><div class="ct"><p style="font-size:30px;line-height:1.25">В ромбе сторона 13 см, одна из диагоналей 24 см. Найдите вторую диагональ и проверьте, что треугольник, образованный стороной и половинами диагоналей, прямоугольный.</p></div></div>
+      <p class="lbl" style="margin-top:2px">Решение</p>
+      <div class="win" style="position:relative;width:880px;height:268px">
+        <div class="fragment" data-fragment-index="2" style="position:absolute;left:18px;top:6px;width:840px">
+          <p class="hw" style="font-size:30px">Диагонали ромба перпендикулярны, половины: 12 и <i>x</i>.</p>
+          <p class="hw" style="font-size:30px">13² = 12² + <i>x</i>² → 169 = 144 + <i>x</i>² → <i>x</i>² = 25, <i>x</i> = 5.</p>
+          <p class="hw" style="font-size:30px">Вторая диагональ 10 см.</p>
+          <p class="hw" style="font-size:30px">Проверка: 13² = 12² + 5² (169 = 144 + 25).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Задача 9 — обратная теорема как доказательство прямоугольности. Задача 10 — ромб.</aside>
+</section>
+
+<!-- ======================= 21. ДОП. ЗАДАЧА: НАЙДИ ОШИБКУ ======================= -->
+<section id="d17b">
+<div class="hd"><p class="pill">Этап 4 · Тренировка · 14 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Найди ошибку в проверке</h2>
+<div style="display:flex;flex-direction:column;gap:20px;margin-top:26px">
+  <div class="card" style="padding:24px 32px;width:1776px">
+    <p style="font-size:36px"><b>Ученик проверяет треугольник 5, 12, 13:</b></p>
+    <p style="font-size:38px;margin-top:10px;font-family:'PT Serif',serif;color:#B23C2C">13² = 169; 5 + 12 = 17; 169 ≠ 17 → не прямоугольный.</p>
+    <div class="fragment" data-fragment-index="1"><p style="font-size:34px;margin-top:10px;color:#2E7D32"><b>Ошибка:</b> сложил стороны вместо квадратов. <b>Верно:</b> 5² + 12² = 25 + 144 = 169 → прямоугольный.</p></div>
+  </div>
+  <div class="card" style="padding:24px 32px;width:1776px">
+    <p style="font-size:36px"><b>Ученик проверяет треугольник 6, 8, 10:</b></p>
+    <p style="font-size:38px;margin-top:10px;font-family:'PT Serif',serif;color:#B23C2C">10² = 100; 6² + 8² = 36 + 64 = 100 → прямоугольный. Но гипотенуза 14, ведь 6 + 8 = 14.</p>
+    <div class="fragment" data-fragment-index="2"><p style="font-size:34px;margin-top:10px;color:#2E7D32"><b>Ошибка:</b> гипотенуза не равна сумме катетов. <b>Верно:</b> гипотенуза 10, проверка выполнена правильно, вывод верный.</p></div>
+  </div>
+  <div class="card" style="padding:24px 32px;width:1776px">
+    <p style="font-size:36px"><b>Ученик проверяет треугольник 4, 5, 7:</b></p>
+    <p style="font-size:38px;margin-top:10px;font-family:'PT Serif',serif;color:#B23C2C">4² = 16; 5² + 7² = 25 + 49 = 74; 16 ≠ 74 → не прямоугольный.</p>
+    <div class="fragment" data-fragment-index="3"><p style="font-size:34px;margin-top:10px;color:#2E7D32"><b>Ошибка:</b> за <i>c</i> взята не наибольшая сторона. <b>Верно:</b> 7² = 49; 4² + 5² = 41; 49 ≠ 41 → тоже не прямоугольный, но проверка была неверной.</p></div>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Дополнительный слайд на станции 3: три типичные ошибки при проверке. Особенно важна третья — неверный выбор наибольшей стороны. Если времени мало, можно пропустить.</aside>
+</section>
+
+<!-- ======================= 22. САМОСТОЯТЕЛЬНАЯ РАБОТА: ВАРИАНТ 1 ======================= -->
+<section id="d18">
+<div class="hd"><p class="pill">Этап 5 · Самостоятельная работа · 8 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Самостоятельная работа · Вариант 1</h2>
+<div style="display:flex;flex-direction:column;gap:20px;margin-top:26px">
+  <div class="card" style="padding:24px 30px;width:1776px"><p style="font-size:36px"><b>1.</b> Стороны треугольника 8, 15, 17. Является ли он прямоугольным?</p></div>
+  <div class="card" style="padding:24px 30px;width:1776px"><p style="font-size:36px"><b>2.</b> Стороны треугольника 5, 6, 8. Есть ли в нём прямой угол?</p></div>
+  <div class="card" style="padding:24px 30px;width:1776px"><p style="font-size:36px"><b>3.</b> Найдите <i>c</i>, если стороны <i>a</i> = 6 см, <i>b</i> = 8 см и треугольник прямоугольный (гипотенуза — <i>c</i>).</p></div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 5. Самостоятельная работа (8 мин).</aside>
+</section>
+
+<!-- ======================= 23. САМОСТОЯТЕЛЬНАЯ РАБОТА: ВАРИАНТ 2 ======================= -->
+<section id="d19">
+<div class="hd"><p class="pill">Этап 5 · Самостоятельная работа · 8 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Самостоятельная работа · Вариант 2</h2>
+<div style="display:flex;flex-direction:column;gap:20px;margin-top:26px">
+  <div class="card" style="padding:24px 30px;width:1776px"><p style="font-size:36px"><b>1.</b> Стороны треугольника 10, 24, 26. Является ли он прямоугольным?</p></div>
+  <div class="card" style="padding:24px 30px;width:1776px"><p style="font-size:36px"><b>2.</b> Стороны треугольника 7, 8, 10. Есть ли в нём прямой угол?</p></div>
+  <div class="card" style="padding:24px 30px;width:1776px"><p style="font-size:36px"><b>3.</b> Найдите <i>b</i>, если <i>a</i> = 9 см, <i>c</i> = 15 см и треугольник прямоугольный с гипотенузой <i>c</i>.</p></div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Вариант 2 аналогичен.</aside>
+</section>
+
+<!-- ======================= 24. САМОПРОВЕРКА ======================= -->
+<section id="d20">
+<div class="hd"><p class="pill">Этап 5 · Самостоятельная работа · 8 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Самопроверка</h2>
+<div style="display:flex;gap:28px;margin-top:26px">
+  <div class="card b" style="width:860px;padding:28px 32px">
+    <p style="font-size:38px;font-weight:800;color:#2F5F9E">Вариант 1</p>
+    <p style="font-size:34px;margin-top:16px">1) 17² = 289; 8² + 15² = 64 + 225 = 289 → да.</p>
+    <p style="font-size:34px;margin-top:8px">2) 8² = 64; 5² + 6² = 25 + 36 = 61; 64 ≠ 61 → нет.</p>
+    <p style="font-size:34px;margin-top:8px">3) c² = 6² + 8² = 36 + 64 = 100, c = 10 см.</p>
+  </div>
+  <div class="card g" style="width:860px;padding:28px 32px">
+    <p style="font-size:38px;font-weight:800;color:#2E7D32">Вариант 2</p>
+    <p style="font-size:34px;margin-top:16px">1) 26² = 676; 10² + 24² = 100 + 576 = 676 → да.</p>
+    <p style="font-size:34px;margin-top:8px">2) 10² = 100; 7² + 8² = 49 + 64 = 113; 100 ≠ 113 → нет.</p>
+    <p style="font-size:34px;margin-top:8px">3) b² = 15² − 9² = 225 − 81 = 144, b = 12 см.</p>
+  </div>
+</div>
+<p style="font-size:32px;margin-top:28px;color:#6E5A46">Исправления — цветной ручкой.</p>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 5. Самопроверка.</aside>
+</section>
+
+<!-- ======================= 25. ПИФАГОРОВЫ ТРОЙКИ: ЧТО ЭТО ======================= -->
+<section id="d21">
+<div class="hd"><p class="pill">Этап 6 · Включение в систему · 3 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Пифагоровы тройки: что это</h2>
+<div style="display:flex;gap:28px;margin-top:22px">
+  <div class="card y" style="width:1040px;padding:28px 32px">
+    <p style="font-size:38px;font-weight:800;color:#B8570A">Определение</p>
+    <p style="font-size:36px;margin-top:12px"><b>Пифагорова тройка</b> — три натуральных числа <i>a</i>, <i>b</i>, <i>c</i>, для которых <i>a</i>² + <i>b</i>² = <i>c</i>². Каждая такая тройка задаёт прямоугольный треугольник с целыми сторонами.</p>
+    <div style="display:flex;gap:18px;margin-top:18px;flex-wrap:wrap">
+      <span style="font-size:36px;background:#FFFAF1;border:2px solid #F0C99B;border-radius:12px;padding:6px 18px">3, 4, 5</span>
+      <span style="font-size:36px;background:#FFFAF1;border:2px solid #F0C99B;border-radius:12px;padding:6px 18px">5, 12, 13</span>
+      <span style="font-size:36px;background:#FFFAF1;border:2px solid #F0C99B;border-radius:12px;padding:6px 18px">8, 15, 17</span>
+      <span style="font-size:36px;background:#FFFAF1;border:2px solid #F0C99B;border-radius:12px;padding:6px 18px">7, 24, 25</span>
+      <span style="font-size:36px;background:#FFFAF1;border:2px solid #F0C99B;border-radius:12px;padding:6px 18px">20, 21, 29</span>
+    </div>
+  </div>
+  <div class="card" style="width:736px;padding:28px 32px">
+    <p style="font-size:38px;font-weight:800;color:#B8570A">Исторический факт</p>
+    <p style="font-size:34px;margin-top:12px">Тройка 3-4-5 — та самая «египетская», которой размечали участки верёвкой с узлами. Это древнейшая из известных пифагоровых троек.</p>
+  </div>
+</div>
+<div class="fragment" data-fragment-index="1" style="margin-top:26px">
+  <div class="card g" style="padding:24px 32px;width:1776px">
+    <p style="font-size:36px">Если все стороны тройки умножить на одно и то же число, снова получится пифагорова тройка: 3-4-5 × 2 = 6-8-10; × 3 = 9-12-15; × 4 = 12-16-20. Проверьте: 10² = 100, 6² + 8² = 36 + 64 = 100.</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 6. Вводим определение пифагоровой тройки. Показываем, что умножение на число сохраняет свойство. Связываем с египетским треугольником (история ранее).</aside>
+</section>
+
+<!-- ======================= 26. ПИФАГОРОВЫ ТРОЙКИ: ТАБЛИЦА И ЗАЧЕМ ======================= -->
+<section id="d21b">
+<div class="hd"><p class="pill">Этап 6 · Включение в систему · 3 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Пифагоровы тройки: таблица и применение</h2>
+<div style="display:flex;gap:28px;margin-top:22px">
+  <div class="card b" style="width:1040px;padding:20px 28px">
+    <p style="font-size:34px;font-weight:800;color:#2F5F9E">Основные тройки (до 50)</p>
+    <table class="tb" style="font-size:28px;width:100%;margin-top:12px">
+      <tr><th>a</th><th>b</th><th>c</th><th>Проверка</th></tr>
+      <tr><td>3</td><td>4</td><td>5</td><td>9 + 16 = 25</td></tr>
+      <tr><td>5</td><td>12</td><td>13</td><td>25 + 144 = 169</td></tr>
+      <tr><td>8</td><td>15</td><td>17</td><td>64 + 225 = 289</td></tr>
+      <tr><td>7</td><td>24</td><td>25</td><td>49 + 576 = 625</td></tr>
+      <tr><td>20</td><td>21</td><td>29</td><td>400 + 441 = 841</td></tr>
+      <tr><td>9</td><td>40</td><td>41</td><td>81 + 1600 = 1681</td></tr>
+    </table>
+  </div>
+  <div class="card" style="width:736px;padding:28px 32px">
+    <p style="font-size:36px;font-weight:800;color:#B8570A">Зачем знать</p>
+    <ul style="font-size:32px;margin-top:12px;line-height:1.4">
+      <li>Видишь тройку — сразу знаешь, что треугольник прямоугольный, без вычислений.</li>
+      <li>Помогает в задачах: если стороны 9 и 12, то гипотенуза 15 — без корней.</li>
+      <li>Помогает проверять: если стороны «похожи на тройку», но не совпадают, — это ловушка (например, 6-7-10).</li>
+    </ul>
+  </div>
+</div>
+<div class="fragment" data-fragment-index="1" style="margin-top:22px">
+  <div class="card o" style="padding:20px 28px;width:1776px">
+    <p style="font-size:34px"><b>Ловушки:</b> 6-7-10, 4-5-6, 5-6-8 — похожи на тройки, но не являются. Всегда проверяйте равенство квадратов.</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 6. Таблица основных троек + практическое применение. Важно: предупредить о «ловушках» — наборах, похожих на тройки. Можно предложить ученикам найти ещё одну тройку самостоятельно (например, 11-60-61 или 12-35-37).</aside>
+</section>
+
+<!-- ======================= 27. ★ ЗАДАЧА ======================= -->
+<section id="d22">
+<div class="hd"><p class="pill">Этап 6 · Включение в систему · 6 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div><div class="st" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">★ Задача на включение</h2>
+<div class="card" style="padding:30px 34px;margin-top:24px;width:1776px">
+  <p style="font-size:38px">В треугольнике стороны 13 см, 14 см и 15 см. Проведите высоту к стороне 14 см и найдите её длину и площадь треугольника.</p>
+</div>
+<div class="fragment" data-fragment-index="1" style="margin-top:24px">
+  <div class="card g" style="padding:28px 32px;width:1776px">
+    <p style="font-size:34px">Решение: пусть высота делит сторону 14 на отрезки <i>x</i> и 14 − <i>x</i>. Тогда <i>h</i>² = 13² − <i>x</i>² и <i>h</i>² = 15² − (14 − <i>x</i>)². Приравняем: 169 − <i>x</i>² = 225 − (196 − 28<i>x</i> + <i>x</i>²), откуда <i>x</i> = 5. Значит, <i>h</i>² = 169 − 25 = 144, <i>h</i> = 12 см. Площадь: ½ · 14 · 12 = 84 см².</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>★ Задача — необязательная, для сильных.</aside>
+</section>
+
+<!-- ======================= 28. ДОМАШНЕЕ ЗАДАНИЕ ======================= -->
+<section id="d23">
+<div class="hd"><p class="pill">Этап 7 · Домашнее задание · 2 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Домашнее задание</h2>
+<div style="display:flex;gap:28px;margin-top:26px">
+  <div class="card g" style="width:560px;padding:28px 32px">
+    <p style="font-size:38px;font-weight:800;color:#2E7D32">Базовый</p>
+    <p style="font-size:34px;margin-top:12px">Проверить, прямоугольные ли треугольники со сторонами: 6, 8, 10; 5, 7, 9; 12, 16, 20.</p>
+  </div>
+  <div class="card b" style="width:560px;padding:28px 32px">
+    <p style="font-size:38px;font-weight:800;color:#2F5F9E">Повышенный</p>
+    <p style="font-size:34px;margin-top:12px">Найти <i>x</i>, если треугольник со сторонами 5, 12, <i>x</i> прямоугольный (рассмотреть все случаи).</p>
+  </div>
+  <div class="card o" style="width:560px;padding:28px 32px">
+    <p style="font-size:38px;font-weight:800;color:#B8570A">Исследование</p>
+    <p style="font-size:34px;margin-top:12px">Составить свою задачу практического содержания на обратную теорему и оформить решение.</p>
+  </div>
+</div>
+<div class="fragment" data-fragment-index="1" style="margin-top:26px">
+  <div class="card" style="padding:24px 32px;width:1776px">
+    <p style="font-size:34px">Дополнительно: найти в интернете или литературе ещё две пифагоровы тройки (кроме тех, что в таблице) и проверить их.</p>
+  </div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 7. Повышенный — важный случай: x может быть гипотенузой (x=13) или катетом (x=√119 — не целое).</aside>
+</section>
+
+<!-- ======================= 29. РЕФЛЕКСИЯ ======================= -->
+<section id="d24">
+<div class="hd"><p class="pill">Этап 8 · Рефлексия · 3 мин</p><div class="steps"><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st done" style="width:62px"></div><div class="st on" style="width:62px"></div></div></div>
+<h2 style="margin-top:20px">Итоги урока</h2>
+<div style="display:flex;gap:28px;margin-top:26px">
+  <div class="card" style="width:860px;padding:30px 34px">
+    <p style="font-size:38px;font-weight:800;color:#B8570A">Что мы теперь умеем</p>
+    <ul style="font-size:34px;margin-top:12px;line-height:1.4">
+      <li>формулировать обратную теорему;</li>
+      <li>проверять по сторонам, прямоугольный ли треугольник;</li>
+      <li>находить неизвестную сторону, при которой треугольник прямоугольный;</li>
+      <li>узнавать пифагоровы тройки.</li>
+    </ul>
+  </div>
+  <div class="card y" style="width:860px;padding:30px 34px">
+    <p style="font-size:38px;font-weight:800;color:#B8570A">Главное правило</p>
+    <p style="font-size:36px;margin-top:12px">Выбираем <b>наибольшую</b> сторону, возводим в квадрат и сравниваем с суммой квадратов двух других. Равно — прямой угол есть, не равно — нет.</p>
+  </div>
+</div>
+<div style="display:flex;gap:22px;margin-top:34px">
+  <div class="card g" style="flex:1;padding:26px 30px;text-align:center"><p style="font-size:40px;font-weight:800;color:#2E7D32">Зелёный</p><p style="font-size:32px;margin-top:8px">всё понятно, могу объяснить другому</p></div>
+  <div class="card y" style="flex:1;padding:26px 30px;text-align:center"><p style="font-size:40px;font-weight:800;color:#B8570A">Жёлтый</p><p style="font-size:32px;margin-top:8px">понятно, но нужна практика</p></div>
+  <div class="card o" style="flex:1;padding:26px 30px;text-align:center"><p style="font-size:40px;font-weight:800;color:#B23C2C">Красный</p><p style="font-size:32px;margin-top:8px">пока трудно, нужна помощь</p></div>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>ЭТАП 8. Рефлексия: светофор.</aside>
+</section>
+
+<!-- ======================= 30. ФИНАЛЬНЫЙ СЛАЙД ======================= -->
+<section id="d25" class="dark">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:900px;gap:28px">
+  <h1 style="font-size:88px;text-align:center">Спасибо за работу!</h1>
+  <p style="font-size:40px;color:#F9C393;text-align:center;max-width:1200px">Теорема Пифагора и обратная ей теорема — два инструмента: один находит сторону, другой проверяет угол.</p>
+</div>
+<p class="ft">Геометрия · 8 класс · Обратная теорема Пифагора</p><p class="pg">стр. </p>
+<aside>Завершение урока.</aside>
+</section>
+
+</div></div>
+
+<!-- ======================= ПАНЕЛЬ УПРАВЛЕНИЯ ======================= -->
+<div id="bar">
+  <button id="prev" class="ghost">←</button>
+  <div class="cnt" id="cnt">1 / 30</div>
+  <button id="next" class="ghost">→</button>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="sp"></div>
+  <button id="notesBtn" class="ghost">Заметки</button>
+  <button id="helpBtn" class="ghost">?</button>
+</div>
+<div id="notes"></div>
+<div id="help">
+  <b>Управление</b><br>
+  <kbd>←</kbd> <kbd>→</kbd> — слайды<br>
+  <kbd>N</kbd> — заметки<br>
+  <kbd>M</kbd> — слайд для учителя<br>
+  <kbd>F</kbd> — полный экран<br>
+  <kbd>A</kbd> — показать все фрагменты (для печати)<br>
+  <kbd>Home</kbd> / <kbd>End</kbd> — начало / конец
+</div>
+
+<script>
+(function(){
+  const deck = document.getElementById('deck');
+  const sections = Array.from(deck.querySelectorAll('section'));
+  let printAns = false;
+
+  function visibleSections(){
+    return sections.filter(s => !s.hasAttribute('data-teacher'));
+  }
+  let vis = visibleSections();
+  let visIndex = 0;
+
+  function show(n){
+    vis = visibleSections();
+    if (n < 0) n = 0;
+    if (n >= vis.length) n = vis.length - 1;
+    visIndex = n;
+    vis.forEach((s,i) => s.classList.toggle('active', i === n));
+    const total = vis.length;
+    document.getElementById('cnt').textContent = (n+1) + ' / ' + total;
+    document.getElementById('prog').style.width = ((n+1)/total*100) + '%';
+    const aside = vis[n].querySelector('aside');
+    const notesEl = document.getElementById('notes');
+    notesEl.innerHTML = aside ? aside.innerHTML : '';
+    if (!printAns) {
+      vis[n].querySelectorAll('.fragment').forEach(f => f.classList.remove('visible'));
+    }
+    sections.forEach(s => {
+      if (s.hasAttribute('data-teacher')) s.classList.remove('active');
+    });
+  }
+
+  function nextSlide(){ show(visIndex+1); }
+  function prevSlide(){ show(visIndex-1); }
+
+  function nextFrag(){
+    const cur = visibleSections()[visIndex];
+    const frags = Array.from(cur.querySelectorAll('.fragment')).filter(f => !f.classList.contains('visible'));
+    if (frags.length){
+      frags[0].classList.add('visible');
+      return true;
+    }
+    return false;
+  }
+  function prevFrag(){
+    const cur = visibleSections()[visIndex];
+    const shown = Array.from(cur.querySelectorAll('.fragment.visible'));
+    if (shown.length){
+      shown[shown.length-1].classList.remove('visible');
+      return true;
+    }
+    return false;
+  }
+
+  function fit(){
+    const vp = document.getElementById('viewport');
+    const w = vp.clientWidth, h = vp.clientHeight;
+    const scale = Math.min(w/1920, h/1080);
+    deck.style.transform = 'translate(-50%,-50%) scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  document.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' '){
+      e.preventDefault();
+      if (!nextFrag()) nextSlide();
+    } else if (k === 'ArrowLeft' || k === 'PageUp'){
+      e.preventDefault();
+      if (!prevFrag()) prevSlide();
+    } else if (k === 'Home'){ show(0); }
+    else if (k === 'End'){ show(visibleSections().length-1); }
+    else if (k.toLowerCase() === 'n'){
+      document.getElementById('notes').classList.toggle('on');
+    } else if (k.toLowerCase() === 'm'){
+      const map = document.getElementById('map');
+      if (map){
+        map.classList.toggle('active');
+        if (map.classList.contains('active')){
+          sections.forEach(s => s.classList.remove('active'));
+          map.classList.add('active');
+        } else {
+          show(visIndex);
+        }
+      }
+    } else if (k.toLowerCase() === 'f'){
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    } else if (k.toLowerCase() === 'a'){
+      printAns = !printAns;
+      if (printAns){
+        sections.forEach(s => s.querySelectorAll('.fragment').forEach(f => f.classList.add('visible')));
+        document.body.classList.add('print-ans');
+      } else {
+        document.body.classList.remove('print-ans');
+        show(visIndex);
+      }
+    }
+  });
+
+  document.getElementById('prev').addEventListener('click', () => { if (!prevFrag()) prevSlide(); });
+  document.getElementById('next').addEventListener('click', () => { if (!nextFrag()) nextSlide(); });
+  document.getElementById('notesBtn').addEventListener('click', () => document.getElementById('notes').classList.toggle('on'));
+  document.getElementById('helpBtn').addEventListener('click', () => document.getElementById('help').classList.toggle('on'));
+
+  show(0);
+})();
+</script>
+</body>
+</html>
