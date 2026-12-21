@@ -228,7 +228,8 @@
                     { num: 12, title: "Формула Герона", link: "geometry/lesson-12.html" },
                     { num: 13, title: "Формула Герона (практика)", link: "geometry/lesson-13.html" },
                     { num: 14, title: "Решение задач", link: "geometry/lesson-14.html" },
-                    { num: 15, title: "Контрольная работа", link: "geometry/lesson-15.html" },
+                    { num: "15а", title: "Контрольная работа (вариант 1)", link: "geometry/lesson-15.html", exam: true },
+                    { num: "15б", title: "Контрольная работа (вариант 2)", link: "geometry/lesson-15-variant-2.html", exam: true },
                     { num: 16, title: "Работа над ошибками", link: "geometry/lesson-16.html" },
                     { num: 17, title: "Повторение (часть 1)", link: "geometry/lesson-17.html" },
                     { num: 18, title: "Повторение (часть 2)", link: "geometry/lesson-18.html" }
@@ -282,6 +283,12 @@
             subjectData.items.forEach(item => {
                 const a = document.createElement('a');
                 a.href = item.link;
+                if (item.exam) {
+                    a.addEventListener('click', event => {
+                        event.preventDefault();
+                        window.location.replace(a.href);
+                    });
+                }
                 a.className = `lesson-item lesson-item--${subject}`;
                 
                 a.innerHTML = `
